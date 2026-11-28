@@ -21,9 +21,48 @@ export class ApiError extends Error {
         readonly status: number,
         message: string,
         readonly reasons: string[] = [],
+        /**
+         * The agent's answer never arrived or could not be read, so a write may well have done its
+         * work. A host that stops a slow request answers with its own error page, not the agent's JSON.
+         */
+        readonly unclear = false,
     ) {
         super(message);
     }
+}
+
+/** True when a request's outcome is not known: it may have done its work, or not. */
+export const outcomeUnknown = (e: unknown): boolean => e instanceof ApiError && e.unclear;
+
+/**
+ * The agent's JSON, or the reason the reply is not it. Never throws: a parse error is not something
+ * the person can act on, and after a write it hides the one thing that matters, that the request may
+ * have gone through.
+ */
+export function readReply(status: number, text: string): { ok: true; body: unknown } | { ok: false; error: ApiError } {
+    if (text === "") return { ok: true, body: {} };
+    try {
+        return { ok: true, body: JSON.parse(text) };
+    } catch {
+        const why = status === 504
+            ? "the agent did not answer in time (HTTP 504)"
+            : `the agent's answer could not be read (HTTP ${status})`;
+        return { ok: false, error: new ApiError(status, why, [], true) };
+    }
+}
+
+/** What to tell the owner when a step's outcome is not known. Each says what to do, not just what failed. */
+export function unknownOutcomeLines(what: "sync" | "propose" | "approve" | "execute", e: unknown): string[] {
+    const said = e instanceof Error ? `${e.message.charAt(0).toUpperCase()}${e.message.slice(1)}.` : String(e);
+    if (what === "execute") {
+        return [
+            said,
+            "Swaps may have been sent. Nothing is sent twice for the same proposal: open the Book tab to see " +
+            "what the agent holds, or press Execute again, which picks up a swap already sent instead of " +
+            "sending another.",
+        ];
+    }
+    return [said, "It may have gone through. Reload the desk to see where things stand."];
 }
 
 /**
@@ -60,6 +99,10 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
                 await wait(BACKOFF_MS[attempt]!);
                 continue;
             }
+            // A write that lost its connection may have reached the agent before it did.
+            if (!mayRetry) {
+                throw new ApiError(0, "the connection to the agent was lost before it answered", [], true);
+            }
             throw e;
         }
 
@@ -68,8 +111,9 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
             continue;
         }
 
-        const text = await res.text();
-        const body: unknown = text === "" ? {} : JSON.parse(text);
+        const reply = readReply(res.status, await res.text());
+        if (!reply.ok) throw reply.error;
+        const body = reply.body;
 
         if (!res.ok) {
             const o = body as { error?: string; refused?: string[]; stopped?: string[]; details?: string[] };

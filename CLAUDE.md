@@ -58,7 +58,7 @@ npx tsx scripts/demo-research.ts             # real research brief (costs a few 
 node scripts/spike-edgar.mjs            # read-only SEC shape check
 ```
 
-Last known test count: core 32 files, 413 tests. API 15 files, 304 tests (40 fewer without `DATABASE_URL`). Web 3 files, 87 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 40 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
+Last known test count: core 32 files, 413 tests. API 15 files, 309 tests (41 fewer without `DATABASE_URL`). Web 3 files, 91 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 41 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
 
 The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed, and is a throwaway key. Since
 27 Nov 2026 that wallet holds real USDC on Base mainnet, so a buy against production spends money.
@@ -207,6 +207,9 @@ The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed
 - Real swaps live in `apps/api/src/executor.ts` and refuse to exist without `MAINNET_ENABLED`, a positive spend cap and a key. A fill is booked only from a confirmed receipt with status success; `parseBuiltSwap` refuses calldata that would spend more than was quoted. Deployment notes are in `docs/DEPLOY.md`.
 - A swap is simulated, then signed, then written to the execution journal (`apps/api/src/journal.ts`), and only then broadcast. Signing fixes the hash without putting it on the chain, so a crash after that point can always be resolved against the chain, and the raw bytes are kept so recovery rebroadcasts the same transaction rather than building a second one. `recover()` runs before the server serves anything. The onchain spend cap is counted from the journal, never from a field: anything not known to have failed counts.
 - Operational events are one JSON line each with a stable `event` name (`apps/api/src/log.ts`); `sale_not_recorded` and `execution_unresolved` are the two worth alerting on. Redaction is by context, never by shape: a private key and a transaction hash are the same shape, and masking that would destroy the field those lines exist to carry.
+- `INVEST_MODE` is `sim` or `mainnet`, never `testnet`: the stocks exist only on Base mainnet, so a
+  testnet book could only have held simulated fills under a tag saying they reached a chain. Config refuses
+  it and the engine's mode type excludes it.
 - `INVEST_MODE=mainnet` refuses to start without an executor (`requireExecutorFor` in
   `apps/api/src/app.ts`), and the engine refuses to execute a mainnet book without one. It used to fall
   back to simulated fills, which wrote a position the wallet did not hold into the append-only real book
@@ -216,6 +219,16 @@ The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed
   swap that never confirms would take every route down, sales included. A signed swap is declared failed
   only when the chain proves it can never confirm: the wallet's confirmed nonce has passed the swap's own
   and the receipt is still missing on a second read after a pause.
+- **One sender at a time from the trading wallet.** Two executes side by side both passed the spend cap
+  before either claimed its share, and both signed with the same nonce, so one swap could never confirm.
+  `ExecutionJournal.lease` is a single row in Postgres (`execution_lease`, judged by the database's
+  clock) that every instance must hold to send. The engine sends a whole proposal under one lease
+  (`SwapExecutor.exclusive`), and a request that finds it taken sends nothing and leaves the proposal
+  APPROVED. The lease lasts 90 s and is renewed before each order, so a process killed holding it
+  stops the wallet briefly rather than for good.
+- The desk never shows a parse error for a write. A reply that is not the agent's JSON (the host's page
+  when it stops a request at 60 s, a dropped connection) is an `ApiError` with `unclear` set, and the
+  desk says the outcome is not known and how to find out, because after an execute it may have traded.
 - The execution journal records a swap's direction (`side`, `unitsInMinor`). A sale's `amountOutMinor` is
   USDC, not tokens, so without the direction `positions()` would add the proceeds as units and lose the
   disposal, then report the books short of tokens they had correctly sold. A sale also does not count

@@ -3,7 +3,7 @@ import { parseUsdc as u } from "@surplus/core";
 import { privateKeyToAccount } from "viem/accounts";
 import { keccak256 } from "viem";
 import {
-    SwapExecutor, ExecutorRefused, openExecutor, ReceiptTimeout, RECOVERY_WAIT_MS, type ChainAccess,
+    SwapExecutor, ExecutorRefused, openExecutor, ReceiptTimeout, RECOVERY_WAIT_MS, WALLET_BUSY, type ChainAccess,
 } from "../src/executor";
 import { MemoryJournal } from "../src/journal";
 
@@ -465,6 +465,55 @@ describe("sending a swap without losing track of it", () => {
             });
             expect(await executorOn(chain, journal).recover()).toEqual([{ key: "p1:0", outcome: "filled" }]);
             expect((await journal.find("p1:0"))?.status).toBe("filled");
+        });
+    });
+
+    describe("one sender at a time", () => {
+        it("refuses a second swap while another is being sent, so the cap and the nonce are never shared", async () => {
+            // cap 1.50, two orders of 1.00: checked side by side, both would pass the cap before either
+            // claimed its share, and both would be signed with the same nonce
+            const journal = new MemoryJournal();
+            let land!: () => void;
+            const landed = new Promise<void>((r) => { land = r; });
+            const { chain, calls } = fakeChain({
+                waitFor: async () => { await landed; calls.push("waitFor"); return receipt(); },
+            });
+            const ex = new SwapExecutor(config({ chain, journal, build, spendCapUsdcMinor: u("1.50") } as never) as never);
+
+            const first = ex.fill(order, quote, "p1:0");
+            await new Promise((r) => setTimeout(r, 10)); // the first is now waiting for its receipt
+            await expect(ex.fill(order, quote, "p2:0")).rejects.toThrow(WALLET_BUSY);
+            expect(calls.filter((c) => c === "sign").length).toBe(1);
+            expect(await journal.find("p2:0")).toBeNull();
+
+            land();
+            await first;
+            // with the first one done, the second is judged against the cap the first left behind
+            await expect(ex.fill(order, quote, "p2:0")).rejects.toThrow(/spend cap/);
+        });
+
+        it("sends a whole proposal under one lease, and gives it back afterwards", async () => {
+            const journal = new MemoryJournal();
+            const { chain } = fakeChain();
+            const ex = executorWith(chain, journal);
+            const r = await ex.exclusive(async () => {
+                await ex.fill(order, quote, "p1:0");
+                await ex.fill(order, quote, "p1:1");
+                // nobody else gets in between the two
+                expect(await journal.lease("someone-else", 60_000)).toBe(false);
+                return "done";
+            });
+            expect(r).toEqual({ ok: true, value: "done" });
+            expect(await journal.lease("someone-else", 60_000)).toBe(true);
+        });
+
+        it("lets a lease that was never given back run out", async () => {
+            let now = 0;
+            const journal = new MemoryJournal(() => new Date(now));
+            expect(await journal.lease("dead", 90_000)).toBe(true);
+            expect(await journal.lease("next", 90_000)).toBe(false);
+            now = 90_001;
+            expect(await journal.lease("next", 90_000)).toBe(true);
         });
     });
 });

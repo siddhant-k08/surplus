@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import type { InvestmentGap } from "./api";
 import {
-    api, formatUsdc, ApiError,
+    api, formatUsdc, ApiError, outcomeUnknown, unknownOutcomeLines,
     type Mandate, type OwnerBrief, type Proposal, type SyncResult, type InvestLedger, type ExecuteResult,
     type ExecutionStatus, type PositionsView, type BriefClaim, type BriefSource,
 } from "./api";
@@ -83,7 +83,9 @@ export function Desk({ tab, address, onSignedOut }: { tab: DeskTab; address: str
         try {
             setNote(await fn());
         } catch (e) {
-            setNote(stop(labelFor(what), e));
+            setNote(what !== null && outcomeUnknown(e)
+                ? { tone: "stop", title: "No answer from the agent", lines: unknownOutcomeLines(what, e) }
+                : stop(labelFor(what), e));
         } finally {
             setBusy(null);
         }

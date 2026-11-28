@@ -47,7 +47,8 @@ export interface ApiConfig {
     /** Where the investing book lives. Separate from the sales book so simulated fills never mix in. */
     investLedgerPath: string;
     /** Mode of the investing book. `sim` while fills are simulated. */
-    investMode: Mode;
+    /** Never testnet: there is nothing to buy on one, so a testnet book could only hold simulated fills. */
+    investMode: "sim" | "mainnet";
     /** Whether the session cookie is marked Secure. Off for plain-http localhost, on anywhere real. */
     cookieSecure: boolean;
     /** Shared secret for the owner routes. Decides who may reach them, not what is authorized. */
@@ -146,13 +147,22 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ApiConfig {
     // Fills are simulated until mainnet investing is explicitly authorized. The investing book's mode says
     // which it is, so a reader never has to guess whether a position was really bought.
     const investRaw = (env.INVEST_MODE ?? "sim").trim();
-    if (investRaw !== "sim" && investRaw !== "testnet" && investRaw !== "mainnet") {
-        throw new Error(`INVEST_MODE must be sim, testnet or mainnet, got ${investRaw}`);
+    // There is no testnet investing. The tokenized stocks exist only on Base mainnet, so nothing can be
+    // bought on a testnet, and a book tagged testnet would have held simulated fills under a tag that
+    // says they reached a chain.
+    if (investRaw === "testnet") {
+        throw new Error(
+            "INVEST_MODE=testnet is not supported: the tokenized stocks exist only on Base mainnet, so fills " +
+            "there could only be simulated. Use INVEST_MODE=sim for simulated fills, or mainnet for real ones",
+        );
+    }
+    if (investRaw !== "sim" && investRaw !== "mainnet") {
+        throw new Error(`INVEST_MODE must be sim or mainnet, got ${investRaw}`);
     }
     if (investRaw === "mainnet" && env.MAINNET_ENABLED !== "true") {
         throw new Error("Refusing to invest on mainnet: set MAINNET_ENABLED=true to authorize it");
     }
-    const investMode: Mode = investRaw;
+    const investMode: "sim" | "mainnet" = investRaw;
 
     // Model costs are paid before any revenue arrives, so the investing book needs the owner's working
     // capital on record; without it operating cash goes negative and reconciliation rightly objects.

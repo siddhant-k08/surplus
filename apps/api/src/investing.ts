@@ -62,7 +62,8 @@ export type ApprovalVerifier = (args: { approval: Approval; signature: string })
 
 export interface InvestingDeps {
     /** `sim` while fills are simulated. Only ever `mainnet` with explicit authorization. */
-    mode: Mode;
+    /** Never testnet: the stocks exist only on Base mainnet, so a testnet book could only hold simulated fills. */
+    mode: "sim" | "mainnet";
     /**
      * Working capital the owner put in, booked once against `equity.opening`.
      *
@@ -101,6 +102,8 @@ export interface InvestingDeps {
         recover?(): Promise<unknown>;
         /** The journal of what was sent, which is how a swap missing from the books is found. */
         records?(): Promise<{ filled: ExecutionRecord[]; unresolved: ExecutionRecord[] }>;
+        /** Runs `fn` as the only sender from the wallet, or says another request is sending. */
+        exclusive?<T>(fn: () => Promise<T>): Promise<{ ok: true; value: T } | { ok: false }>;
     };
     /** The paid endpoint's ledger, read only, as the source of real revenue. */
     salesLedger: () => readonly LedgerTx[];
@@ -199,6 +202,10 @@ export class InvestingEngine {
     private readonly offered = new Map<string, Approval>();
 
     constructor(private readonly deps: InvestingDeps) {
+        // the type says so; this is for a caller the type does not reach, such as a script
+        if ((deps.mode as string) !== "sim" && deps.mode !== "mainnet") {
+            throw new Error(`an investing book is sim or mainnet, never ${deps.mode as string}: there is nothing to buy on a testnet`);
+        }
         this.now = deps.now ?? (() => new Date());
         this.mandates = deps.mandates;
         const ledger = deps.ledger;
@@ -897,9 +904,27 @@ export class InvestingEngine {
         // that was never approved throws here, with nothing sent.
         const checkedAt = this.now();
         const sending = live && this.treasury.preflight(id, fresh.prices, checkedAt).length === 0;
-        const { realized, problems } = sending
-            ? await this.sendSwaps(id, rec.proposal.legs, fresh.quotes)
-            : { realized: undefined, problems: [] as string[] };
+        let realized: Map<number, RealizedFill[]> | undefined;
+        let problems: string[] = [];
+        if (sending) {
+            // The whole proposal under one lease, so no other request's swaps are signed in between.
+            const send = () => this.sendSwaps(id, rec.proposal.legs, fresh.quotes);
+            const executor = this.deps.executor!;
+            const sent = executor.exclusive === undefined
+                ? { ok: true as const, value: await send() }
+                : await executor.exclusive(send);
+            if (!sent.ok) {
+                // Nothing was sent, so nothing is booked and the signature still stands for a retry.
+                return {
+                    ok: false,
+                    reasons: [
+                        "another swap is being sent from the trading wallet right now; nothing was sent " +
+                        "and this proposal is still approved. Execute it again in a minute",
+                    ],
+                };
+            }
+            ({ realized, problems } = sent.value);
+        }
 
         let result;
         try {

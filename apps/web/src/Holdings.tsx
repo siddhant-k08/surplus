@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Reveal } from "./motion";
 import { Button } from "./Chrome";
-import { api, ApiError, formatUsdc, type ExecuteResult, type ExitProposal, type Holding, type Holdings } from "./api";
+import { api, ApiError, formatUsdc, outcomeUnknown, unknownOutcomeLines, type ExecuteResult, type ExitProposal, type Holding, type Holdings } from "./api";
 import { explorerTokenBalance, explorerTx, shortHash } from "./explorer";
 import { currentAccount, describeWalletError, ensureChain, signTypedData } from "./wallet";
 
@@ -121,7 +121,10 @@ export function HoldingsPanel({ wallet, owner, real, onChanged }: {
         try {
             await fn();
         } catch (e) {
-            setSaleError(e instanceof ApiError && e.reasons.length > 0 ? e.reasons.join("; ") : describeWalletError(e));
+            setSaleError(
+                outcomeUnknown(e) ? unknownOutcomeLines(what, e).join(" ")
+                    : e instanceof ApiError && e.reasons.length > 0 ? e.reasons.join("; ") : describeWalletError(e),
+            );
         } finally {
             setSaleBusy(null);
         }

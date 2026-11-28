@@ -3,6 +3,8 @@ import {
     WaitForTransactionReceiptTimeoutError,
     type Hash, type TransactionReceipt,
 } from "viem";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { randomUUID } from "node:crypto";
 import { privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
 import {
@@ -118,6 +120,17 @@ export const FILL_WAIT_MS = 40_000;
  * few seconds, not the whole request: waiting longer than the host allows would take every route down.
  */
 export const RECOVERY_WAIT_MS = 10_000;
+/**
+ * How long the sending lease lasts before it must be renewed. Longer than the host's 60 s request limit,
+ * so it outlives any one request that holds it, and short enough that a process killed while holding it
+ * stops the wallet for a minute and a half rather than for good. Renewed before every order.
+ */
+export const LEASE_MS = 90_000;
+
+/** Said when another request is sending from the wallet. Nothing was sent by this one. */
+export const WALLET_BUSY =
+    "another swap is being sent from the trading wallet right now; nothing was sent. Try again in a minute";
+
 /** An approval comes before the swap in the same request, so it gets a smaller share of the 60 s. */
 export const APPROVAL_WAIT_MS = 15_000;
 /** Between the two receipt reads that have to agree before a swap is declared dead. */
@@ -180,6 +193,8 @@ export class SwapExecutor {
     private readonly journal: ExecutionJournal;
     private readonly chain: ChainAccess;
     private readonly build: typeof buildSwap;
+    /** The lease this call chain holds, if any. Per call chain, not per object: requests share an executor. */
+    private readonly holding = new AsyncLocalStorage<string>();
 
     constructor(private readonly config: ExecutorConfig) {
         if (!config.mainnetEnabled) {
@@ -359,7 +374,36 @@ export class SwapExecutor {
      * Nothing is reported as filled until the receipt says success. A submitted hash is not a fill; a
      * reverted transaction that was treated as one would put a position in the book that does not exist.
      */
+    /**
+     * Runs `fn` as the only sender from this wallet, or returns `{ ok: false }` at once when another
+     * request is sending. Everything a proposal sends goes through one of these, so the cap check and the
+     * nonce each swap is signed with are never shared with a request running alongside it.
+     */
+    async exclusive<T>(fn: () => Promise<T>): Promise<{ ok: true; value: T } | { ok: false }> {
+        const mine = this.holding.getStore();
+        if (mine !== undefined) return { ok: true, value: await fn() };
+        const holder = randomUUID();
+        if (!(await this.journal.lease(holder, LEASE_MS))) return { ok: false };
+        try {
+            return { ok: true, value: await this.holding.run(holder, fn) };
+        } finally {
+            await this.journal.unlease(holder).catch((e: unknown) => {
+                // it runs out on its own; the swap itself is unaffected
+                log.warn("lease_not_released", "could not give the sending lease back", errorFields(e));
+            });
+        }
+    }
+
     async fill(order: SwapOrder, quote: Quote, key: string): Promise<FilledOrder> {
+        const holder = this.holding.getStore();
+        if (holder === undefined) {
+            const r = await this.exclusive(() => this.fill(order, quote, key));
+            if (!r.ok) throw new ExecutorRefused(WALLET_BUSY);
+            return r.value;
+        }
+        // Renewed per order, so a proposal of several swaps does not outlive its own lease.
+        if (!(await this.journal.lease(holder, LEASE_MS))) throw new ExecutorRefused(WALLET_BUSY);
+
         const claimed = await this.journal.find(key);
         if (claimed !== null) {
             // This order has been here before. Whatever happened to it, the answer is in the journal or

@@ -70,12 +70,35 @@ export interface ExecutionJournal {
     unresolved(): Promise<ExecutionRecord[]>;
     /** Everything that filled. The agent's own record of what the chain gave it. */
     filled(): Promise<ExecutionRecord[]>;
+    /**
+     * Takes, or renews, the one lease on sending from this wallet. True when `holder` now has it.
+     *
+     * One sender at a time, across every instance: two sending at once can both pass the spend cap
+     * before either claims its share, and both sign with the same nonce, so one of the two swaps can
+     * never confirm. A lease that is not given back runs out after `ttlMs`, so a process killed while
+     * holding it does not stop the wallet for good.
+     */
+    lease(holder: string, ttlMs: number): Promise<boolean>;
+    /** Gives the lease back, if `holder` still has it. */
+    unlease(holder: string): Promise<void>;
 }
 
 const clone = (r: ExecutionRecord): ExecutionRecord => ({ ...r });
 
 export class MemoryJournal implements ExecutionJournal {
     private readonly rows = new Map<string, ExecutionRecord>();
+    private held: { holder: string; until: number } | null = null;
+
+    async lease(holder: string, ttlMs: number): Promise<boolean> {
+        const now = this.now().getTime();
+        if (this.held !== null && this.held.holder !== holder && this.held.until > now) return false;
+        this.held = { holder, until: now + ttlMs };
+        return true;
+    }
+
+    async unlease(holder: string): Promise<void> {
+        if (this.held?.holder === holder) this.held = null;
+    }
 
     constructor(private readonly now: () => Date = () => new Date()) {}
 
@@ -175,6 +198,23 @@ const fromRow = (r: Row): ExecutionRecord => ({
 
 export class PgJournal implements ExecutionJournal {
     constructor(private readonly sql: Sql, private readonly now: () => Date = () => new Date()) {}
+
+    async lease(holder: string, ttlMs: number): Promise<boolean> {
+        // One row. Taken when there is none, when it has run out, or when it is already ours (a renewal);
+        // the database's clock decides, so instances whose clocks disagree still agree on who holds it.
+        const rows = await this.sql<{ holder: string }[]>`
+            insert into execution_lease (id, holder, expires_at)
+            values ('wallet', ${holder}, now() + ${ttlMs} * interval '1 millisecond')
+            on conflict (id) do update set holder = excluded.holder, expires_at = excluded.expires_at
+            where execution_lease.expires_at < now() or execution_lease.holder = excluded.holder
+            returning holder
+        `;
+        return rows[0]?.holder === holder;
+    }
+
+    async unlease(holder: string): Promise<void> {
+        await this.sql`delete from execution_lease where id = 'wallet' and holder = ${holder}`;
+    }
 
     async find(key: string): Promise<ExecutionRecord | null> {
         const rows = await this.sql<Row[]>`select * from executions where key = ${key}`;

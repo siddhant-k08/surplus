@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { explorerTx, explorerTokenBalance, networkName, shortHash } from "../src/explorer";
 import { change, changeWords, formatUnits, gainWords, ordered, saleTotals } from "../src/Holdings";
-import { normalizeHoldings } from "../src/api";
+import { normalizeHoldings, readReply, outcomeUnknown, unknownOutcomeLines, ApiError } from "../src/api";
 import { stepStates, activeStep } from "../src/steps";
 import {
     percentToBps, bpsToPercent, isAmount, toSeconds, parseThemeTargets, formatThemeTargets,
@@ -662,5 +662,36 @@ describe("the sale panel", () => {
         expect(h.positions[0]!.sellable).toBe(false);
         const ok = normalizeHoldings({ positions: [{ asset: "0xab", units: "5", sellable: true, why: null }] });
         expect(ok.positions[0]!.sellable).toBe(true);
+    });
+});
+
+describe("a reply that is not the agent's", () => {
+    it("reads the agent's JSON, and an empty body as an empty object", () => {
+        expect(readReply(200, '{"ok":true}')).toEqual({ ok: true, body: { ok: true } });
+        expect(readReply(204, "")).toEqual({ ok: true, body: {} });
+    });
+
+    it("turns a host's error page into an outcome that is not known, never a parse error", () => {
+        // what the host sends when it stops a request at its time limit
+        const r = readReply(504, "An error occurred with your deployment\n\nFUNCTION_INVOCATION_TIMEOUT");
+        expect(r.ok).toBe(false);
+        if (r.ok) return;
+        expect(r.error.message).toBe("the agent did not answer in time (HTTP 504)");
+        expect(outcomeUnknown(r.error)).toBe(true);
+        const other = readReply(500, "<html>");
+        expect(!other.ok && other.error.message).toBe("the agent's answer could not be read (HTTP 500)");
+    });
+
+    it("keeps an ordinary refusal distinct from an unknown outcome", () => {
+        expect(outcomeUnknown(new ApiError(409, "drift", ["drift"]))).toBe(false);
+        expect(outcomeUnknown(new Error("x"))).toBe(false);
+    });
+
+    it("tells the owner that a timed-out execute may have traded, and how to find out", () => {
+        const lines = unknownOutcomeLines("execute", new ApiError(504, "the agent did not answer in time (HTTP 504)", [], true));
+        expect(lines[0]).toBe("The agent did not answer in time (HTTP 504).");
+        expect(lines[1]).toMatch(/may have been sent/);
+        expect(lines[1]).toMatch(/Book tab/);
+        expect(unknownOutcomeLines("approve", new Error("lost"))[1]).toMatch(/Reload the desk/);
     });
 });

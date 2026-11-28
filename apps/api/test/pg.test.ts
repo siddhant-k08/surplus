@@ -557,6 +557,22 @@ describeDb("research reservations in Postgres", () => {
 });
 
 describeDb("the execution journal in Postgres", () => {
+    it("lets one instance at a time send from the wallet, and lets a lost lease run out", async () => {
+        const first = new PgJournal(scratch.sql);
+        const second = new PgJournal(scratch.sql);
+        expect(await first.lease("a", 60_000)).toBe(true);
+        expect(await second.lease("b", 60_000)).toBe(false);
+        expect(await first.lease("a", 60_000)).toBe(true); // a renewal
+        await second.unlease("b"); // not b's to give back
+        expect(await second.lease("b", 60_000)).toBe(false);
+        await first.unlease("a");
+        expect(await second.lease("b", 1)).toBe(true);
+        // b's process dies holding it; it runs out by the database's clock
+        await new Promise((r) => setTimeout(r, 50));
+        expect(await first.lease("a", 60_000)).toBe(true);
+        await first.unlease("a");
+    });
+
     it("remembers a signed transaction across a restart, and claims a key exactly once", async () => {
         // the record that must outlive the process that made it: a swap nothing remembers is money
         // moved with nothing to reconcile it against

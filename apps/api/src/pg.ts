@@ -151,6 +151,14 @@ export async function migrate(sql: Sql): Promise<void> {
             at               timestamptz not null
         )
     `;
+    // Who may send from the trading wallet right now. One row at most; see ExecutionJournal.lease.
+    await sql`
+        create table if not exists execution_lease (
+            id         text primary key,
+            holder     text not null,
+            expires_at timestamptz not null
+        )
+    `;
     await sql`
         create table if not exists research_reservations (
             id                text primary key,

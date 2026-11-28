@@ -84,6 +84,8 @@ describe("loadConfig", () => {
         expect(() => loadConfig({ ...base, INVEST_MODE: "mainnet" })).toThrow(/MAINNET_ENABLED/);
         expect(loadConfig({ ...base, INVEST_MODE: "mainnet", MAINNET_ENABLED: "true" }).investMode).toBe("mainnet");
         expect(() => loadConfig({ ...base, INVEST_MODE: "paper" })).toThrow(/INVEST_MODE/);
+        // nothing can be bought on a testnet, so a testnet book could only hold simulated fills
+        expect(() => loadConfig({ ...base, INVEST_MODE: "testnet" })).toThrow(/only on Base mainnet/);
     });
 
     it("rejects an invalid port", () => {

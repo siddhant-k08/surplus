@@ -1448,6 +1448,20 @@ describe("executing for real", () => {
         expect(reconcileInternal(e.treasury.ledger).ok).toBe(true);
     });
 
+    it("sends nothing and keeps the approval when another request is sending from the wallet", async () => {
+        const fake = fakeExecutor();
+        const busy = { ...fake.executor, exclusive: async () => ({ ok: false as const }) };
+        const e = await mainnetEngine(busy);
+        await approved(e);
+        const result = await e.execute("p1");
+        expect(result.ok).toBe(false);
+        if (result.ok) return;
+        expect(result.reasons.join(" ")).toMatch(/being sent from the trading wallet/);
+        expect(fake.sent).toEqual([]);
+        expect(e.treasury.ledger.all().some((x) => x.type === "PURCHASE_SETTLED")).toBe(false);
+        expect(e.treasury.state("p1")).toBe("APPROVED");
+    });
+
     it("refuses to execute without an executor rather than book a simulated fill in the mainnet book", async () => {
         const e = await mainnetEngine();
         await approved(e);
