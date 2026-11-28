@@ -3,7 +3,7 @@ import { parseUsdc as u } from "@surplus/core";
 import { privateKeyToAccount } from "viem/accounts";
 import { keccak256 } from "viem";
 import {
-    SwapExecutor, ExecutorRefused, SwapNotSent, openExecutor, ReceiptTimeout, RECOVERY_WAIT_MS, WALLET_BUSY, type ChainAccess,
+    SwapExecutor, ExecutorRefused, SwapNotSent, pinnedTo, openExecutor, ReceiptTimeout, RECOVERY_WAIT_MS, WALLET_BUSY, type ChainAccess,
 } from "../src/executor";
 import { MemoryJournal } from "../src/journal";
 
@@ -563,6 +563,46 @@ describe("sending a swap without losing track of it", () => {
             const fake = withAllowance(u("5.00"));
             await executorWith(fake.chain, new MemoryJournal()).fill(order, quote, "p1:0");
             expect(fake.calls.filter((c) => c.startsWith("approve"))).toEqual([`approve:${u("1.00")}`]);
+        });
+    });
+
+    describe("reading after an approval, on an RPC whose nodes are not in step", () => {
+        it("pins the simulation and the signing to the approval's block", async () => {
+            const seen: { simulate?: bigint; sign?: bigint } = {};
+            let allowance = 0n;
+            const { chain } = fakeChain({
+                readUsdc: async (fn) => (fn === "balanceOf" ? u("100.00") : allowance),
+                approve: async (_s, amount) => { allowance = amount; return HASH; },
+                waitFor: async () => ({ ...receipt(), blockNumber: 42n }),
+                simulate: async (_tx, atBlock) => { seen.simulate = atBlock; },
+                sign: async (_tx, atBlock) => { seen.sign = atBlock; return { hash: HASH, raw: RAW }; },
+            });
+            await executorWith(chain, new MemoryJournal()).fill(order, quote, "p1:0");
+            expect(seen).toEqual({ simulate: 42n, sign: 42n });
+        });
+
+        it("withdraws the approval even when a lagging node says there is nothing to withdraw", async () => {
+            // 28 Nov: the allowance read came back 0 from a node behind the approval, so nothing was sent
+            const approvals: bigint[] = [];
+            const { chain } = fakeChain({
+                readUsdc: async (fn) => (fn === "balanceOf" ? u("100.00") : 0n), // always behind
+                approve: async (_s, amount) => { approvals.push(amount); return HASH; },
+                simulate: async () => { throw new Error("execution reverted: TransferHelper: TRANSFER_FROM_FAILED"); },
+            });
+            await expect(executorWith(chain, new MemoryJournal()).fill(order, quote, "p1:1")).rejects.toThrow(/simulation/);
+            expect(approvals).toEqual([u("1.00"), 0n]);
+        });
+
+        it("retries a node that has not reached the block, and never retries a revert", async () => {
+            let calls = 0;
+            const behind = async () => { if (++calls < 3) throw new Error("header not found"); return "answer"; };
+            expect(await pinnedTo(42n, behind)).toBe("answer");
+            expect(calls).toBe(3);
+
+            let reverts = 0;
+            const revert = async () => { reverts++; throw new Error("execution reverted: TRANSFER_FROM_FAILED"); };
+            await expect(pinnedTo(42n, revert)).rejects.toThrow(/reverted/);
+            expect(reverts).toBe(1);
         });
     });
 });

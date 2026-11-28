@@ -58,6 +58,8 @@ export interface ChainReceipt {
     gasUsed: bigint;
     /** Every ERC-20 transfer the transaction made. How a fill is measured. */
     transfers: readonly TokenTransfer[];
+    /** The block it landed in. Reads that must see it are pinned at or after this block. */
+    blockNumber?: bigint;
 }
 
 const toReceipt = (receipt: TransactionReceipt): ChainReceipt => ({
@@ -69,7 +71,32 @@ const toReceipt = (receipt: TransactionReceipt): ChainReceipt => ({
         to: l.args.to,
         value: l.args.value,
     })),
+    blockNumber: receipt.blockNumber,
 });
+
+/**
+ * Runs a read pinned to `block`, retrying while the node answering has not reached it yet.
+ *
+ * An RPC is often a pool of nodes that are not in step. On 28 Nov 2026 an approval confirmed and, within
+ * the second, both the simulation and the allowance check were answered by a node that had not seen it:
+ * the simulation reverted TRANSFER_FROM_FAILED and the check said there was nothing to withdraw. A read
+ * pinned to the approval's block cannot be answered from before it; a node that lacks the block says so,
+ * and that is retried. A revert is an answer and is never retried.
+ */
+export async function pinnedTo<T>(block: bigint | undefined, read: (block?: bigint) => Promise<T>): Promise<T> {
+    if (block === undefined) return read(undefined);
+    let last: unknown;
+    for (let attempt = 0; attempt < 8; attempt++) {
+        try {
+            return await read(block);
+        } catch (e) {
+            if (/revert/i.test(e instanceof Error ? e.message : String(e))) throw e;
+            last = e;
+            await new Promise((r) => setTimeout(r, 400));
+        }
+    }
+    throw last;
+}
 
 /**
  * The chain, as narrowly as this needs it.
@@ -82,9 +109,9 @@ export interface ChainAccess {
     readUsdc(fn: "balanceOf" | "allowance", args: readonly `0x${string}`[]): Promise<bigint>;
     approve(spender: `0x${string}`, amount: bigint): Promise<Hash>;
     /** Throws when the call would revert. Costs nothing. */
-    simulate(tx: { to: `0x${string}`; data: `0x${string}` }): Promise<void>;
+    simulate(tx: { to: `0x${string}`; data: `0x${string}` }, atBlock?: bigint): Promise<void>;
     /** Signs without broadcasting, so the hash is known before the chain is. */
-    sign(tx: { to: `0x${string}`; data: `0x${string}` }): Promise<{ hash: Hash; raw: `0x${string}` }>;
+    sign(tx: { to: `0x${string}`; data: `0x${string}` }, atBlock?: bigint): Promise<{ hash: Hash; raw: `0x${string}` }>;
     broadcast(raw: `0x${string}`): Promise<Hash>;
     /**
      * Waits for the receipt, for at most `timeoutMs`. Throws `ReceiptTimeout` when it runs out, which
@@ -262,13 +289,21 @@ export class SwapExecutor {
                 address: usdc, abi: erc20Abi, functionName: "approve",
                 args: [spender, amount], account, chain: base,
             }),
-            simulate: async (tx) => {
-                // eth_call against the current state: a revert here is free and is read before paying
-                await publicClient.call({ account, to: tx.to, data: tx.data });
+            simulate: async (tx, atBlock) => {
+                // eth_call: a revert here is free and is read before paying. Pinned at or after the
+                // approval it depends on, so a lagging node cannot answer from before it.
+                await pinnedTo(atBlock, (blockNumber) => publicClient.call({
+                    account, to: tx.to, data: tx.data, ...(blockNumber !== undefined && { blockNumber }),
+                }));
             },
-            sign: async (tx) => {
+            sign: async (tx, atBlock) => {
+                // The gas estimate is a simulation too, and would fail the same way on a lagging node, so
+                // it is pinned like the simulation and handed over with a margin.
+                const gas = atBlock === undefined ? undefined : await pinnedTo(atBlock, (blockNumber) =>
+                    publicClient.estimateGas({ account, to: tx.to, data: tx.data, ...(blockNumber !== undefined && { blockNumber }) }));
                 const request = await wallet.prepareTransactionRequest({
                     to: tx.to, data: tx.data, account, chain: base,
+                    ...(gas !== undefined && { gas: (gas * 12n) / 10n }),
                 });
                 const raw = await wallet.signTransaction(request as never);
                 return { hash: keccak256(raw), raw };
@@ -335,7 +370,7 @@ export class SwapExecutor {
      * Never an unlimited approval: an agent holding an infinite allowance to a router is one router bug
      * away from an empty wallet, and the convenience is worth nothing when the amounts are this small.
      */
-    private async ensureAllowance(router: `0x${string}`, amount: bigint): Promise<Hash | null> {
+    private async ensureAllowance(router: `0x${string}`, amount: bigint): Promise<bigint | null> {
         // Exactly the amount, even when more is already approved: the swap then uses all of it and
         // nothing is left with the router afterwards. Reusing a larger allowance left the difference.
         const current = await this.allowance(router);
@@ -344,7 +379,7 @@ export class SwapExecutor {
         const hash = await this.chain.approve(router, amount);
         const receipt = await this.chain.waitFor(hash, APPROVAL_WAIT_MS);
         if (receipt.status !== "success") throw new Error(`USDC approval failed in ${hash}`);
-        return hash;
+        return receipt.blockNumber ?? null;
     }
 
     /**
@@ -359,14 +394,14 @@ export class SwapExecutor {
         router: `0x${string}`,
         amount: bigint,
         symbol: string,
-    ): Promise<Hash | null> {
+    ): Promise<bigint | null> {
         const current = await this.chain.tokenAllowance(token, router);
         if (current === amount) return null;
 
         const hash = await this.chain.approveToken(token, router, amount);
         const receipt = await this.chain.waitFor(hash, APPROVAL_WAIT_MS);
         if (receipt.status !== "success") throw new Error(`${symbol} approval failed in ${hash}`);
-        return hash;
+        return receipt.blockNumber ?? null;
     }
 
     /**
@@ -459,10 +494,8 @@ export class SwapExecutor {
     /** Takes back an approval an order no longer needs. Best effort: a failure is logged, not thrown. */
     private async withdraw(a: Approved): Promise<boolean> {
         try {
-            const current = a.token === undefined
-                ? await this.allowance(a.router)
-                : await this.chain.tokenAllowance(a.token, a.router);
-            if (current === 0n) return true;
+            // No "is there anything to withdraw" read first: on 28 Nov that read came from a node that
+            // had not seen the approval, answered 0, and the approval was left. Setting zero is always safe.
             const hash = a.token === undefined
                 ? await this.chain.approve(a.router, 0n)
                 : await this.chain.approveToken(a.token, a.router, 0n);
@@ -543,22 +576,19 @@ export class SwapExecutor {
                 router: built.router, symbol: order.symbol,
                 ...(selling && { token: order.asset as `0x${string}` }),
             };
-            if (selling) {
-                await this.ensureTokenAllowance(
-                    order.asset as `0x${string}`, built.router, built.amountIn, order.symbol,
-                );
-            } else {
-                await this.ensureAllowance(built.router, built.amountIn);
-            }
+            const approvedAt = selling
+                ? await this.ensureTokenAllowance(order.asset as `0x${string}`, built.router, built.amountIn, order.symbol)
+                : await this.ensureAllowance(built.router, built.amountIn);
+            const atBlock = approvedAt ?? undefined;
 
             // Free, and read before anything is paid for. A swap that would revert is a swap not sent.
             progress.step = "simulation";
-            await this.chain.simulate({ to: built.router, data: built.data });
+            await this.chain.simulate({ to: built.router, data: built.data }, atBlock);
 
             // Signed, recorded, then broadcast. In that order, so a crash can never leave a transaction
             // on the chain that nothing here knows the hash of.
             progress.step = "signing";
-            const signed = await this.chain.sign({ to: built.router, data: built.data });
+            const signed = await this.chain.sign({ to: built.router, data: built.data }, atBlock);
             await this.journal.recordSigned(key, signed.hash, signed.raw);
             progress.step = "sent";
             await this.chain.broadcast(signed.raw);

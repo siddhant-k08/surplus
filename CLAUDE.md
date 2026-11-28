@@ -58,7 +58,7 @@ npx tsx scripts/demo-research.ts             # real research brief (costs a few 
 node scripts/spike-edgar.mjs            # read-only SEC shape check
 ```
 
-Last known test count: core 32 files, 413 tests. API 15 files, 314 tests (41 fewer without `DATABASE_URL`). Web 3 files, 94 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 41 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
+Last known test count: core 32 files, 413 tests. API 15 files, 317 tests (41 fewer without `DATABASE_URL`). Web 3 files, 94 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 41 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
 
 The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed, and is a throwaway key. Since
 27 Nov 2026 that wallet holds real USDC on Base mainnet, so a buy against production spends money.
@@ -237,6 +237,12 @@ The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed
   `warnings`, and the FAILED record carries the reason. Approvals are always set to exactly the order's
   amount, replacing a larger one, so a swap uses all of it. The desk reads the outcome with
   `executeOutcome` and never calls a partial execute filled.
+- **A read that depends on a transaction is pinned to that transaction's block** (`pinnedTo` in
+  `executor.ts`). The RPC (Alchemy's free tier) is a pool of nodes that are not in step: on 28 Nov 2026
+  an MSFTc approval confirmed and, within the second, the simulation reverted TRANSFER_FROM_FAILED and
+  the allowance check read 0, both from a node that had not seen it. The simulation and the gas
+  estimate after an approval run at the approval's block, a node that lacks it is retried, and a revert
+  is never retried. Withdrawing an approval never reads first; it always sets zero.
 - A stale NAV (over an hour, so whenever the US market is closed) only warns and skips the deviation
   check; it never stops a swap.
 - The execution journal records a swap's direction (`side`, `unitsInMinor`). A sale's `amountOutMinor` is
