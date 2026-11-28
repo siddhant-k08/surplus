@@ -2,7 +2,7 @@
 
 An agent that sells on-demand, cited, multi-theme stock research briefs for USDC (x402), books operating costs and a protected reserve, and invests only a user-configured share of the remaining surplus into Coinbase tokenized stocks on Base, within a versioned user mandate. Every trade needs the owner's approval; material price movement forces re-approval; everything lands in a chronological, reconcilable ledger.
 
-Built solo by Siddhant for Base's Stocks Maxxing Season, Agentic Stock Finance track. Submissions close Sat 5 Dec 2026 (UTC). Target: submit Fri 4 Dec. The frontend plan with dates is in `docs/HANDOFF.md`.
+Built solo by Siddhant for Base's Stocks Maxxing Season, Agentic Stock Finance track. Submissions close Sat 12 Dec 2026, 11:59 PM UTC (moved from 5 Dec; checked on base.org/stocksmaxxing on 28 Nov 2026). Target: submit Fri 11 Dec. The plan with dates and the submission rules are in `docs/HANDOFF.md`.
 
 Full history, decisions, verified facts and open questions: read `docs/HANDOFF.md` before planning any new milestone.
 

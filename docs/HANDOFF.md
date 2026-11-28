@@ -334,6 +334,8 @@ Selling runs on Base Sepolia because that is the only EVM network the free x402 
 
 ### Dates
 
+**Update, 28 Nov 2026: the deadline moved to Sat 12 Dec 2026, 11:59 PM UTC, and the target to Fri 11 Dec.** See "Submission rules, checked 28 Nov 2026" below. The rest of this section is the plan as written on 21 Nov.
+
 Today is Sat 21 Nov 2026. Submissions close Sat 5 Dec 2026 (UTC). Target submit Fri 4 Dec (note: 4 Dec is a Friday, not a Thursday). Thirteen days, four of them weekend. The agreed scope is roughly 18 to 20 solo days, so the plan is sequenced for every checkpoint to be a whole working product and for the most likely casualties to be last and severable.
 
 | Dates | Phase | What ships |
@@ -343,8 +345,10 @@ Today is Sat 21 Nov 2026. Submissions close Sat 5 Dec 2026 (UTC). Target submit 
 | Thu 26 to Sat 28 Nov | The storefront, real | Done 21 Nov: storefront, in-browser purchase, receipts. Remaining: a real browser purchase with a funded wallet |
 | Sun 29 Nov to Tue 1 Dec | Running for real | Done 21 Nov: underwater term, real swap execution built and gated, graceful shutdown, `docs/DEPLOY.md`. Remaining: the VPS itself, which needs Siddhant's accounts |
 | Wed 2 to Thu 3 Dec | Hardening and the real run | Errors, retries, empty states, mobile, accessibility. Re-check the Quest rules and base.org/stocks. Raise the price, make real purchases, let the loop run. Record |
-| Fri 4 Dec | Submit | Target |
-| Sat 5 Dec | Buffer | Hard close. Nothing planned into it |
+| Fri 4 Dec | Submit | Target (superseded: now Fri 11 Dec) |
+| Sat 5 Dec | Buffer | Hard close (superseded: now Sat 12 Dec, 11:59 PM UTC) |
+| Fri 11 Dec | Submit | New target, from 28 Nov |
+| Sat 12 Dec | Buffer | New hard close, 11:59 PM UTC. Nothing planned into it |
 
 Checkpoints, each a complete product:
 
@@ -2022,9 +2026,10 @@ Every capability is built and has been exercised on real books: sell, settle, al
 execute, reconcile, attribute, take profit, stop loss, rebalance. All three plan checkpoints are met.
 
 1. **Hardening** (planned Wed 2 to Thu 3 Dec). Errors, retries, empty states, mobile, accessibility.
-2. **Re-check the Quest page rules.** Scheduled for 24 Nov and 2 Dec; the 24 Nov pass was missed. Re-read
-   base.org/stocks before any mainnet use.
-3. **Submission.** Demo rehearsal, video, X post tagging @buildonbase, the form. Target Fri 4 Dec.
+2. **Re-check the Quest page rules.** Done 28 Nov; see "Submission rules, checked 28 Nov 2026". Check the
+   page once more in the final week, since it says dates and judging criteria may change.
+3. **Submission.** Demo rehearsal, video, X post tagging @buildonbase, the form. Target Fri 11 Dec; the
+   hard close is Sat 12 Dec, 11:59 PM UTC.
 4. Real swaps are done once (27 Nov, a buy and a sale of MSTRc). Decide whether production stays in
    `INVEST_MODE=mainnet` for the demo or goes back to `sim`, and whether a further trade should be made in
    US market hours with the NAV gate active. Each direction cost about 0.000002 ETH of gas across two
@@ -2304,3 +2309,38 @@ public pages.
 - Scripts use top-level `async function main()`; tsx runs them as CommonJS-compatible.
 - `scripts/tsconfig.json` sets `"types": ["node"]`; without it editors report `Cannot find name 'process'`.
 - A KyberSwap or DexScreener survey that prints raw JSON is too long to paste; summarize in the script.
+
+## Submission rules, checked 28 Nov 2026
+
+Read from the Quest page and the Official Rules on 28 Nov 2026. The page says dates, rewards and judging
+criteria may change, so check it again in the final week.
+
+- **Deadline.** The season runs Nov 5 to Dec 12, 2026. Submissions close at 11:59 PM UTC on Sat 12 Dec;
+  Base's clock is the official one. This replaced the 5 Dec close the plan above was written against.
+- **How to enter** (Rules §5). Both parts are required, and a submission is complete only once the form
+  is received:
+  1. A public post on X with a video demo explaining how the project works (a Loom recording is the
+     suggested format), tagging @buildonbase.
+  2. The official submission form from the Quest page, with the link to that post, the track
+     (Agentic Stock Finance), and a clear description of what was built during the Quest Period.
+- **Requirements** (Rules §6). Built on, or meaningfully integrated with, Base and fitting the track; no
+  claim of a relationship with or endorsement by Base, Coinbase, a token issuer or a listed company, and
+  no claim of rights in an underlying company; no unnecessary personal information. Testnet is allowed
+  and not judged less favourably. One submission per track.
+- **The track.** Agentic Stock Finance: $21,000 in prizes, $20,000 of it from Base, plus partner
+  programs from Bankr ($1,000, mentorship and introductions) and BaseStonk (launch support). The page's
+  example ideas include agents that earn a stock treasury, research-to-portfolio agents and
+  agent-managed rebalancing, all three of which Surplus does.
+- **Judging.** The rules say judges score against criteria on the Quest page, weighted equally unless
+  the page says otherwise. On 28 Nov the page published none. A third-party repository quotes 50%
+  traction (real usage, verified onchain), 25% product and 25% build in public; that could not be
+  confirmed on the official page.
+- **Build-in-public award.** $6,000, community-voted, for teams that share their progress on X through
+  the season, tagging @buildonbase.
+- **Builder Codes.** The Quest page links Base's Builder Codes, an ERC-8021 suffix on transaction
+  calldata that lets indexers attribute onchain activity to an app or agent, with a guide for agents.
+  Not required by the rules; worth adding if traction is judged onchain.
+
+Sources: https://www.base.org/stocksmaxxing, https://www.base.org/stocksmaxxing/rules,
+https://docs.base.org/build-on-base/assign-user-attributes
+
