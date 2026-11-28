@@ -528,6 +528,32 @@ export interface ExecuteResult {
     }[];
     /** Legs whose swap did not execute. Not booked. */
     unfilled?: { symbol: string; usdcIn: string; reason: string }[];
+    /** The swap that stopped the rest, and why. Absent from older servers; null when nothing stopped. */
+    stopped?: { symbol: string; reason: string } | null;
+}
+
+/**
+ * Whether an execute did everything it was asked, some of it, or none.
+ *
+ * Read from what came back, never assumed from a 200: an execute that stops part way still answers ok,
+ * because the swaps before the stop did happen and are booked. The desk once titled that "Filled with
+ * real money" and marked the proposal settled.
+ */
+export function executeOutcome(r: ExecuteResult): {
+    kind: "filled" | "partial" | "none";
+    /** One line naming where it stopped and why, when it stopped. */
+    stoppedLine: string | null;
+} {
+    const unfilled = r.unfilled ?? [];
+    const stopped = r.stopped ?? null;
+    if (unfilled.length === 0 && stopped === null) return { kind: "filled", stoppedLine: null };
+    const at = stopped?.symbol ?? unfilled[0]?.symbol ?? "a swap";
+    const why = stopped?.reason ?? unfilled[0]?.reason ?? "it did not execute";
+    return {
+        kind: r.fills.length === 0 ? "none" : "partial",
+        // the executor's reason already names the token, so it is not said twice
+        stoppedLine: why.startsWith(at) ? `${why}.` : `${at}: ${why}.`,
+    };
 }
 
 /** One position a sale proposal would dispose of, valued at a live sell quote. */

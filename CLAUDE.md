@@ -58,7 +58,7 @@ npx tsx scripts/demo-research.ts             # real research brief (costs a few 
 node scripts/spike-edgar.mjs            # read-only SEC shape check
 ```
 
-Last known test count: core 32 files, 413 tests. API 15 files, 311 tests (41 fewer without `DATABASE_URL`). Web 3 files, 91 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 41 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
+Last known test count: core 32 files, 413 tests. API 15 files, 314 tests (41 fewer without `DATABASE_URL`). Web 3 files, 94 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 41 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
 
 The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed, and is a throwaway key. Since
 27 Nov 2026 that wallet holds real USDC on Base mainnet, so a buy against production spends money.
@@ -229,6 +229,16 @@ The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed
 - The desk never shows a parse error for a write. A reply that is not the agent's JSON (the host's page
   when it stops a request at 60 s, a dropped connection) is an `ApiError` with `unclear` set, and the
   desk says the outcome is not known and how to find out, because after an execute it may have traded.
+- **A swap that stops before signing says where, and leaves nothing behind.** On 28 Nov 2026 two
+  proposals stopped part way (AMZNc, then MSFTc) and the reason was shown once on the desk among the NAV
+  notes and kept nowhere; the MSFTc approval stayed with the router. The executor now tracks the step
+  an order reached (`SwapStep`), throws `SwapNotSent` naming it, logs `swap_not_sent`, and withdraws any
+  approval it made before stopping. Execute returns the stop as `stopped`, apart from the gates'
+  `warnings`, and the FAILED record carries the reason. Approvals are always set to exactly the order's
+  amount, replacing a larger one, so a swap uses all of it. The desk reads the outcome with
+  `executeOutcome` and never calls a partial execute filled.
+- A stale NAV (over an hour, so whenever the US market is closed) only warns and skips the deviation
+  check; it never stops a swap.
 - The execution journal records a swap's direction (`side`, `unitsInMinor`). A sale's `amountOutMinor` is
   USDC, not tokens, so without the direction `positions()` would add the proceeds as units and lose the
   disposal, then report the books short of tokens they had correctly sold. A sale also does not count

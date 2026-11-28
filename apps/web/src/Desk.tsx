@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import type { InvestmentGap } from "./api";
 import {
-    api, formatUsdc, ApiError, outcomeUnknown, unknownOutcomeLines,
+    api, formatUsdc, ApiError, outcomeUnknown, unknownOutcomeLines, executeOutcome,
     type Mandate, type OwnerBrief, type Proposal, type SyncResult, type InvestLedger, type ExecuteResult,
     type ExecutionStatus, type PositionsView, type BriefClaim, type BriefSource,
 } from "./api";
@@ -149,8 +149,24 @@ export function Desk({ tab, address, onSignedOut }: { tab: DeskTab; address: str
             if (proposal === null) return null;
             const r = await api.execute(proposal.id);
             setFills(r);
-            setProposal({ ...proposal, state: "SETTLED" });
+            const outcome = executeOutcome(r);
+            setProposal({ ...proposal, state: outcome.kind === "filled" ? "SETTLED" : "FAILED" });
             await refresh();
+            if (outcome.kind !== "filled") {
+                const where = (r.stopped?.symbol ?? r.unfilled?.[0]?.symbol) ?? "a swap";
+                return {
+                    tone: "stop",
+                    title: outcome.kind === "partial" ? `Partly filled: stopped at ${where}` : `Not filled: stopped at ${where}`,
+                    lines: [
+                        outcome.stoppedLine ?? "",
+                        outcome.kind === "partial"
+                            ? `${count(r.fills.length, "fill")} went through before it and ${r.fills.length === 1 ? "is" : "are"} booked${r.simulated ? ", simulated" : ", with real money"}. Nothing after it was sent.`
+                            : "No swap went through.",
+                        "The proposal is closed as failed. Propose again for what is left.",
+                        ...(r.warnings.length > 0 ? [`Notes from the checks: ${r.warnings.join(" ")}`] : []),
+                    ],
+                };
+            }
             return {
                 tone: "ok",
                 title: r.simulated ? "Filled, simulated" : "Filled with real money",

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { explorerTx, explorerTokenBalance, networkName, shortHash } from "../src/explorer";
-import { change, changeWords, formatUnits, gainWords, ordered, saleTotals } from "../src/Holdings";
-import { normalizeHoldings, readReply, outcomeUnknown, unknownOutcomeLines, ApiError } from "../src/api";
+import { change, changeWords, formatUnits, gainWords, ordered, saleTitle, saleTotals } from "../src/Holdings";
+import { normalizeHoldings, readReply, outcomeUnknown, unknownOutcomeLines, ApiError, executeOutcome, type ExecuteResult } from "../src/api";
 import { stepStates, activeStep } from "../src/steps";
 import {
     percentToBps, bpsToPercent, isAmount, toSeconds, parseThemeTargets, formatThemeTargets,
@@ -693,5 +693,34 @@ describe("a reply that is not the agent's", () => {
         expect(lines[1]).toMatch(/may have been sent/);
         expect(lines[1]).toMatch(/Book tab/);
         expect(unknownOutcomeLines("approve", new Error("lost"))[1]).toMatch(/Reload the desk/);
+    });
+});
+
+describe("an execute that stopped part way", () => {
+    const fill = { symbol: "NVDAc", usdcIn: "33666", price: "1", quantity: "22826" };
+    const base: ExecuteResult = { id: "p1", simulated: false, warnings: ["NAV is 1046 min old, deviation check skipped"], fills: [] };
+
+    it("is not called filled because the request succeeded", () => {
+        // 28 Nov: NVDAc and MSFTc filled, AMZNc stopped, and the desk said "Filled with real money"
+        const r: ExecuteResult = {
+            ...base, fills: [fill, { ...fill, symbol: "MSFTc" }],
+            unfilled: [{ symbol: "AMZNc", usdcIn: "29841", reason: "the swap did not execute" }],
+            stopped: { symbol: "AMZNc", reason: "AMZNc stopped at building the route: Build expects 1 out, below the agreed floor of 2. Nothing was sent for it" },
+        };
+        const o = executeOutcome(r);
+        expect(o.kind).toBe("partial");
+        expect(o.stoppedLine).toBe("AMZNc stopped at building the route: Build expects 1 out, below the agreed floor of 2. Nothing was sent for it.");
+        expect(saleTitle(o.kind, false)).toBe("Partly sold, onchain");
+    });
+
+    it("names the leg even from a server that does not say why", () => {
+        const o = executeOutcome({ ...base, unfilled: [{ symbol: "MSFTc", usdcIn: "1", reason: "the swap did not execute" }] });
+        expect(o.kind).toBe("none");
+        expect(o.stoppedLine).toBe("MSFTc: the swap did not execute.");
+        expect(saleTitle(o.kind, false)).toBe("Not sold");
+    });
+
+    it("is filled when nothing stopped", () => {
+        expect(executeOutcome({ ...base, fills: [fill], unfilled: [], stopped: null })).toEqual({ kind: "filled", stoppedLine: null });
     });
 });

@@ -458,6 +458,8 @@ export class Treasury {
              * then: money that has already moved has to be booked however long the swaps took.
              */
             checkedAt?: Date;
+            /** What stopped the swaps part way, kept on the FAILED record so it can be read later. */
+            stoppedBy?: string;
         },
     ): ExecuteResult {
         const rec = this.get(id);
@@ -510,7 +512,7 @@ export class Treasury {
             throw e;
         }
         rec.fills = booked.fills;
-        this.close(rec, booked.unfilled);
+        this.close(rec, booked.unfilled, i.stoppedBy);
         return { ok: true, ...booked };
     }
 
@@ -539,14 +541,15 @@ export class Treasury {
         return { fills };
     }
 
-    private close(rec: ProposalRecord, unfilled: readonly unknown[]): void {
+    private close(rec: ProposalRecord, unfilled: readonly unknown[], stoppedBy?: string): void {
         // The money that did move is booked; a proposal that did not all happen is not settled. The owner
         // proposes again for the remainder rather than this pretending.
         if (unfilled.length === 0) return rec.machine.transition("SETTLED", this.now());
         rec.machine.transition(
             "FAILED",
             this.now(),
-            `${unfilled.length} of ${rec.proposal.legs.length} legs did not fully execute`,
+            `${unfilled.length} of ${rec.proposal.legs.length} legs did not fully execute` +
+                (stoppedBy === undefined ? "" : `: ${stoppedBy}`),
         );
     }
 

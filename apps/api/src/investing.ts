@@ -859,6 +859,8 @@ export class InvestingEngine {
             }[];
             /** Legs whose swap did not execute. Not booked, and the proposal is not settled. */
             unfilled: { symbol: string; usdcIn: string; reason: string }[];
+            /** The swap that stopped the rest, and why. Null when every swap went out. */
+            stopped: { symbol: string; reason: string } | null;
             simulated: boolean;
             warnings: string[];
         }
@@ -905,7 +907,7 @@ export class InvestingEngine {
         const checkedAt = this.now();
         const sending = live && this.treasury.preflight(id, fresh.prices, checkedAt).length === 0;
         let realized: Map<number, RealizedFill[]> | undefined;
-        let problems: string[] = [];
+        let stopped: { symbol: string; reason: string } | null = null;
         if (sending) {
             // The whole proposal under one lease, so no other request's swaps are signed in between.
             const send = () => this.sendSwaps(id, rec.proposal.legs, fresh.quotes);
@@ -923,7 +925,7 @@ export class InvestingEngine {
                     ],
                 };
             }
-            ({ realized, problems } = sent.value);
+            ({ realized, stopped } = sent.value);
         }
 
         let result;
@@ -934,6 +936,7 @@ export class InvestingEngine {
                 blocks,
                 ...(sending && { checkedAt }),
                 ...(realized !== undefined && { realized }),
+                ...(stopped !== null && { stoppedBy: stopped.reason }),
             });
         } finally {
             // Saved however it ended. Books first, so a proposal never reads as settled ahead of them.
@@ -945,7 +948,10 @@ export class InvestingEngine {
         return {
             ok: true,
             simulated: !sending,
-            warnings: [...warnings(gates), ...problems],
+            // The gates' notes only. What stopped the swaps is its own field, because a desk that listed
+            // it among "NAV is stale" notes is how a half-executed proposal went unexplained on 28 Nov.
+            warnings: warnings(gates),
+            stopped,
             unfilled: result.unfilled.map((x) => ({ symbol: x.symbol, usdcIn: x.usdcIn.toString(), reason: x.reason })),
             fills: result.fills.map((f) => ({
                 symbol: f.symbol,
@@ -976,28 +982,30 @@ export class InvestingEngine {
         id: string,
         legs: readonly Leg[],
         quotes: ReadonlyMap<string, Quote>,
-    ): Promise<{ realized: Map<number, RealizedFill[]>; problems: string[] }> {
+    ): Promise<{ realized: Map<number, RealizedFill[]>; stopped: { symbol: string; reason: string } | null }> {
         const executor = this.deps.executor!;
         const plan = swapPlan(legs, this.mandates.current().terms.maxTradeUsdc);
         const realized = new Map<number, RealizedFill[]>();
-        const problems: string[] = [];
+        let stopped: { symbol: string; reason: string } | null = null;
 
         for (const [position, order] of plan.entries()) {
             const quote = quotes.get(order.asset.toLowerCase());
             if (quote === undefined) {
-                problems.push(`${order.symbol}: no usable quote, so nothing was sent for it`);
+                stopped = { symbol: order.symbol, reason: `${order.symbol} had no usable quote. Nothing was sent for it` };
+                log.warn("swap_not_sent", `${order.symbol} had no usable quote`, { proposal: id, position, symbol: order.symbol, step: "quote" });
                 break;
             }
             try {
                 const filled = await executor.fill(order, quote, `${id}:${position}`);
                 this.attribute(realized, legs, plan, position, filled.amountOut, filled.transaction);
             } catch (e) {
-                problems.push(`${order.symbol}: ${e instanceof Error ? e.message : String(e)}`);
+                // The executor has logged where it stopped; this keeps the reason with the proposal.
+                stopped = { symbol: order.symbol, reason: e instanceof Error ? e.message : String(e) };
                 break;
             }
         }
 
-        return { realized, problems };
+        return { realized, stopped };
     }
 
     /** Adds one swap's result to the legs that paid for it, each under that swap's own transaction. */

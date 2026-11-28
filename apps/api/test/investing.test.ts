@@ -1379,7 +1379,14 @@ describe("executing for real", () => {
         const result = await e.execute("p1");
         expect(result.ok).toBe(true);
         if (!result.ok) return;
-        expect(result.warnings.join(" ")).toMatch(/swap reverted on chain/);
+        // what stopped it is its own field, not one more line among the gates' notes
+        expect(result.stopped?.symbol).toBe("NVDAc");
+        expect(result.stopped?.reason).toMatch(/swap reverted on chain/);
+        expect(result.warnings.join(" ")).not.toMatch(/swap reverted on chain/);
+        // and the failed record says why, so it can still be read once the response is gone
+        const failed = e.treasury.proposal("p1").machine.history().at(-1);
+        expect(failed?.to).toBe("FAILED");
+        expect(failed?.reason).toMatch(/swap reverted on chain/);
         // nothing was booked for the leg whose swap failed
         expect(result.fills.every((f) => f.symbol !== "NVDAc")).toBe(true);
         expect(result.unfilled.some((x) => x.symbol === "NVDAc")).toBe(true);

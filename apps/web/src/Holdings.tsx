@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Reveal } from "./motion";
 import { Button } from "./Chrome";
-import { api, ApiError, formatUsdc, outcomeUnknown, unknownOutcomeLines, type ExecuteResult, type ExitProposal, type Holding, type Holdings } from "./api";
+import { api, ApiError, executeOutcome, formatUsdc, outcomeUnknown, unknownOutcomeLines, type ExecuteResult, type ExitProposal, type Holding, type Holdings } from "./api";
 import { explorerTokenBalance, explorerTx, shortHash } from "./explorer";
 import { currentAccount, describeWalletError, ensureChain, signTypedData } from "./wallet";
 
@@ -262,6 +262,13 @@ export function HoldingsPanel({ wallet, owner, real, onChanged }: {
     );
 }
 
+/** The sale panel's title once it has run: never "Sold" for a sale that did not go through. */
+export function saleTitle(kind: "filled" | "partial" | "none", simulated: boolean): string {
+    if (kind === "none") return "Not sold";
+    if (kind === "partial") return simulated ? "Partly sold, simulated" : "Partly sold, onchain";
+    return simulated ? "Sold, simulated" : "Sold, onchain";
+}
+
 function Row({ h, valued, wallet, onSell, selling }: {
     h: Holding;
     valued: boolean;
@@ -353,8 +360,8 @@ function SalePanel({ sale, busy, error, real, wallet, decimals, onApprove, onExe
             aria-live="polite">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <h3 className="text-base font-semibold">
-                    {sale.stage === "done"
-                        ? sale.result?.simulated === false ? "Sold, onchain" : "Sold, simulated"
+                    {sale.stage === "done" && sale.result !== undefined
+                        ? saleTitle(executeOutcome(sale.result).kind, sale.result.simulated)
                         : "Sale proposal"}
                 </h3>
                 <button type="button" onClick={onClose} disabled={busy !== null}
@@ -420,9 +427,9 @@ function SalePanel({ sale, busy, error, real, wallet, decimals, onApprove, onExe
                             balance, not to operating cash, so it is not swept into the reserve again.
                         </p>
                     )}
-                    {(sale.result.unfilled ?? []).map((u) => (
-                        <p key={u.symbol} className="m-0 text-flag">{u.symbol} was not sold: {u.reason}.</p>
-                    ))}
+                    {executeOutcome(sale.result).stoppedLine !== null && (
+                        <p className="m-0 text-flag">{executeOutcome(sale.result).stoppedLine} Nothing after it was sent.</p>
+                    )}
                     {sale.result.warnings.map((w) => <p key={w} className="m-0 text-amber">{w}</p>)}
                     {sale.result.simulated === false && (
                         <p className="m-0 text-dim">The transaction is listed under the token above, and the books are checked against the wallet below.</p>

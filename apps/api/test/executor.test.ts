@@ -3,7 +3,7 @@ import { parseUsdc as u } from "@surplus/core";
 import { privateKeyToAccount } from "viem/accounts";
 import { keccak256 } from "viem";
 import {
-    SwapExecutor, ExecutorRefused, openExecutor, ReceiptTimeout, RECOVERY_WAIT_MS, WALLET_BUSY, type ChainAccess,
+    SwapExecutor, ExecutorRefused, SwapNotSent, openExecutor, ReceiptTimeout, RECOVERY_WAIT_MS, WALLET_BUSY, type ChainAccess,
 } from "../src/executor";
 import { MemoryJournal } from "../src/journal";
 
@@ -114,7 +114,8 @@ describe("sending a swap without losing track of it", () => {
         const base: ChainAccess = {
             readUsdc: async (fn) => {
                 calls.push(`read:${fn}`);
-                return fn === "balanceOf" ? u("100.00") : u("1000.00");
+                // the allowance is exactly what the built route spends, so no approval is sent by default
+                return fn === "balanceOf" ? u("100.00") : u("1.00");
             },
             approve: async () => { calls.push("approve"); return HASH; },
             simulate: async () => {
@@ -514,6 +515,54 @@ describe("sending a swap without losing track of it", () => {
             expect(await journal.lease("next", 90_000)).toBe(false);
             now = 90_001;
             expect(await journal.lease("next", 90_000)).toBe(true);
+        });
+    });
+
+    describe("an order that stops before it is signed", () => {
+        /** A chain whose USDC allowance is real state, so approvals and their withdrawal can be seen. */
+        const withAllowance = (start: bigint, over: Partial<ChainAccess> = {}) => {
+            let allowance = start;
+            const fake = fakeChain({
+                readUsdc: async (fn) => (fn === "balanceOf" ? u("100.00") : allowance),
+                approve: async (_spender, amount) => { fake.calls.push(`approve:${amount}`); allowance = amount; return HASH; },
+                ...over,
+            });
+            return { ...fake, allowance: () => allowance };
+        };
+
+        it("says which step stopped it, and leaves nothing in the journal", async () => {
+            const journal = new MemoryJournal();
+            const { chain, calls } = withAllowance(0n);
+            const failing = async () => { throw new Error("Build expects 900 out, below the agreed floor of 990"); };
+            const ex = new SwapExecutor(config({ chain, journal, build: failing } as never) as never);
+
+            const err = await ex.fill(order, quote, "p1:2").catch((e: unknown) => e);
+            expect(err).toBeInstanceOf(SwapNotSent);
+            expect((err as SwapNotSent).step).toBe("route");
+            expect((err as Error).message).toMatch(/NVDAc stopped at building the route: Build expects 900 out/);
+            // nothing was approved, so nothing is taken back, and the claim is released for a retry
+            expect(calls.some((c) => c.startsWith("approve"))).toBe(false);
+            expect(await journal.find("p1:2")).toBeNull();
+        });
+
+        it("takes back the approval when the simulation then refuses the swap", async () => {
+            // what 28 Nov left behind: MSFTc approved, the swap never sent, 0.020571 USDC still approved
+            const journal = new MemoryJournal();
+            const fake = withAllowance(0n, {
+                simulate: async () => { throw new Error("execution reverted: TRANSFER_FROM_FAILED"); },
+            });
+            const err = await executorWith(fake.chain, journal).fill(order, quote, "p1:1").catch((e: unknown) => e);
+            expect((err as SwapNotSent).step).toBe("simulation");
+            expect(fake.calls.filter((c) => c.startsWith("approve"))).toEqual([`approve:${u("1.00")}`, "approve:0"]);
+            expect(fake.allowance()).toBe(0n);
+            expect(fake.calls).not.toContain("sign");
+            expect(await journal.find("p1:1")).toBeNull();
+        });
+
+        it("approves exactly the order, replacing a larger allowance left from before", async () => {
+            const fake = withAllowance(u("5.00"));
+            await executorWith(fake.chain, new MemoryJournal()).fill(order, quote, "p1:0");
+            expect(fake.calls.filter((c) => c.startsWith("approve"))).toEqual([`approve:${u("1.00")}`]);
         });
     });
 });

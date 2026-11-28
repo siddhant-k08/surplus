@@ -184,7 +184,35 @@ export interface FilledOrder {
     gasUsed: bigint;
 }
 
+interface Approved { router: `0x${string}`; token?: `0x${string}`; symbol: string }
+/** Where an order is, shared with the caller so a failure can say how far it got. */
+interface Progress { step: SwapStep; approved: Approved | null }
+
 export class ExecutorRefused extends Error {}
+
+/** How far an order got before it stopped. Everything before "sent" means nothing reached the chain. */
+export type SwapStep = "checks" | "route" | "approval" | "simulation" | "signing" | "sent";
+
+const STEP_WORDS: Record<Exclude<SwapStep, "sent">, string> = {
+    checks: "the pre-trade checks",
+    route: "building the route",
+    approval: "the approval",
+    simulation: "the simulation",
+    signing: "signing",
+};
+
+/**
+ * An order that stopped before its swap was signed: nothing for it reached the chain except, perhaps,
+ * an approval, which is withdrawn. Says which step it stopped at, because "it failed" is not something
+ * anyone can act on, and on 28 Nov 2026 two proposals stopped part way with the reason shown once on the
+ * desk and kept nowhere.
+ */
+export class SwapNotSent extends ExecutorRefused {
+    constructor(readonly symbol: string, readonly step: Exclude<SwapStep, "sent">, readonly reason: string) {
+        super(`${symbol} stopped at ${STEP_WORDS[step]}: ${reason}. Nothing was sent for it`);
+        this.name = "SwapNotSent";
+    }
+}
 
 export class SwapExecutor {
     private readonly account;
@@ -308,8 +336,10 @@ export class SwapExecutor {
      * away from an empty wallet, and the convenience is worth nothing when the amounts are this small.
      */
     private async ensureAllowance(router: `0x${string}`, amount: bigint): Promise<Hash | null> {
+        // Exactly the amount, even when more is already approved: the swap then uses all of it and
+        // nothing is left with the router afterwards. Reusing a larger allowance left the difference.
         const current = await this.allowance(router);
-        if (current >= amount) return null;
+        if (current === amount) return null;
 
         const hash = await this.chain.approve(router, amount);
         const receipt = await this.chain.waitFor(hash, APPROVAL_WAIT_MS);
@@ -331,7 +361,7 @@ export class SwapExecutor {
         symbol: string,
     ): Promise<Hash | null> {
         const current = await this.chain.tokenAllowance(token, router);
-        if (current >= amount) return null;
+        if (current === amount) return null;
 
         const hash = await this.chain.approveToken(token, router, amount);
         const receipt = await this.chain.waitFor(hash, APPROVAL_WAIT_MS);
@@ -404,10 +434,57 @@ export class SwapExecutor {
         // Renewed per order, so a proposal of several swaps does not outlive its own lease.
         if (!(await this.journal.lease(holder, LEASE_MS))) throw new ExecutorRefused(WALLET_BUSY);
 
+        const progress: Progress = { step: "checks", approved: null };
+        try {
+            return await this.attempt(order, quote, key, progress);
+        } catch (e) {
+            if (progress.step === "sent" || e instanceof SwapNotSent) throw e;
+            const reason = e instanceof Error ? e.message : String(e);
+            // Approved and then stopped: the approval would sit with the router until a later order used
+            // it. Taken back now, while this request still holds the wallet.
+            const withdrawn = progress.approved === null ? null : await this.withdraw(progress.approved);
+            log.warn("swap_not_sent", `${order.symbol} stopped before signing at ${progress.step}`, {
+                key,
+                symbol: order.symbol,
+                side: order.side ?? "buy",
+                step: progress.step,
+                usdcInMinor: order.usdcIn.toString(),
+                approvalWithdrawn: withdrawn,
+                ...errorFields(e),
+            });
+            throw new SwapNotSent(order.symbol, progress.step, reason);
+        }
+    }
+
+    /** Takes back an approval an order no longer needs. Best effort: a failure is logged, not thrown. */
+    private async withdraw(a: Approved): Promise<boolean> {
+        try {
+            const current = a.token === undefined
+                ? await this.allowance(a.router)
+                : await this.chain.tokenAllowance(a.token, a.router);
+            if (current === 0n) return true;
+            const hash = a.token === undefined
+                ? await this.chain.approve(a.router, 0n)
+                : await this.chain.approveToken(a.token, a.router, 0n);
+            const receipt = await this.chain.waitFor(hash, APPROVAL_WAIT_MS);
+            log.info("approval_withdrawn", "took back the approval of an order that was not sent", {
+                symbol: a.symbol, transaction: hash, status: receipt.status,
+            });
+            return receipt.status === "success";
+        } catch (e) {
+            log.warn("approval_not_withdrawn", `${a.symbol}: the approval could not be taken back`, {
+                symbol: a.symbol, ...errorFields(e),
+            });
+            return false;
+        }
+    }
+
+    private async attempt(order: SwapOrder, quote: Quote, key: string, progress: Progress): Promise<FilledOrder> {
         const claimed = await this.journal.find(key);
         if (claimed !== null) {
             // This order has been here before. Whatever happened to it, the answer is in the journal or
             // on the chain, and the one thing that must not happen is a second swap for the same order.
+            progress.step = "sent";
             return this.resume(claimed);
         }
 
@@ -443,9 +520,13 @@ export class SwapExecutor {
             key, symbol: order.symbol, asset: order.asset, usdcInMinor: order.usdcIn,
             ...(selling && { side: "sell" as const, unitsInMinor: unitsIn }),
         });
-        if (reserved.status !== "pending") return this.resume(reserved);
+        if (reserved.status !== "pending") {
+            progress.step = "sent";
+            return this.resume(reserved);
+        }
 
         try {
+            progress.step = "route";
             const floor = minOut(quote.amountOut, order.maxSlippageBps);
             const built = await this.build({
                 quote,
@@ -455,6 +536,13 @@ export class SwapExecutor {
                 minOut: floor,
             });
 
+            progress.step = "approval";
+            // Marked before the transaction, so an approval that lands while its wait times out is still
+            // taken back.
+            progress.approved = {
+                router: built.router, symbol: order.symbol,
+                ...(selling && { token: order.asset as `0x${string}` }),
+            };
             if (selling) {
                 await this.ensureTokenAllowance(
                     order.asset as `0x${string}`, built.router, built.amountIn, order.symbol,
@@ -464,12 +552,15 @@ export class SwapExecutor {
             }
 
             // Free, and read before anything is paid for. A swap that would revert is a swap not sent.
+            progress.step = "simulation";
             await this.chain.simulate({ to: built.router, data: built.data });
 
             // Signed, recorded, then broadcast. In that order, so a crash can never leave a transaction
             // on the chain that nothing here knows the hash of.
+            progress.step = "signing";
             const signed = await this.chain.sign({ to: built.router, data: built.data });
             await this.journal.recordSigned(key, signed.hash, signed.raw);
+            progress.step = "sent";
             await this.chain.broadcast(signed.raw);
 
             const receipt = await this.chain.waitFor(signed.hash, FILL_WAIT_MS);
