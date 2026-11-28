@@ -5,6 +5,8 @@ import {
     openLedger,
     openMandateFrom,
     flushNewEntries,
+    appendFacts,
+    LedgerConflictError,
     parseUsdc as u,
     type LedgerTx,
     type MandateTerms,
@@ -82,6 +84,47 @@ describeDb("the configured database", () => {
 });
 
 describeDb("the ledger in Postgres", () => {
+    it("refuses an entry at an id another process already used, and writes nothing of the batch", async () => {
+        // Two instances that read the same book both hand out the next id. Skipping the second write as a
+        // retry is how a sale disappeared from the books without an error.
+        const store = new PgLedgerStore(scratch.sql, "sales-clash");
+        const a = await openLedger(store);
+        const b = await openLedger(store);
+        post(a, 1, "0xaaa");
+        post(b, 2, "0xbbb");
+        post(b, 3, "0xccc");
+        await store.append(a.all());
+        await expect(store.append(b.all())).rejects.toBeInstanceOf(LedgerConflictError);
+        // all or nothing: 0xccc's id was free, and it still did not land on its own
+        expect((await store.load()).map((t) => t.txHash)).toEqual(["0xaaa"]);
+    });
+
+    it("still treats a retry of the same entry as already written", async () => {
+        const store = new PgLedgerStore(scratch.sql, "sales-retry-same");
+        const live = new Ledger();
+        post(live, 1, "0xaaa");
+        await store.append(live.all());
+        await store.append(live.all());
+        expect((await store.load()).length).toBe(1);
+    });
+
+    it("keeps both sales when two instances book one at the same time", async () => {
+        const store = new PgLedgerStore(scratch.sql, "sales-race");
+        const a = await openLedger(store);
+        const b = await openLedger(store);
+        post(a, 1, "0xaaa");
+        post(b, 2, "0xbbb");
+        expect(await appendFacts(a, store, 0)).toBe(1);
+        // b's sale is moved after a's rather than dropped, and b's cursor stays in b's own numbering
+        expect(await appendFacts(b, store, 0)).toBe(1);
+        const stored = await store.load();
+        expect(stored.map((t) => t.txHash)).toEqual(["0xaaa", "0xbbb"]);
+        expect(stored.map((t) => t.id)).toEqual([1, 2]);
+        // and writing it again changes nothing
+        expect(await appendFacts(b, store, 0)).toBe(1);
+        expect((await store.load()).length).toBe(2);
+    });
+
     it("round-trips every field, and the restored ledger refuses a replayed settlement", async () => {
         const store = new PgLedgerStore(scratch.sql, "sales-roundtrip");
         const live = new Ledger();

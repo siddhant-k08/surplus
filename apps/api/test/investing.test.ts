@@ -1448,16 +1448,16 @@ describe("executing for real", () => {
         expect(reconcileInternal(e.treasury.ledger).ok).toBe(true);
     });
 
-    it("sends nothing at all without an executor, and says the fills are simulated", async () => {
+    it("refuses to execute without an executor rather than book a simulated fill in the mainnet book", async () => {
         const e = await mainnetEngine();
         await approved(e);
         const result = await e.execute("p1");
-        expect(result.ok).toBe(true);
-        if (!result.ok) return;
-        expect(result.simulated).toBe(true);
-        expect(result.fills.length).toBeGreaterThan(0);
-        expect(e.treasury.ledger.all().find((x) => x.type === "PURCHASE_SETTLED")?.memo)
-            .toContain("SIMULATED");
+        expect(result.ok).toBe(false);
+        if (result.ok) return;
+        expect(result.reasons.join(" ")).toMatch(/no trading executor/);
+        // nothing booked, and the proposal is still waiting for a real execution
+        expect(e.treasury.ledger.all().some((x) => x.type === "PURCHASE_SETTLED")).toBe(false);
+        expect(e.treasury.state("p1")).toBe("APPROVED");
     });
 });
 

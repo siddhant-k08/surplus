@@ -58,7 +58,7 @@ npx tsx scripts/demo-research.ts             # real research brief (costs a few 
 node scripts/spike-edgar.mjs            # read-only SEC shape check
 ```
 
-Last known test count: core 32 files, 411 tests. API 14 files, 296 tests (about 35 fewer without `DATABASE_URL`). Web 3 files, 87 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 25 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
+Last known test count: core 32 files, 413 tests. API 15 files, 304 tests (40 fewer without `DATABASE_URL`). Web 3 files, 87 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 40 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
 
 The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed, and is a throwaway key. Since
 27 Nov 2026 that wallet holds real USDC on Base mainnet, so a buy against production spends money.
@@ -83,6 +83,14 @@ The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed
   per rebuild would exhaust the database's ceiling) and skipping execution recovery (that belongs to
   taking over from a predecessor, not to noticing a neighbour's write). Absent for files, where one
   process owns the disk.
+- **An entry id is assigned in memory, so two instances can both assign the same one.** The Postgres
+  insert once skipped a row whose id was taken as if it were a retry, and a sale settled on one instance
+  while another booked its own vanished with no error. `PgLedgerStore.append` now writes a batch in one
+  transaction and throws `LedgerConflictError` when a stored row at one of its ids is a different entry;
+  a retry of the identical entry is still accepted. The sales path writes with `appendFacts`, which
+  replays a sale on top of what storage now holds, because a sale is a fact. Entries that came from a
+  decision (a purchase, a cost) are never moved onto a book they were not made against: there the
+  conflict surfaces as an error and the next request rebuilds from storage.
 - **A proposal is stored, not remembered** (`packages/core/src/proposalstore.ts`). Propose, approve and
   execute are three requests, and the staleness rebuild above fires on the ledger entries propose itself
   writes, so a proposal held in memory was gone before the signature arrived and every approval in
@@ -199,6 +207,15 @@ The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed
 - Real swaps live in `apps/api/src/executor.ts` and refuse to exist without `MAINNET_ENABLED`, a positive spend cap and a key. A fill is booked only from a confirmed receipt with status success; `parseBuiltSwap` refuses calldata that would spend more than was quoted. Deployment notes are in `docs/DEPLOY.md`.
 - A swap is simulated, then signed, then written to the execution journal (`apps/api/src/journal.ts`), and only then broadcast. Signing fixes the hash without putting it on the chain, so a crash after that point can always be resolved against the chain, and the raw bytes are kept so recovery rebroadcasts the same transaction rather than building a second one. `recover()` runs before the server serves anything. The onchain spend cap is counted from the journal, never from a field: anything not known to have failed counts.
 - Operational events are one JSON line each with a stable `event` name (`apps/api/src/log.ts`); `sale_not_recorded` and `execution_unresolved` are the two worth alerting on. Redaction is by context, never by shape: a private key and a transaction hash are the same shape, and masking that would destroy the field those lines exist to carry.
+- `INVEST_MODE=mainnet` refuses to start without an executor (`requireExecutorFor` in
+  `apps/api/src/app.ts`), and the engine refuses to execute a mainnet book without one. It used to fall
+  back to simulated fills, which wrote a position the wallet did not hold into the append-only real book
+  whenever a key, RPC URL or cap went missing on a redeploy.
+- Receipt waits are bounded below the host's 60 s request limit (`FILL_WAIT_MS`, `APPROVAL_WAIT_MS`,
+  `RECOVERY_WAIT_MS` in `executor.ts`). Recovery runs before anything is served, so an unbounded wait on a
+  swap that never confirms would take every route down, sales included. A signed swap is declared failed
+  only when the chain proves it can never confirm: the wallet's confirmed nonce has passed the swap's own
+  and the receipt is still missing on a second read after a pause.
 - The execution journal records a swap's direction (`side`, `unitsInMinor`). A sale's `amountOutMinor` is
   USDC, not tokens, so without the direction `positions()` would add the proceeds as units and lose the
   disposal, then report the books short of tokens they had correctly sold. A sale also does not count

@@ -1,5 +1,6 @@
 import {
-    createPublicClient, createWalletClient, http, erc20Abi, keccak256, parseEventLogs,
+    createPublicClient, createWalletClient, http, erc20Abi, keccak256, parseEventLogs, parseTransaction,
+    WaitForTransactionReceiptTimeoutError,
     type Hash, type TransactionReceipt,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
@@ -83,7 +84,11 @@ export interface ChainAccess {
     /** Signs without broadcasting, so the hash is known before the chain is. */
     sign(tx: { to: `0x${string}`; data: `0x${string}` }): Promise<{ hash: Hash; raw: `0x${string}` }>;
     broadcast(raw: `0x${string}`): Promise<Hash>;
-    waitFor(hash: Hash): Promise<ChainReceipt>;
+    /**
+     * Waits for the receipt, for at most `timeoutMs`. Throws `ReceiptTimeout` when it runs out, which
+     * says nothing about the transaction except that it has not confirmed yet.
+     */
+    waitFor(hash: Hash, timeoutMs?: number): Promise<ChainReceipt>;
     /** The receipt if the chain has one, or null if it has never seen the transaction. */
     receiptFor(hash: Hash): Promise<ChainReceipt | null>;
     /** Native balance, for gas. A wallet with USDC and no ETH cannot send anything. */
@@ -95,6 +100,35 @@ export interface ChainAccess {
     approveToken(token: `0x${string}`, spender: `0x${string}`, amount: bigint): Promise<Hash>;
     /** Which chain is actually on the other end of the RPC. */
     chainId(): Promise<number>;
+    /**
+     * How many transactions from this wallet have confirmed, which is the next nonce the chain will
+     * accept. Optional so a fake chain need not have one; without it no swap is ever declared dead.
+     */
+    confirmedNonce?(): Promise<number>;
+}
+
+/**
+ * How long a receipt is waited for. The function host stops a request at 60 s, so a wait has to end
+ * first or the process is killed mid-request. A swap that has not confirmed by then stays in the
+ * journal with its hash, and the next call picks it up.
+ */
+export const FILL_WAIT_MS = 40_000;
+/**
+ * Recovery runs before anything is served, sales included. A swap stuck there must cost a cold start a
+ * few seconds, not the whole request: waiting longer than the host allows would take every route down.
+ */
+export const RECOVERY_WAIT_MS = 10_000;
+/** An approval comes before the swap in the same request, so it gets a smaller share of the 60 s. */
+export const APPROVAL_WAIT_MS = 15_000;
+/** Between the two receipt reads that have to agree before a swap is declared dead. */
+const DEAD_RECHECK_MS = 3_000;
+
+/** The receipt did not arrive in time. The transaction may still confirm. */
+export class ReceiptTimeout extends Error {
+    constructor(readonly hash: Hash, readonly waitedMs: number) {
+        super(`no receipt for ${hash} after ${Math.round(waitedMs / 1000)} s; it may still confirm, and the next attempt will check`);
+        this.name = "ReceiptTimeout";
+    }
 }
 
 /** One thing checked before a real swap, and what was found. */
@@ -117,6 +151,8 @@ export interface ExecutorConfig {
     journal?: ExecutionJournal;
     /** Injectable so the ordering can be tested without a chain. */
     chain?: ChainAccess;
+    /** Injectable so tests need not wait between the two reads that declare a swap dead. */
+    sleep?: (ms: number) => Promise<void>;
     /**
      * How calldata is produced. The real one asks the aggregator.
      *
@@ -195,7 +231,15 @@ export class SwapExecutor {
                 return { hash: keccak256(raw), raw };
             },
             broadcast: async (raw) => publicClient.sendRawTransaction({ serializedTransaction: raw }),
-            waitFor: async (hash) => toReceipt(await publicClient.waitForTransactionReceipt({ hash })),
+            waitFor: async (hash, timeoutMs = FILL_WAIT_MS) => {
+                try {
+                    return toReceipt(await publicClient.waitForTransactionReceipt({ hash, timeout: timeoutMs }));
+                } catch (e) {
+                    if (e instanceof WaitForTransactionReceiptTimeoutError) throw new ReceiptTimeout(hash, timeoutMs);
+                    throw e;
+                }
+            },
+            confirmedNonce: async () => publicClient.getTransactionCount({ address: account.address, blockTag: "latest" }),
             nativeBalance: async () => publicClient.getBalance({ address: account.address }),
             tokenBalance: async (token) => publicClient.readContract({
                 address: token, abi: erc20Abi, functionName: "balanceOf", args: [account.address],
@@ -253,7 +297,7 @@ export class SwapExecutor {
         if (current >= amount) return null;
 
         const hash = await this.chain.approve(router, amount);
-        const receipt = await this.chain.waitFor(hash);
+        const receipt = await this.chain.waitFor(hash, APPROVAL_WAIT_MS);
         if (receipt.status !== "success") throw new Error(`USDC approval failed in ${hash}`);
         return hash;
     }
@@ -275,7 +319,7 @@ export class SwapExecutor {
         if (current >= amount) return null;
 
         const hash = await this.chain.approveToken(token, router, amount);
-        const receipt = await this.chain.waitFor(hash);
+        const receipt = await this.chain.waitFor(hash, APPROVAL_WAIT_MS);
         if (receipt.status !== "success") throw new Error(`${symbol} approval failed in ${hash}`);
         return hash;
     }
@@ -384,7 +428,7 @@ export class SwapExecutor {
             await this.journal.recordSigned(key, signed.hash, signed.raw);
             await this.chain.broadcast(signed.raw);
 
-            const receipt = await this.chain.waitFor(signed.hash);
+            const receipt = await this.chain.waitFor(signed.hash, FILL_WAIT_MS);
             if (receipt.status !== "success") {
                 await this.journal.settle(key, { status: "failed", detail: `reverted in ${signed.hash}` });
                 throw new Error(`swap for ${order.symbol} reverted in ${signed.hash}; nothing was filled`);
@@ -418,7 +462,7 @@ export class SwapExecutor {
      * but never reached the chain is rebroadcast rather than rebuilt, because rebuilding it would be a
      * different transaction and could spend the money twice.
      */
-    private async resume(record: ExecutionRecord): Promise<FilledOrder> {
+    private async resume(record: ExecutionRecord, waitMs = FILL_WAIT_MS): Promise<FilledOrder> {
         if (record.status === "filled") {
             if (record.txHash === undefined || record.amountOutMinor === undefined) {
                 throw new Error(`execution ${record.key} is recorded as filled but is missing its result`);
@@ -449,12 +493,19 @@ export class SwapExecutor {
         if (hash === undefined) throw new Error(`execution ${record.key} is marked sent with no hash`);
 
         let receipt = await this.chain.receiptFor(hash);
+        if (receipt === null && await this.neverMines(record, hash)) {
+            // Nothing of it reached the chain, so nothing was spent: the cap gets its share back and the
+            // order may be proposed again. Left unresolved, it would block the desk for good.
+            const detail = `${hash} can never confirm: its nonce was used by another transaction`;
+            await this.journal.settle(record.key, { status: "failed", detail });
+            throw new ExecutorRefused(`swap for ${record.symbol} was never sent: ${detail}; nothing was filled`);
+        }
         if (receipt === null && record.rawTx !== undefined) {
             // signed, recorded, and the broadcast never landed. The same bytes, so the same transaction.
             await this.chain.broadcast(record.rawTx as `0x${string}`);
-            receipt = await this.chain.waitFor(hash);
+            receipt = await this.chain.waitFor(hash, waitMs);
         } else if (receipt === null) {
-            receipt = await this.chain.waitFor(hash);
+            receipt = await this.chain.waitFor(hash, waitMs);
         }
 
         if (receipt.status !== "success") {
@@ -475,6 +526,30 @@ export class SwapExecutor {
             transaction: hash,
             gasUsed: receipt.gasUsed,
         };
+    }
+
+    /**
+     * True only when the chain proves this transaction can never confirm.
+     *
+     * A wallet's transactions confirm in nonce order, one per nonce. Once the chain has confirmed more
+     * transactions than this one's nonce, that nonce went to some other transaction, and a hash with no
+     * receipt by then never will have one. The receipt is read twice, either side of the nonce and a
+     * pause, because a load-balanced RPC can answer the count from a node that has the block and the
+     * receipt from one that does not yet; declaring a filled swap dead would book money that moved as
+     * money that did not.
+     */
+    private async neverMines(record: ExecutionRecord, hash: Hash): Promise<boolean> {
+        if (record.rawTx === undefined || this.chain.confirmedNonce === undefined) return false;
+        let nonce: number | undefined;
+        try {
+            nonce = parseTransaction(record.rawTx as `0x${string}`).nonce;
+        } catch {
+            return false;
+        }
+        if (nonce === undefined) return false;
+        if ((await this.chain.confirmedNonce()) <= nonce) return false;
+        await (this.config.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))))(DEAD_RECHECK_MS);
+        return (await this.chain.receiptFor(hash)) === null;
     }
 
     /** What the journal knows: swaps that filled, and swaps signed with no outcome yet. */
@@ -605,7 +680,7 @@ export class SwapExecutor {
         const out: { key: string; outcome: "filled" | "failed" | "unknown" }[] = [];
         for (const record of await this.journal.unresolved()) {
             try {
-                await this.resume(record);
+                await this.resume(record, RECOVERY_WAIT_MS);
                 out.push({ key: record.key, outcome: "filled" });
             } catch (e) {
                 const current = await this.journal.find(record.key);

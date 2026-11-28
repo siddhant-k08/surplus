@@ -10,7 +10,7 @@ import {
     unsellable,
     partlyUnrecorded,
     BASE_REGISTRY,
-    flushNewEntries,
+    appendFacts,
     realizedSales,
     reconcileInternal,
     scanBriefs,
@@ -19,6 +19,7 @@ import {
     formatUsdc,
     type Ledger,
     type LedgerSink,
+    type LedgerSource,
     type LedgerTx,
     type MandateStore,
     type MandateTerms,
@@ -228,7 +229,7 @@ export function bookSettlement(args: {
  */
 export async function persistSale(args: {
     receipts?: ReceiptStore;
-    sink?: LedgerSink;
+    sink?: LedgerSink & LedgerSource;
     ledger: Ledger;
     persistedId: number;
     served?: { briefId?: string; source?: "catalogue" | "custom"; receiptId?: string } | undefined;
@@ -255,7 +256,8 @@ export async function persistSale(args: {
         }
         let persistedId = args.persistedId;
         if (args.sink !== undefined) {
-            persistedId = await flushNewEntries(args.ledger, args.sink, persistedId);
+            // A sale is a fact, so another instance writing first moves it rather than drops it.
+            persistedId = await appendFacts(args.ledger, args.sink, persistedId);
         }
         console.log(`booked ${formatUsdc(args.amountUsdcMinor)} USDC (tx ${args.transaction})`);
         return persistedId;
@@ -297,7 +299,7 @@ export interface ServerDeps {
     /** Already loaded, because storage is async and `buildServer` is not. */
     ledger?: Ledger;
     /** Where new entries go. Absent means nothing is persisted. */
-    sink?: LedgerSink;
+    sink?: LedgerSink & LedgerSource;
     /** When given, the owner-gated investing routes are mounted. */
     engine?: InvestingEngine;
     /** When given, the paid on-demand research route is mounted. */

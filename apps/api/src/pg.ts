@@ -3,6 +3,7 @@ import { getDefaultAutoSelectFamilyAttemptTimeout, setDefaultAutoSelectFamilyAtt
 import {
     serializeTx,
     parseTxLine,
+    LedgerConflictError,
     serializeMandate,
     parseMandateLine,
     type LedgerStore, type ProposalStore,
@@ -239,6 +240,7 @@ export class PgLedgerStore implements LedgerStore {
      */
     async append(txs: readonly LedgerTx[]): Promise<void> {
         if (txs.length === 0) return;
+        const lines = new Map(txs.map((t) => [t.id, serializeTx(t)]));
         const rows = txs.map((t) => ({
             book: this.book,
             id: t.id,
@@ -248,12 +250,27 @@ export class PgLedgerStore implements LedgerStore {
             tx_hash: t.txHash ?? null,
             idempotency_key: t.idempotencyKey ?? null,
             brief_id: t.briefId ?? null,
-            line: serializeTx(t),
+            line: lines.get(t.id)!,
         }));
-        await this.sql`
-            insert into ledger_entries ${this.sql(rows)}
-            on conflict (book, id) do nothing
-        `;
+        // One transaction, so a batch lands whole or not at all: a batch half written around another
+        // process's entries would leave a book neither process wrote.
+        await this.sql.begin(async (sql) => {
+            const written = await sql<{ id: number }[]>`
+                insert into ledger_entries ${sql(rows)}
+                on conflict (book, id) do nothing
+                returning id
+            `;
+            if (written.length === rows.length) return;
+            // Skipped rows are fine only when they are this very entry, written by an earlier attempt.
+            const landed = new Set(written.map((r) => Number(r.id)));
+            const skipped = rows.filter((r) => !landed.has(r.id)).map((r) => r.id);
+            const stored = await sql<{ id: number; line: string }[]>`
+                select id, line from ledger_entries where book = ${this.book} and id in ${sql(skipped)}
+            `;
+            const there = new Map(stored.map((r) => [Number(r.id), r.line]));
+            const clashes = skipped.filter((id) => there.get(id) !== lines.get(id));
+            if (clashes.length > 0) throw new LedgerConflictError(this.book, clashes);
+        });
     }
 }
 

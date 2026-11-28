@@ -124,6 +124,20 @@ export interface AssembleOptions {
     recover?: boolean;
 }
 
+/**
+ * INVEST_MODE=mainnet is a promise that fills are real. Without an executor the engine could not keep it,
+ * and an env var lost on a redeploy must stop the server rather than quietly turn the real book into a
+ * simulated one: the book is append-only, so a fake position written into it can never be taken out.
+ */
+export function requireExecutorFor(mode: ApiConfig["investMode"], execution: ReturnType<typeof openExecutor>): void {
+    if (mode === "mainnet" && execution.executor === null) {
+        throw new Error(
+            `Refusing to start: INVEST_MODE=mainnet needs a trading executor, and there is none (${execution.why}). ` +
+            "Set EXECUTION_PRIVATE_KEY, BASE_RPC_URL and a positive MAINNET_SPEND_CAP_USDC, or set INVEST_MODE=sim.",
+        );
+    }
+}
+
 export async function assemble(config: ApiConfig, opts: AssembleOptions = {}): Promise<Assembled> {
 
     // Files or Postgres, decided by DATABASE_URL alone. Everything below is written against the ports,
@@ -216,6 +230,8 @@ export async function assemble(config: ApiConfig, opts: AssembleOptions = {}): P
             ? { spendCapUsdcMinor: u(process.env.MAINNET_SPEND_CAP_USDC) }
             : {}),
     });
+
+    requireExecutorFor(config.investMode, execution);
 
     const engine = new InvestingEngine({
         mode: config.investMode,

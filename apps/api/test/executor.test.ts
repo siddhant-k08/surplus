@@ -1,7 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { parseUsdc as u } from "@surplus/core";
 import { privateKeyToAccount } from "viem/accounts";
-import { SwapExecutor, ExecutorRefused, openExecutor, type ChainAccess } from "../src/executor";
+import { keccak256 } from "viem";
+import {
+    SwapExecutor, ExecutorRefused, openExecutor, ReceiptTimeout, RECOVERY_WAIT_MS, type ChainAccess,
+} from "../src/executor";
 import { MemoryJournal } from "../src/journal";
 
 const KEY = "0x" + "77".repeat(32);
@@ -400,5 +403,68 @@ describe("sending a swap without losing track of it", () => {
         const resolved = await executorWith(chain, journal).recover();
         expect(resolved).toEqual([{ key: "p1:0", outcome: "filled" }]);
         expect((await journal.find("p1:0"))?.status).toBe("filled");
+    });
+
+    describe("a swap that may never confirm", () => {
+        /** A real signed transaction, so the executor can read its nonce. */
+        const signedAt = async (nonce: number) => {
+            const raw = await privateKeyToAccount(KEY as `0x${string}`).signTransaction({
+                chainId: 8453, type: "eip1559", nonce, to: ROUTER, data: "0xee",
+                gas: 300_000n, maxFeePerGas: 10_000_000n, maxPriorityFeePerGas: 1_000_000n,
+            });
+            return { raw, hash: keccak256(raw) };
+        };
+        const stranded = async (nonce: number) => {
+            const journal = new MemoryJournal();
+            const { raw, hash } = await signedAt(nonce);
+            await journal.reserve({ key: "p1:0", symbol: "NVDAc", asset: order.asset, usdcInMinor: u("1.00") });
+            await journal.recordSigned("p1:0", hash, raw);
+            return { journal, hash };
+        };
+        const executorOn = (chain: ChainAccess, journal: MemoryJournal) =>
+            new SwapExecutor(config({ chain, journal, build, sleep: async () => {} } as never) as never);
+
+        it("marks it failed once its nonce went to another transaction, without broadcasting", async () => {
+            // Left unresolved it would block every proposal for good, and a cold start would wait on it.
+            const { journal } = await stranded(5);
+            const { chain, calls } = fakeChain({ receiptFor: async () => null, confirmedNonce: async () => 6 });
+            const ex = executorOn(chain, journal);
+            expect((await ex.budget()).spent).toBe(u("1.00"));
+
+            expect(await ex.recover()).toEqual([{ key: "p1:0", outcome: "failed" }]);
+            expect(calls).not.toContain("broadcast");
+            const record = await journal.find("p1:0");
+            expect(record?.status).toBe("failed");
+            expect(record?.detail).toMatch(/nonce was used by another transaction/);
+            // nothing was spent, so the cap has it back
+            expect((await ex.budget()).spent).toBe(0n);
+        });
+
+        it("does not declare it dead while its nonce is still free", async () => {
+            const { journal } = await stranded(6);
+            const waits: (number | undefined)[] = [];
+            const { chain, calls } = fakeChain({
+                receiptFor: async () => null,
+                confirmedNonce: async () => 6,
+                waitFor: async (hash, timeoutMs) => { waits.push(timeoutMs); throw new ReceiptTimeout(hash, timeoutMs ?? 0); },
+            });
+            expect(await executorOn(chain, journal).recover()).toEqual([{ key: "p1:0", outcome: "unknown" }]);
+            // rebroadcast, then waited only as long as a cold start can afford
+            expect(calls).toContain("broadcast");
+            expect(waits).toEqual([RECOVERY_WAIT_MS]);
+            expect((await journal.find("p1:0"))?.status).toBe("sent");
+        });
+
+        it("trusts a receipt that appears on the second read over the nonce", async () => {
+            // the count came from a node with the block, the first receipt read from one without it
+            const { journal } = await stranded(5);
+            let reads = 0;
+            const { chain } = fakeChain({
+                receiptFor: async () => (++reads === 1 ? null : receipt(1_000_000n)),
+                confirmedNonce: async () => 6,
+            });
+            expect(await executorOn(chain, journal).recover()).toEqual([{ key: "p1:0", outcome: "filled" }]);
+            expect((await journal.find("p1:0"))?.status).toBe("filled");
+        });
     });
 });

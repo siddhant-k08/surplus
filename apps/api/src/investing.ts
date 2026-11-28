@@ -857,6 +857,19 @@ export class InvestingEngine {
         }
         | { ok: false; reasons: string[]; outcome?: string }
     > {
+        // A mainnet book only ever holds what reached the chain. Without an executor nothing can, and
+        // falling back to a simulated fill would write a position the wallet does not hold into a book
+        // that can never be corrected, because it is append-only.
+        if (this.deps.mode === "mainnet" && this.deps.executor === undefined) {
+            return {
+                ok: false,
+                reasons: [
+                    "this is a mainnet book but there is no trading executor, so nothing can be bought or " +
+                    "sold for real; nothing was sent or booked",
+                ],
+            };
+        }
+
         // Not this proposal's own swaps: running it again resumes those and books them below.
         const { outstanding } = await this.reconcileSwaps(id);
         if (outstanding.length > 0) return { ok: false, reasons: outstanding };

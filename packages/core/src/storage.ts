@@ -78,6 +78,68 @@ export async function openMandateFrom(
 }
 
 /**
+ * Storage already holds a different entry at an id this ledger assigned.
+ *
+ * Ids are assigned in memory, so two processes that read the same book both hand out the next one. The
+ * write that lands second must not be skipped as if it were a retry of the first: that is how a sale
+ * vanished from the books without a single error. Storage throws this instead, and writes nothing.
+ */
+export class LedgerConflictError extends Error {
+    constructor(readonly book: string, readonly ids: readonly number[]) {
+        super(
+            `${book}: another process already wrote entries ${ids.join(", ")}; ` +
+            "nothing was written, and the books have to be read again before this is retried",
+        );
+        this.name = "LedgerConflictError";
+    }
+}
+
+/**
+ * Writes entries that record facts (a settled sale) even when another process wrote to the book first.
+ *
+ * Only for facts. A sale happened onchain whatever else is in the book, so on a conflict its entry is
+ * replayed on top of what storage now holds and written again, skipping any whose idempotency key is
+ * already stored. An entry that came from a decision (a purchase, a cost booked against a balance) was
+ * made against the balances this process had read, and must not be moved onto a book it never saw.
+ *
+ * Returns the id of the last entry of this ledger now known to be stored, in this ledger's own
+ * numbering, so the caller's cursor keeps working against the ledger it holds.
+ */
+export async function appendFacts(
+    ledger: Ledger,
+    store: LedgerSource & LedgerSink,
+    lastPersistedId: number,
+    attempts = 3,
+): Promise<number> {
+    const pending = ledger.all().filter((t) => t.id > lastPersistedId);
+    if (pending.length === 0) return lastPersistedId;
+    const cursor = pending[pending.length - 1]!.id;
+    try {
+        await store.append(pending);
+        return cursor;
+    } catch (e) {
+        if (!(e instanceof LedgerConflictError)) throw e;
+    }
+    let last: unknown;
+    for (let i = 0; i < attempts; i++) {
+        const stored = await store.load();
+        const keys = new Set(stored.map((t) => t.idempotencyKey).filter((k) => k !== undefined));
+        const missing = pending.filter((t) => t.idempotencyKey === undefined || !keys.has(t.idempotencyKey));
+        if (missing.length === 0) return cursor;
+        // replay numbers the entries from 1, so the missing ones land straight after what is stored
+        const rebased = Ledger.replay([...stored, ...missing]);
+        try {
+            await store.append(rebased.all().slice(stored.length));
+            return cursor;
+        } catch (e) {
+            if (!(e instanceof LedgerConflictError)) throw e;
+            last = e;
+        }
+    }
+    throw last;
+}
+
+/**
  * Appends whatever a ledger holds that storage has not seen, and returns the new high-water mark.
  *
  * Entry ids run from 1 in order, so the id doubles as the cursor and no separate bookkeeping is needed.

@@ -3,7 +3,8 @@ import { mkdtempSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Ledger } from "../src/ledger";
-import { flushNewEntries } from "../src/storage";
+import { flushNewEntries, appendFacts, LedgerConflictError } from "../src/storage";
+import type { LedgerTx } from "../src/ledger";
 import {
     JsonlLedgerStore,
     parseLedgerFile,
@@ -254,5 +255,52 @@ describe("units on an entry", () => {
         const text = serializeTx(l.all()[0]!);
         expect(text).not.toContain("units");
         expect(parseTxLine(text, "line 1").units).toBeUndefined();
+    });
+});
+
+describe("writing facts when another process wrote first", () => {
+    const sale = (l: Ledger, tx: string) =>
+        l.post({
+            type: "PAYMENT_RECEIVED", mode: "mainnet", at: new Date("2026-11-28T00:00:00Z"),
+            idempotencyKey: `x402:${tx}`, txHash: tx, briefId: "b", memo: "b",
+            lines: [
+                { account: "cash.operating", amount: 250_000n },
+                { account: "revenue.research", amount: -250_000n },
+            ],
+        });
+
+    /** A store that refuses a clashing id the way Postgres now does. */
+    function clashingStore() {
+        const rows: LedgerTx[] = [];
+        return {
+            rows,
+            load: async () => rows.map((r) => ({ ...r })),
+            append: async (txs: readonly LedgerTx[]) => {
+                const clash = txs.filter((t) => {
+                    const there = rows.find((r) => r.id === t.id);
+                    return there !== undefined && there.idempotencyKey !== t.idempotencyKey;
+                });
+                if (clash.length > 0) throw new LedgerConflictError("test", clash.map((t) => t.id));
+                for (const t of txs) if (!rows.some((r) => r.id === t.id)) rows.push(t);
+            },
+        };
+    }
+
+    it("moves a sale after the entry that took its id", async () => {
+        const store = clashingStore();
+        const a = new Ledger();
+        const b = new Ledger();
+        sale(a, "0xaaa");
+        sale(b, "0xbbb");
+        await appendFacts(a, store, 0);
+        expect(await appendFacts(b, store, 0)).toBe(1);
+        expect(store.rows.map((r) => [r.id, r.txHash])).toEqual([[1, "0xaaa"], [2, "0xbbb"]]);
+    });
+
+    it("passes on any other storage failure untouched", async () => {
+        const l = new Ledger();
+        sale(l, "0xaaa");
+        const down = { load: async () => [], append: async () => { throw new Error("unreachable"); } };
+        await expect(appendFacts(l, down, 0)).rejects.toThrow("unreachable");
     });
 });
