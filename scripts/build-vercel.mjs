@@ -82,8 +82,8 @@ writeFileSync(
                         "content-security-policy": [
                             "default-src 'self'",
                             "script-src 'self'",
-                            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-                            "font-src 'self' https://fonts.gstatic.com",
+                            "style-src 'self' 'unsafe-inline'",
+                            "font-src 'self'",
                             "img-src 'self' data:",
                             // The Coinbase Wallet SDK answers read calls through the chain's public RPC and its
                             // own, and the mobile app is reached through WalletLink. Without these the wallet
@@ -94,6 +94,14 @@ writeFileSync(
                             "form-action 'self'",
                         ].join("; "),
                     },
+                    continue: true,
+                },
+                // Vite names every file in /assets/ by its content hash, and each font in /fonts/ carries its
+                // version, so a name never points at different bytes. Without this the platform sends
+                // max-age=0 and every visit re-asks for every file it already has.
+                {
+                    src: "^/(?:assets|fonts)/.+$",
+                    headers: { "cache-control": "public, max-age=31536000, immutable" },
                     continue: true,
                 },
                 // the API, served by the one function. Everything else is the single-page app.

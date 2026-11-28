@@ -8,10 +8,34 @@ import { Button, Footer, SiteHeader, Spine } from "./Chrome";
 import { Motion } from "./motion";
 
 /** The owner's desk is a chunk of its own: see Owner.tsx. */
-const Owner = lazy(() => import("./Owner"));
+const loadOwner = () => import("./Owner");
+const Owner = lazy(loadOwner);
 
 /** The buying pages, with wagmi and viem, loaded only when one is opened: see WalletPages.tsx. */
-const WalletPages = lazy(() => import("./WalletPages"));
+const loadWalletPages = () => import("./WalletPages");
+const WalletPages = lazy(loadWalletPages);
+
+/**
+ * Starts a lazy page downloading the moment someone points at, focuses or touches a link to it.
+ *
+ * The split keeps wallet code off the public pages; this keeps the split from costing a "loading"
+ * flash on the click itself. Pointing at a link comes a few hundred milliseconds before the click, which
+ * is most of the download. A module is fetched once, so warming it twice costs nothing, and a visitor
+ * who never reaches for the app never downloads it.
+ */
+function warm(target: EventTarget | null): void {
+    const link = target instanceof Element ? target.closest("a[href]") : null;
+    const href = link?.getAttribute("href") ?? "";
+    const quiet = (p: Promise<unknown>) => void p.catch(() => undefined); // the click retries it
+    if (href === "/app" || href.startsWith("/app/")) quiet(loadWalletPages());
+    else if (href === "/desk" || href.startsWith("/desk/")) quiet(loadOwner());
+}
+
+if (typeof window !== "undefined") {
+    for (const kind of ["pointerover", "focusin", "touchstart"]) {
+        addEventListener(kind, (e) => warm(e.target), { passive: true, capture: true });
+    }
+}
 
 /**
  * The pages, and the twenty lines of routing that find them.

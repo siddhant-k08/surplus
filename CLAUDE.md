@@ -58,7 +58,7 @@ npx tsx scripts/demo-research.ts             # real research brief (costs a few 
 node scripts/spike-edgar.mjs            # read-only SEC shape check
 ```
 
-Last known test count: core 32 files, 413 tests. API 15 files, 309 tests (41 fewer without `DATABASE_URL`). Web 3 files, 91 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 41 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
+Last known test count: core 32 files, 413 tests. API 15 files, 311 tests (41 fewer without `DATABASE_URL`). Web 3 files, 91 tests (`npm test -w @surplus/web`; pure logic only, no DOM). The Postgres tests (`apps/api/test/pg.test.ts`, `pgserver.test.ts`, 41 of them) skip themselves unless `DATABASE_URL` is set, and run against a disposable schema they drop afterwards.
 
 The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed, and is a throwaway key. Since
 27 Nov 2026 that wallet holds real USDC on Base mainnet, so a buy against production spends money.
@@ -234,6 +234,14 @@ The buyer key lives only in `.env` as `X402_BUYER_PRIVATE_KEY`, is never printed
   disposal, then report the books short of tokens they had correctly sold. A sale also does not count
   against the onchain spend cap: it returns USDC rather than spending it.
 - `GET /invest/positions` compares units the execution journal recorded receiving against the wallet's onchain balances (`comparePositions`). Short fails: the books claim tokens the wallet does not hold. Extra is reported, not a failure. With simulated fills it says there is nothing to compare rather than claiming reconciled.
+- Fonts are self-hosted (`apps/web/public/fonts`, declared in `src/theme.css`, preloaded in
+  `index.html`), so the CSP allows fonts and styles from `'self'` only. `/assets/` and `/fonts/` are served
+  with a one-year immutable cache (`scripts/build-vercel.mjs`): Vite hashes asset names, and a font file
+  must get a new versioned name if it ever changes.
+- Public `GET /catalogue*` answers carry `EDGE_CACHE` (30 s at the edge, 60 s stale while refetching), set
+  only on a 2xx so an error is never shared. Anything per-user or owner-only must never get that header.
+- Lazy pages (`Owner`, `WalletPages`) are warmed when a link to them is pointed at, focused or touched
+  (`warm` in `App.tsx`), so the split costs no loading flash on the click.
 - The security headers are set twice, by the function (`apps/api/src/server.ts`) and for static files
   (`scripts/build-vercel.mjs`), and must match. Cross-Origin-Opener-Policy is `same-origin-allow-popups`:
   `same-origin` severed the page from the Coinbase Wallet popup and connecting hung with no visible error.

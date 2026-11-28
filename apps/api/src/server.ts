@@ -441,6 +441,9 @@ export function mandateView(m: MandateVersion) {
     };
 }
 
+/** How long the edge may serve a public catalogue answer, and how long a stale one while it refetches. */
+export const EDGE_CACHE = "public, max-age=0, s-maxage=30, stale-while-revalidate=60";
+
 export interface BuiltServer {
     app: Express;
     sessions: SessionStore;
@@ -528,7 +531,7 @@ export function buildServer(deps: ServerDeps): BuiltServer {
 
     // Headers every response carries. The app is same-origin and has no third-party anything, so the
     // policy can be strict: no framing, no sniffing, no referrer leaking a receipt link to another site.
-    // Fonts are the one exception, because the page loads them from Google's host.
+    // Fonts are served from this origin too (apps/web/public/fonts).
     app.use((_req, res, next) => {
         res.setHeader("x-content-type-options", "nosniff");
         res.setHeader("x-frame-options", "DENY");
@@ -542,8 +545,8 @@ export function buildServer(deps: ServerDeps): BuiltServer {
             [
                 "default-src 'self'",
                 "script-src 'self'",
-                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-                "font-src 'self' https://fonts.gstatic.com",
+                "style-src 'self' 'unsafe-inline'",
+                "font-src 'self'",
                 "img-src 'self' data:",
                 // The Coinbase Wallet SDK answers read calls through the chain's public RPC and its
                 // own, and the mobile app is reached through WalletLink. Without these the wallet
@@ -662,6 +665,21 @@ export function buildServer(deps: ServerDeps): BuiltServer {
             resourceServer,
         ),
     );
+
+    // The public catalogue is the same for everyone and changes when a brief is added or a sale lands,
+    // so the host's edge may keep a successful answer for 30 seconds and serve it from near the reader:
+    // otherwise every landing-page visit waits on this function, a cold start and a database query in
+    // another continent. Only a 2xx is shared, decided as the status is written, so a 503 from a
+    // database blip is never served to the next visitor.
+    app.use("/catalogue", (req: Request, res: Response, next: NextFunction) => {
+        if (req.method !== "GET") return next();
+        const writeHead = res.writeHead.bind(res) as (...args: unknown[]) => Response;
+        res.writeHead = ((status: number, ...rest: unknown[]) => {
+            if (status >= 200 && status < 300) res.setHeader("cache-control", EDGE_CACHE);
+            return writeHead(status, ...rest);
+        }) as typeof res.writeHead;
+        next();
+    });
 
     // free: enough to see what the endpoint sells and on which network, without paying
     /**

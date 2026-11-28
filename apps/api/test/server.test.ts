@@ -7,7 +7,7 @@ import {
     parseUsdc as u, BASE_REGISTRY, JsonlLedgerStore, flushNewEntries, openLedger, Ledger, MandateStore,
     type MandateTerms, type SavedBrief, type Brief,
 } from "@surplus/core";
-import { buildServer, bookSettlement, persistSale, salesFromLedger, BRIEF_ROUTE, type BookedSale } from "../src/server";
+import { buildServer, bookSettlement, persistSale, salesFromLedger, BRIEF_ROUTE, EDGE_CACHE, type BookedSale } from "../src/server";
 import { JsonlReceiptStore } from "../src/receipts";
 import { vi } from "vitest";
 import { UNATTRIBUTED } from "../src/investing";
@@ -75,6 +75,22 @@ describe("the paid endpoint", () => {
         for (const host of ["https://mainnet.base.org", "https://rpc.wallet.coinbase.com", "wss://www.walletlink.org"]) {
             expect(csp).toContain(host);
         }
+    });
+
+    it("serves the fonts from its own origin, so no other host can hold up the first paint", async () => {
+        const csp = String((await request(build().app).get("/health")).headers["content-security-policy"]);
+        expect(csp).toContain("font-src 'self';");
+        expect(csp).not.toContain("fonts.googleapis.com");
+        expect(csp).not.toContain("fonts.gstatic.com");
+    });
+
+    it("lets the edge share a public catalogue answer for a short while, and never a private one", async () => {
+        const { app } = build();
+        const cat = await request(app).get("/catalogue");
+        expect(cat.status).toBe(200);
+        expect(cat.headers["cache-control"]).toBe(EDGE_CACHE);
+        // health is a live check and must reach the function every time
+        expect((await request(app).get("/health")).headers["cache-control"]).toBeUndefined();
     });
 
     it("answers /health for free and says what it sells", async () => {
