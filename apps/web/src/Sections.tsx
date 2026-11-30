@@ -71,7 +71,7 @@ export function HowItWorks({ dropped }: { dropped: number }) {
                     <span aria-hidden="true" className="absolute left-0 right-0 top-[11px] hidden h-px bg-line lg:block" />
                     <motion.span
                         aria-hidden="true"
-                        className="absolute left-0 top-[11px] hidden h-px bg-lime shadow-[0_0_12px_rgba(218,250,156,0.5)] lg:block"
+                        className="absolute left-0 top-[11px] hidden h-px bg-mark shadow-[0_0_12px_rgba(218,250,156,0.5)] lg:block"
                         initial={still ? { width: "100%" } : { width: 0 }}
                         animate={lit ? { width: "100%" } : undefined}
                         transition={{ duration: 1.6, ease: EASE }}
@@ -82,13 +82,13 @@ export function HowItWorks({ dropped }: { dropped: number }) {
                                 aria-hidden="true"
                                 className="absolute left-0 top-1 grid size-[15px] place-items-center rounded-full border bg-soot"
                                 initial={still ? false : { borderColor: "var(--color-line)" }}
-                                animate={lit ? { borderColor: "var(--color-lime)" } : undefined}
+                                animate={lit ? { borderColor: "var(--color-mark)" } : undefined}
                                 transition={{ delay: 0.18 + i * 0.38, duration: 0.4 }}
                             >
                                 <motion.span
                                     className="size-[5px] rounded-full"
                                     initial={still ? false : { backgroundColor: "var(--color-line)" }}
-                                    animate={lit ? { backgroundColor: "var(--color-lime)" } : undefined}
+                                    animate={lit ? { backgroundColor: "var(--color-mark)" } : undefined}
                                     transition={{ delay: 0.18 + i * 0.38, duration: 0.4 }}
                                 />
                             </motion.span>
@@ -120,7 +120,7 @@ function VerificationPass() {
         <div ref={ref} className="mt-10 overflow-hidden rounded-card border border-line bg-surface">
             <div className="flex items-center gap-2 border-b border-line px-4 py-2.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.09em] text-dim">
                 Verification pass · live sample
-                <span className="ml-auto inline-flex items-center gap-1.5 text-lime"><Led />running</span>
+                <span className="ml-auto inline-flex items-center gap-1.5 text-mark"><Led />running</span>
             </div>
             {PASS.map((r, i) => {
                 const cut = r.v !== "kept";
@@ -141,7 +141,7 @@ function VerificationPass() {
                         </motion.span>
                         <motion.span
                             className={`col-start-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.06em] sm:col-start-3 sm:text-right ${
-                                cut ? "text-flag" : "text-lime"
+                                cut ? "text-flag" : "text-mark"
                             }`}
                             initial={still ? false : { opacity: 0 }}
                             animate={shown ? { opacity: 1 } : undefined}
@@ -241,7 +241,7 @@ function SampleRow({
             >
                 <span
                     aria-hidden="true"
-                    className={`absolute -left-4 top-0 h-full w-0.5 origin-top bg-lime transition-transform duration-300 ${
+                    className={`absolute -left-4 top-0 h-full w-0.5 origin-top bg-mark transition-transform duration-300 ${
                         open ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"
                     }`}
                 />
@@ -251,7 +251,7 @@ function SampleRow({
                 <motion.span
                     aria-hidden="true"
                     className="text-xs text-dim"
-                    animate={{ rotate: open ? 180 : 0, color: open ? "var(--color-lime)" : "var(--color-dim)" }}
+                    animate={{ rotate: open ? 180 : 0, color: open ? "var(--color-mark)" : "var(--color-dim)" }}
                     transition={{ duration: 0.3, ease: EASE }}
                 >
                     ▾
@@ -275,7 +275,7 @@ function SampleRow({
                                     </p>
                                 ) : (
                                     <>
-                                        <blockquote className="m-0 max-w-[68ch] border-l-2 border-lime pl-3.5 font-mono text-[0.8125rem] leading-[1.7] text-dim">
+                                        <blockquote className="m-0 max-w-[68ch] border-l-2 border-mark pl-3.5 font-mono text-[0.8125rem] leading-[1.7] text-dim">
                                             “{quote}”
                                         </blockquote>
                                         <p className="mt-2.5 pl-3.5 font-mono text-xs text-dim">
@@ -396,7 +396,7 @@ export function TreasuryStrip() {
                         <div ref={ref} className="overflow-hidden rounded-card border border-line bg-surface">
                             <div className="flex items-center gap-2 border-b border-line px-4 py-2.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.09em] text-dim">
                                 Ledger · append only
-                                <span className="ml-auto inline-flex items-center gap-1.5 text-lime"><Led />live</span>
+                                <span className="ml-auto inline-flex items-center gap-1.5 text-mark"><Led />live</span>
                             </div>
                             <AnimatePresence initial={false}>
                                 {rows.map((r) => (
@@ -427,7 +427,7 @@ export function TreasuryStrip() {
 }
 
 function Badge({ children, tone }: { children: React.ReactNode; tone?: "ok" | "warn" }) {
-    const colour = tone === "ok" ? "text-lime" : tone === "warn" ? "text-amber" : "text-dim";
+    const colour = tone === "ok" ? "text-mark" : tone === "warn" ? "text-amber" : "text-dim";
     return (
         <span className={`inline-flex items-center gap-1.5 rounded-[3px] bg-pill px-2.5 py-2 font-mono text-[0.625rem] font-medium uppercase tracking-[0.09em] ${colour}`}>
             <span className="size-[5px] rounded-full bg-current" />

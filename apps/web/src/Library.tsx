@@ -156,7 +156,7 @@ export function Library({ terms }: { terms: Terms | null }) {
                                                 <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 border-b border-line py-4">
                                                     <a
                                                         href={r.url}
-                                                        className="min-w-[8rem] font-mono text-sm text-ink no-underline [border-bottom:1px_solid_var(--color-line)] hover:[border-bottom-color:var(--color-lime)]"
+                                                        className="min-w-[8rem] font-mono text-sm text-ink no-underline [border-bottom:1px_solid_var(--color-line)] hover:[border-bottom-color:var(--color-mark)]"
                                                     >
                                                         Open brief ↗
                                                     </a>

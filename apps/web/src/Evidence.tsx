@@ -50,7 +50,7 @@ export function SourceLink({ source }: { source: BriefSource }) {
             href={source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-ink no-underline decoration-line underline-offset-4 [border-bottom:1px_solid_var(--color-line)] hover:[border-bottom-color:var(--color-lime)]"
+            className="text-ink no-underline decoration-line underline-offset-4 [border-bottom:1px_solid_var(--color-line)] hover:[border-bottom-color:var(--color-mark)]"
         >
             {source.title}{filed} <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens the filing in a new tab)</span>
@@ -89,7 +89,7 @@ export function EvidenceBody({
                                     const source = sources.get(q.sourceId);
                                     return (
                                         <figure key={`${id}:${qi}`} className="m-0">
-                                            <blockquote className="m-0 max-w-[68ch] border-l-2 border-lime pl-3.5 font-mono text-[0.8125rem] leading-[1.7] text-dim">
+                                            <blockquote className="m-0 max-w-[68ch] border-l-2 border-mark pl-3.5 font-mono text-[0.8125rem] leading-[1.7] text-dim">
                                                 “{q.text}”
                                             </blockquote>
                                             <figcaption className="mt-2 pl-3.5 font-mono text-xs text-dim">
@@ -151,7 +151,7 @@ export function EvidenceRow({
             >
                 <span
                     aria-hidden="true"
-                    className={`absolute -left-4 top-0 h-full w-0.5 origin-top bg-lime transition-transform duration-300 ease-[var(--ease-out-soft)] ${
+                    className={`absolute -left-4 top-0 h-full w-0.5 origin-top bg-mark transition-transform duration-300 ease-[var(--ease-out-soft)] ${
                         open ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"
                     }`}
                 />
@@ -168,7 +168,7 @@ export function EvidenceRow({
                 <motion.span
                     aria-hidden="true"
                     className="text-xs text-dim"
-                    animate={{ rotate: open ? 180 : 0, color: open ? "var(--color-lime)" : "var(--color-dim)" }}
+                    animate={{ rotate: open ? 180 : 0, color: open ? "var(--color-mark)" : "var(--color-dim)" }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
                     ▾

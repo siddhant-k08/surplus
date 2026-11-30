@@ -56,6 +56,13 @@
 
   --color-lime: #dafa9c;
   --color-lime-ink: #14180c;
+  /* The green where it has to be seen against the page: text, hairlines, dots. */
+  --color-mark: #dafa9c;
+  /* Washes of the green: a finished step, and the light that follows the pointer on the home page. */
+  --color-wash: rgb(218 250 156 / 0.15);
+  --color-glow: rgb(218 250 156 / 0.07);
+  /* The line drawn under the headline's promise. */
+  --underline: 0.09em;
   --color-amber: #ffa05c;
   --color-flag: #ff6b5b;
 
@@ -87,7 +94,7 @@
   h1, h2, h3, h4 { color: var(--color-ink); margin: 0; text-wrap: balance; }
   /* Figures line up in columns or they are not worth printing. */
   .num, table, input { font-variant-numeric: tabular-nums; }
-  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; border-radius: 3px; }
+  :focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; border-radius: 3px; }
   ::selection { background: var(--color-lime); color: var(--color-lime-ink); }
 }
 
@@ -148,15 +155,15 @@
  * - `dim` and `faint` are nudged darker. The exact inverse of `dim` lands at 4.0:1 on the inverted
  *   page where the dark theme has 5.5:1, and `dim` is the body text colour, so a faithful inversion
  *   would be a less readable page.
- * - Lime stays bright, because it is the brand and it is a fill. `lime` carries it where it has
- *   to be read as a mark. Amber and coral darken for the same reason: as text on a pale ground their
- *   dark-theme values sit near 2:1.
+ * - Lime is the same green in both. It cannot be read as text or a hairline on a pale ground, so
+ *   `mark` turns to ink here and the green is used for fills, washes and highlights. Amber and coral
+ *   darken, because as text on a pale ground their dark-theme values sit near 2:1.
  *
- * Three states, not two. A bare `:root` is the dark default; `prefers-color-scheme: light` applies
- * to anyone who has expressed no choice; `[data-theme]` wins over both, in either direction.
+ * A bare `:root` is dark, which is also the default choice. `data-theme="light"` turns it over, and
+ * `data-theme="system"` does so only when `prefers-color-scheme: light` matches.
  */
 :root[data-theme="light"] { color-scheme: light; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { color-scheme: light; } }
+@media (prefers-color-scheme: light) { :root[data-theme="system"] { color-scheme: light; } }
 
 /*
  * The light values live once, here, unapplied.
@@ -183,14 +190,13 @@
   --l-faint: #8e8e93;
 
   /*
-   * The accent inverts too. A #dafa9c panel on a #f0f0f0 page has almost no luminance separation:
-   * the button would read as dark text floating in a shape you cannot quite see. Dark lime carrying
-   * light text is the same relationship the dark theme has, the other way up, and it keeps the hue
-   * that makes the brand recognisable. Amber and coral darken for the same reason: at their
-   * dark-theme values they sit near 2:1 as text on a pale ground.
+   * The green itself does not change. Against this ground it works as a fill and not as ink, so the
+   * marks go black, and the washes and the underline are stronger so the green still shows.
    */
-  --l-lime: #4f6b17;
-  --l-lime-ink: #f2f4ec;
+  --l-mark: #000000;
+  --l-wash: rgb(218 250 156 / 0.7);
+  --l-glow: rgb(218 250 156 / 0.75);
+  --l-underline: 0.24em;
   --l-amber: #a1560f;
   --l-flag: #c43c2c;
 }
@@ -206,14 +212,16 @@
   --color-dim: var(--l-dim);
   --color-faint: var(--l-faint);
 
-  --color-lime: var(--l-lime);
-  --color-lime-ink: var(--l-lime-ink);
+  --color-mark: var(--l-mark);
+  --color-wash: var(--l-wash);
+  --color-glow: var(--l-glow);
+  --underline: var(--l-underline);
   --color-amber: var(--l-amber);
   --color-flag: var(--l-flag);
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {  
+  :root[data-theme="system"] {
     --color-soot: var(--l-soot);
     --color-surface: var(--l-surface);
     --color-surface-2: var(--l-surface-2);
@@ -224,8 +232,10 @@
     --color-dim: var(--l-dim);
     --color-faint: var(--l-faint);
   
-    --color-lime: var(--l-lime);
-    --color-lime-ink: var(--l-lime-ink);
+    --color-mark: var(--l-mark);
+    --color-wash: var(--l-wash);
+    --color-glow: var(--l-glow);
+    --underline: var(--l-underline);
     --color-amber: var(--l-amber);
     --color-flag: var(--l-flag);
   }

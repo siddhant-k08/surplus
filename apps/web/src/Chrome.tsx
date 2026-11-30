@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
 import { CountUp, Reveal, motion } from "./motion";
-import { applyChoice, nextChoice, storedChoice, type Choice } from "./theme";
+import { applyChoice, storedChoice, type Choice } from "./theme";
 import { wavePath } from "./wave";
 
 /**
@@ -48,7 +48,7 @@ export function Wordmark({ href = "/", label = "Surplus" }: { href?: string; lab
             onBlur={leave}
             className="flex items-center gap-2.5 text-[1.0625rem] font-bold tracking-[-0.03em] text-ink no-underline"
         >
-            <svg aria-hidden="true" viewBox="0 1.5 21 13" className="h-[13px] w-[21px] shrink-0 text-lime">
+            <svg aria-hidden="true" viewBox="0 1.5 21 13" className="h-[13px] w-[21px] shrink-0 text-mark">
                 <path
                     ref={line}
                     d={wavePath(0)}
@@ -73,7 +73,7 @@ export function NavLink({ href, children, current }: { href: string; children: R
         <a
             href={href}
             aria-current={current === true ? "page" : undefined}
-            className={`relative py-0.5 text-sm no-underline transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:bg-lime after:transition-[width] after:duration-300 after:ease-[var(--ease-out-soft)] hover:text-ink ${
+            className={`relative py-0.5 text-sm no-underline transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:bg-mark after:transition-[width] after:duration-300 after:ease-[var(--ease-out-soft)] hover:text-ink ${
                 current === true ? "text-ink after:w-full" : "after:w-0 hover:after:w-full"
             }`}
         >
@@ -88,6 +88,9 @@ export function NavLink({ href, children, current }: { href: string; children: R
  */
 export function TopBar({ nav, right }: { nav: ReactNode; right?: ReactNode }) {
     const [stuck, setStuck] = useState(false);
+    // Held here because the control is drawn twice, once per layout, and both must agree.
+    const [choice, setChoice] = useState<Choice>(storedChoice);
+    const choose = (next: Choice) => { setChoice(next); applyChoice(next); };
     useEffect(() => {
         const onScroll = () => setStuck(window.scrollY > 24);
         onScroll();
@@ -110,49 +113,64 @@ export function TopBar({ nav, right }: { nav: ReactNode; right?: ReactNode }) {
                 <nav aria-label="Main" className="hidden gap-6 md:flex">{nav}</nav>
                 {/* The theme control sits here rather than in each page's `right`, because it belongs
                     to the reader rather than to the page, and every surface should offer it. */}
-                <div className="ml-auto flex items-center gap-2.5">{right}<ThemeToggle /></div>
+                <div className="ml-auto flex items-center gap-2.5">
+                    {right}
+                    <ThemeToggle choice={choice} onChoose={choose} className="hidden md:inline-flex" />
+                </div>
             </div>
             {/* On a phone the same four links sit in one scrolling row rather than behind a menu
-                button. Four links do not need a drawer, and a drawer is another state to get wrong. */}
-            <nav
-                aria-label="Main"
-                className="shell flex gap-5 overflow-x-auto border-t border-line pb-2.5 pt-2 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden"
-            >
-                {nav}
-            </nav>
+                button. Four links do not need a drawer, and a drawer is another state to get wrong.
+                The theme control ends that row, because the one above has no room for it. */}
+            <div className="shell flex items-center gap-3 border-t border-line pb-2.5 pt-2 md:hidden">
+                <nav
+                    aria-label="Main"
+                    className="flex min-w-0 flex-1 gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                    {nav}
+                </nav>
+                <ThemeToggle choice={choice} onChoose={choose} className="inline-flex shrink-0" />
+            </div>
         </header>
     );
 }
 
+const THEME_OPTIONS: { choice: Choice; label: string; icon: string }[] = [
+    { choice: "light", label: "Light", icon: "☀" },
+    { choice: "dark", label: "Dark", icon: "☾" },
+    { choice: "system", label: "System", icon: "◐" },
+];
+
 /**
  * Light, dark, or whatever the machine says.
  *
- * Three states and the label says which, because a two-state toggle has to guess for the reader who
- * has never chosen, and guessing wrong at midnight is the whole complaint about dark modes. Starts
- * at the stored choice rather than at a default, and reads it after mount so the server-rendered
- * markup and the first client paint agree.
+ * All three are on screen at once, so nobody has to click through them to find out what there is.
+ * Icons where the header is narrow, words where there is room.
  */
-export function ThemeToggle() {
-    const [choice, setChoice] = useState<Choice>("system");
-    useEffect(() => { setChoice(storedChoice()); }, []);
-
-    const label = choice === "system" ? "Theme: system" : choice === "light" ? "Theme: light" : "Theme: dark";
+function ThemeToggle({ choice, onChoose, className }: { choice: Choice; onChoose: (c: Choice) => void; className: string }) {
     return (
-        <button
-            type="button"
-            onClick={() => { const next = nextChoice(choice); setChoice(next); applyChoice(next); }}
-            title={label}
-            aria-label={label}
-            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-pill px-2.5 py-1 font-mono text-[0.6875rem] text-dim transition-colors hover:text-ink"
-        >
-            <span aria-hidden="true">{choice === "system" ? "◐" : choice === "light" ? "☀" : "☾"}</span>
-            <span className="hidden sm:inline">{choice === "system" ? "Auto" : choice === "light" ? "Light" : "Dark"}</span>
-        </button>
+        <div role="group" aria-label="Theme" className={`items-center rounded-full border border-line bg-pill p-0.5 ${className}`}>
+            {THEME_OPTIONS.map((o) => (
+                <button
+                    key={o.choice}
+                    type="button"
+                    onClick={() => onChoose(o.choice)}
+                    title={`Theme: ${o.label.toLowerCase()}`}
+                    aria-label={o.label}
+                    aria-pressed={choice === o.choice}
+                    className={`rounded-full px-2 py-0.5 font-mono text-[0.6875rem] transition-colors ${
+                        choice === o.choice ? "bg-soot text-ink" : "text-dim hover:text-ink"
+                    }`}
+                >
+                    <span aria-hidden="true" className="lg:hidden">{o.icon}</span>
+                    <span aria-hidden="true" className="hidden lg:inline">{o.label}</span>
+                </button>
+            ))}
+        </div>
     );
 }
 
 /** A live indicator. The pulse is the only thing on a quiet page that is allowed to loop. */
-export function Led({ className = "bg-lime" }: { className?: string }) {
+export function Led({ className = "bg-mark" }: { className?: string }) {
     const still = useReducedMotion() === true;
     return (
         <span className={`relative inline-flex size-1.5 rounded-full ${className}`}>
@@ -204,7 +222,7 @@ export function Button({ children, onClick, href, disabled, tone = "lime", size 
     const look =
         tone === "lime"
             ? "bg-lime text-lime-ink hover:brightness-[1.06]"
-            : "bg-transparent text-ink shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-lime)]";
+            : "bg-transparent text-ink shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-mark)]";
     const off = disabled === true ? "cursor-not-allowed opacity-45" : "cursor-pointer";
 
     const lean = (e: React.PointerEvent<HTMLElement>) => {
@@ -347,7 +365,7 @@ export function Note({
     alert?: boolean;
     status?: boolean;
 }) {
-    const colour = tone === "bad" ? "text-flag" : tone === "good" ? "text-lime" : "text-dim";
+    const colour = tone === "bad" ? "text-flag" : tone === "good" ? "text-mark" : "text-dim";
     return (
         <p role={alert === true ? "alert" : status === true ? "status" : undefined} className={`measure m-0 text-sm ${colour}`}>
             {children}

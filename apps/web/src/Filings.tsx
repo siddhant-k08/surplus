@@ -185,7 +185,7 @@ function FilingLine({ filing, delay }: { filing: Filing; delay: number }) {
                             href={filing.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[0.9375rem] text-ink no-underline [border-bottom:1px_solid_var(--color-line)] hover:[border-bottom-color:var(--color-lime)]"
+                            className="text-[0.9375rem] text-ink no-underline [border-bottom:1px_solid_var(--color-line)] hover:[border-bottom-color:var(--color-mark)]"
                         >
                             {filing.title} <span aria-hidden="true">↗</span>
                         </a>

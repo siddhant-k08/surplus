@@ -83,7 +83,7 @@ export function Receipt({ id }: { id: string }) {
                         <motion.div variants={stagger()} initial="hidden" animate="shown">
                             <motion.p
                                 variants={riseItem}
-                                className="m-0 mb-5 inline-flex items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-lime before:h-px before:w-6 before:bg-lime before:content-['']"
+                                className="m-0 mb-5 inline-flex items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-mark before:h-px before:w-6 before:bg-mark before:content-['']"
                             >
                                 Paid · yours to keep
                             </motion.p>
@@ -117,7 +117,7 @@ export function Receipt({ id }: { id: string }) {
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 title={paid.receipt.transaction}
-                                                className="text-ink no-underline [border-bottom:1px_solid_var(--color-line)] hover:[border-bottom-color:var(--color-lime)]"
+                                                className="text-ink no-underline [border-bottom:1px_solid_var(--color-line)] hover:[border-bottom-color:var(--color-mark)]"
                                             >
                                                 {shortHash(paid.receipt.transaction)} <span aria-hidden="true">↗</span>
                                                 <span className="sr-only"> (opens {link.name} in a new tab)</span>

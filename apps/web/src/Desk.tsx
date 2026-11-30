@@ -225,7 +225,7 @@ export function Desk({ tab, address, onSignedOut }: { tab: DeskTab; address: str
                     <>
                         {left !== null && proposal !== null && (
                             <Chip title="Time left on this approval">
-                                <span className={expired === true ? "text-flag" : "text-lime"}>
+                                <span className={expired === true ? "text-flag" : "text-mark"}>
                                     {left === 0 ? "expired" : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`}
                                 </span>
                             </Chip>
@@ -497,7 +497,7 @@ function DeskLink({ to, current, children }: { to: string; current: boolean; chi
             href={to}
             aria-current={current ? "page" : undefined}
             onClick={(e) => { e.preventDefault(); navigate(to); }}
-            className={`relative py-0.5 text-sm no-underline transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:bg-lime after:transition-[width] after:duration-300 hover:text-ink ${
+            className={`relative py-0.5 text-sm no-underline transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:bg-mark after:transition-[width] after:duration-300 hover:text-ink ${
                 current ? "text-ink after:w-full" : "after:w-0 hover:after:w-full"
             }`}
         >
@@ -527,7 +527,7 @@ function StepRail({ states }: { states: StepState[] }) {
                                     s === "now"
                                         ? "bg-lime text-lime-ink"
                                         : s === "done"
-                                            ? "bg-lime/15 text-lime"
+                                            ? "bg-wash text-mark"
                                             : s === "blocked"
                                                 ? "border border-dashed border-flag text-flag"
                                                 : "bg-pill text-dim"
@@ -660,7 +660,7 @@ function LegRow({
             >
                 <span
                     aria-hidden="true"
-                    className={`absolute -left-4 top-0 h-full w-0.5 origin-top bg-lime transition-transform duration-300 ${open ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"}`}
+                    className={`absolute -left-4 top-0 h-full w-0.5 origin-top bg-mark transition-transform duration-300 ${open ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"}`}
                 />
                 <span className="min-w-[5rem] font-mono text-sm text-ink">{symbol}</span>
                 <span className="flex-1 text-[0.9375rem] text-dim">{theme}</span>
@@ -811,7 +811,7 @@ function AgainstTheChain({ positions }: { positions: PositionsView }) {
                             {p.verdict === "matches" ? "" : ` (${p.verdict}, ${p.differenceUnits})`}
                         </span>
                         <span className={`rounded-full px-2.5 py-1 font-mono text-[0.6875rem] ${
-                            p.verdict === "matches" ? "border border-line bg-pill text-lime" : "border border-dashed border-flag text-flag"
+                            p.verdict === "matches" ? "border border-line bg-pill text-mark" : "border border-dashed border-flag text-flag"
                         }`}>
                             {p.verdict}
                         </span>

@@ -203,7 +203,7 @@ export function ThemeStake({ brief, themeId }: { brief: BriefBacking | null; the
             <p className="m-0 mb-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-dim">
                 <span
                     aria-hidden="true"
-                    className={`inline-block h-1.5 w-1.5 rounded-full ${brief.simulated ? "bg-amber" : "bg-lime"}`}
+                    className={`inline-block h-1.5 w-1.5 rounded-full ${brief.simulated ? "bg-amber" : "bg-mark"}`}
                 />
                 The agent {verb(brief.simulated)}{" "}
                 <b className="num font-medium text-ink">{formatUsdc(stake)} USDC</b> of its own revenue to this

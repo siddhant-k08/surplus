@@ -112,7 +112,7 @@ export function Themes() {
                                 <>
                                     <p className="m-0 mb-4 text-[0.8125rem] text-dim">
                                         Research covers more companies than the agent can invest in. The agent can buy
-                                        the ones <span className="rounded-[3px] border border-lime px-1.5 py-0.5 font-mono text-[0.75rem] text-ink">outlined</span>.
+                                        the ones <span className="rounded-[3px] border border-mark px-1.5 py-0.5 font-mono text-[0.75rem] text-ink">outlined</span>.
                                     </p>
                                     <div className="border-t border-line">
                                         {covered.map((t, i) => (
@@ -206,7 +206,7 @@ function ThemeLine({ row, tradable, delay }: { row: ThemeRow; tradable: Set<stri
                             <span
                                 key={s}
                                 className={`rounded-[3px] border bg-pill px-2 py-1 font-mono text-[0.75rem] text-ink ${
-                                    tradable.has(s) ? "border-lime" : "border-transparent"
+                                    tradable.has(s) ? "border-mark" : "border-transparent"
                                 }`}
                             >
                                 {s}

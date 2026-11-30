@@ -54,13 +54,13 @@ export function Landing() {
             <main id="main">
                 <section
                     ref={hero}
-                    className="relative overflow-hidden before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[radial-gradient(28rem_20rem_at_var(--mx,30%)_var(--my,25%),rgba(218,250,156,0.07),transparent_70%)] before:opacity-[var(--spot,0)] before:transition-opacity before:duration-500"
+                    className="relative overflow-hidden before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[radial-gradient(28rem_20rem_at_var(--mx,30%)_var(--my,25%),var(--color-glow),transparent_70%)] before:opacity-[var(--spot,0)] before:transition-opacity before:duration-500"
                 >
                     <div className="shell relative z-10 grid items-start gap-12 pt-[clamp(3rem,7vw,5rem)] pb-[clamp(2.5rem,5vw,3.5rem)] lg:grid-cols-[1.08fr_0.92fr]">
                         <motion.div variants={stagger()} initial="hidden" animate="shown">
                             <motion.p
                                 variants={riseItem}
-                                className="m-0 mb-5 inline-flex items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-lime before:h-px before:w-6 before:bg-lime before:content-['']"
+                                className="m-0 mb-5 inline-flex items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-mark before:h-px before:w-6 before:bg-mark before:content-['']"
                             >
                                 Autonomous research agent
                             </motion.p>
@@ -179,12 +179,12 @@ function Offer({ title, price, lines }: { title: string; price: string; lines: s
         <div className="bg-soot p-6">
             <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-[1.0625rem] font-semibold">{title}</h3>
-                <span className="num font-mono text-sm text-lime">{price}</span>
+                <span className="num font-mono text-sm text-mark">{price}</span>
             </div>
             <ul className="m-0 mt-4 grid list-none gap-2 p-0 text-[0.9375rem]">
                 {lines.map((l) => (
                     <li key={l} className="grid grid-cols-[0.9rem_1fr] gap-2.5">
-                        <span aria-hidden="true" className="mt-[0.55em] h-px bg-lime" />
+                        <span aria-hidden="true" className="mt-[0.55em] h-px bg-mark" />
                         <span>{l}</span>
                     </li>
                 ))}
@@ -197,11 +197,11 @@ function Offer({ title, price, lines }: { title: string; price: string; lines: s
 function Underline({ children }: { children: React.ReactNode }) {
     const still = useReducedMotion() === true;
     return (
-        <span className="relative whitespace-nowrap">
+        <span className="relative isolate whitespace-nowrap">
             {children}
             <motion.span
                 aria-hidden="true"
-                className="absolute bottom-[0.06em] left-0 h-[0.09em] bg-lime"
+                className="absolute bottom-[0.06em] left-0 -z-10 h-[var(--underline)] bg-lime"
                 initial={still ? { width: "100%" } : { width: 0 }}
                 animate={{ width: "100%" }}
                 transition={{ duration: 0.7, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
@@ -230,14 +230,14 @@ function ProofPanel({
         <div className="overflow-hidden rounded-card border border-line bg-surface">
             <div className="flex items-center gap-2 border-b border-line px-4 py-2.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.09em] text-dim">
                 Evidence · TSLAc · ai-compute
-                <span className="ml-auto inline-flex items-center gap-1.5 text-lime"><Led />verified</span>
+                <span className="ml-auto inline-flex items-center gap-1.5 text-mark"><Led />verified</span>
             </div>
             <div className="p-4">
                 <p className="m-0 text-[0.9375rem] leading-6 text-ink">
                     Tesla invests in compute infrastructure and data centers as part of its AI initiatives.
                 </p>
                 <motion.blockquote
-                    className="mt-3.5 border-l-2 border-lime pl-3.5 font-mono text-[0.8125rem] leading-[1.65] text-dim"
+                    className="mt-3.5 border-l-2 border-mark pl-3.5 font-mono text-[0.8125rem] leading-[1.65] text-dim"
                     initial={still ? false : { clipPath: "inset(0 100% 0 0)" }}
                     animate={{ clipPath: "inset(0 0 0 0)" }}
                     transition={{ duration: 1.1, delay: 0.75, ease: [0.33, 1, 0.68, 1] }}
@@ -250,7 +250,7 @@ function ProofPanel({
                         <span key={l} className="contents">
                             {i > 0 && (
                                 <motion.span
-                                    className="text-lime"
+                                    className="text-mark"
                                     initial={still ? false : { opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 1.75 + i * 0.26 }}

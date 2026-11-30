@@ -1,56 +1,49 @@
 /**
  * Which way round the page is, and remembering it.
  *
- * Three states rather than two. "System" is the default and is not a third palette: it is the
- * absence of a choice, which lets the operating system decide and lets it keep deciding when the
- * person changes their mind at sunset. Choosing light or dark stamps `data-theme` on the root, and
- * that beats the media query in either direction.
+ * Three choices: light, dark, or whatever the operating system says. Dark is the default for a reader
+ * who has not chosen. The choice is stamped on the root as `data-theme`; "system" is stamped too, and
+ * is the only value that lets the media query decide.
  *
- * The stamp is applied by a small script in `index.html` before the first paint, so a light-mode
- * reader never sees a dark page flash first. This module is the same logic for the running app.
+ * The stamp is applied by `public/theme-boot.js` before the first paint, so a light-mode reader never
+ * sees a dark page flash first. This module is the same logic for the running app.
  */
 
-export type Choice = "system" | "light" | "dark";
+export type Choice = "light" | "dark" | "system";
 
 const KEY = "surplus-theme";
+const DEFAULT: Choice = "dark";
 
-const isChoice = (v: unknown): v is Choice => v === "system" || v === "light" || v === "dark";
+/** The page background in each scheme, which the browser's own chrome is tinted to match. */
+const PAGE = { dark: "#0f0f0f", light: "#f0f0f0" } as const;
 
-/** What the reader last chose, or "system" when they have not chosen or storage is unavailable. */
+const isChoice = (v: unknown): v is Choice => v === "light" || v === "dark" || v === "system";
+
+/** What the reader last chose, or dark when they have not chosen or storage is unavailable. */
 export function storedChoice(): Choice {
     try {
         const v = localStorage.getItem(KEY);
-        return isChoice(v) ? v : "system";
+        return isChoice(v) ? v : DEFAULT;
     } catch {
         // A private window or blocked site data. Not knowing is the same as not having chosen.
-        return "system";
+        return DEFAULT;
     }
 }
 
-/** Puts the choice on the document, and remembers it. Removing the attribute is what "system" means. */
+/** The colour for the `theme-color` meta tag that answers one operating system scheme. */
+export function chromeColour(choice: Choice, scheme: "light" | "dark"): string {
+    return PAGE[choice === "system" ? scheme : choice];
+}
+
+/** Puts the choice on the document, and remembers it. */
 export function applyChoice(choice: Choice): void {
-    const root = document.documentElement;
-    if (choice === "system") root.removeAttribute("data-theme");
-    else root.setAttribute("data-theme", choice);
+    document.documentElement.setAttribute("data-theme", choice);
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+        meta.content = chromeColour(choice, meta.media.includes("light") ? "light" : "dark");
+    }
     try {
         localStorage.setItem(KEY, choice);
     } catch {
         // The page still honours the choice for this visit; only the memory of it is lost.
     }
-}
-
-/** The theme actually on screen, which for "system" is whatever the operating system says. */
-export function resolved(choice: Choice): "light" | "dark" {
-    if (choice !== "system") return choice;
-    try {
-        return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    } catch {
-        return "dark";
-    }
-}
-
-/** The order the control cycles in: whatever is on screen now, then its opposite, then back to system. */
-export function nextChoice(choice: Choice): Choice {
-    if (choice === "system") return resolved(choice) === "dark" ? "light" : "dark";
-    return "system";
 }

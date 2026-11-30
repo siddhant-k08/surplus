@@ -8,13 +8,21 @@
  * Blocking on purpose, and placed above the stylesheet: it has to run before anything paints, or a
  * reader who chose light sees the dark page first and then watches it turn over.
  *
- * No attribute at all means "system", which lets prefers-color-scheme decide.
+ * Dark unless the reader chose otherwise. `src/theme.ts` is the same logic for the running app.
  */
-try {
-    var choice = localStorage.getItem("surplus-theme");
-    if (choice === "light" || choice === "dark") {
-        document.documentElement.setAttribute("data-theme", choice);
+(function () {
+    var choice = "dark";
+    try {
+        var stored = localStorage.getItem("surplus-theme");
+        if (stored === "light" || stored === "system") choice = stored;
+    } catch (e) {
+        /* A private window or blocked site data: the default applies. */
     }
-} catch (e) {
-    /* A private window or blocked site data: the media query still applies. */
-}
+    document.documentElement.setAttribute("data-theme", choice);
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+        var scheme = choice;
+        if (choice === "system") scheme = metas[i].media.indexOf("light") >= 0 ? "light" : "dark";
+        metas[i].content = scheme === "light" ? "#f0f0f0" : "#0f0f0f";
+    }
+})();

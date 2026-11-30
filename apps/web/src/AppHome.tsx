@@ -313,7 +313,7 @@ function Counter({
         <div className="overflow-hidden rounded-card border border-line bg-surface">
             <div className="flex items-center gap-2 border-b border-line px-4 py-2.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.09em] text-dim">
                 This purchase
-                <span className="ml-auto inline-flex items-center gap-1.5 text-lime"><Led />settles onchain</span>
+                <span className="ml-auto inline-flex items-center gap-1.5 text-mark"><Led />settles onchain</span>
             </div>
             <dl className="m-0 grid">
                 {rows.map(([k, v]) => (

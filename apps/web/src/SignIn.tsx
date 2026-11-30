@@ -68,7 +68,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: (address: string) => void }
                 <motion.div variants={stagger()} initial="hidden" animate="shown" className="max-w-[46rem]">
                     <motion.p
                         variants={riseItem}
-                        className="m-0 mb-5 inline-flex items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-lime before:h-px before:w-6 before:bg-lime before:content-['']"
+                        className="m-0 mb-5 inline-flex items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-mark before:h-px before:w-6 before:bg-mark before:content-['']"
                     >
                         Owner only
                     </motion.p>

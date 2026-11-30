@@ -221,7 +221,7 @@ export function MandatePanel({ mandate, onSaved }: { mandate: Mandate; onSaved: 
                         <label className="flex items-start gap-3">
                             <input type="checkbox" checked={draft.investOnlyWhenAhead === "yes"}
                                 onChange={(e) => set("investOnlyWhenAhead", e.target.checked ? "yes" : "no")}
-                                className="mt-1 size-4 shrink-0 accent-[var(--color-lime)]" />
+                                className="mt-1 size-4 shrink-0 accent-[var(--color-mark)]" />
                             <span>
                                 <b className="block text-[0.9375rem] font-medium text-ink">{LABELS.investOnlyWhenAhead}</b>
                                 <small className="mt-1 block text-[0.8125rem] leading-relaxed text-dim">
@@ -247,7 +247,7 @@ export function MandatePanel({ mandate, onSaved }: { mandate: Mandate; onSaved: 
                 <DriftPanel bandBps={parsed.ok ? parsed.terms.rebalanceBandBps : mandate.terms.rebalanceBandBps} />
 
                 {/* The review, before the save. */}
-                <div className="mt-6 rounded-card border border-line border-l-[3px] border-l-lime bg-surface p-5" aria-live="polite">
+                <div className="mt-6 rounded-card border border-line border-l-[3px] border-l-mark bg-surface p-5" aria-live="polite">
                     {!parsed.ok ? (
                         <>
                             <h3 className="text-base font-semibold text-flag">Not ready to save</h3>
@@ -292,7 +292,7 @@ export function MandatePanel({ mandate, onSaved }: { mandate: Mandate; onSaved: 
                         )}
                         {saved !== null && (
                             <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                                className="mt-4 text-sm text-lime" role="status">
+                                className="mt-4 text-sm text-mark" role="status">
                                 <strong>Saved as v{saved.version}.</strong> {saved.note}
                                 <ul className="mt-1 grid list-disc gap-1 pl-5">{saved.changed.map((c) => <li key={c}>{c}</li>)}</ul>
                             </motion.div>
@@ -305,7 +305,7 @@ export function MandatePanel({ mandate, onSaved }: { mandate: Mandate; onSaved: 
                     <p className="mt-3 text-sm text-dim">Reading the history…</p>
                 ) : (
                     <>
-                        <p className={`mt-3 text-sm ${history.chainVerified ? "text-lime" : "text-flag"}`}>
+                        <p className={`mt-3 text-sm ${history.chainVerified ? "text-mark" : "text-flag"}`}>
                             {history.chainVerified
                                 ? "Every version hashes onto the one before it, so nothing has been edited behind your back."
                                 : "The stored history does not verify. A version has been altered or removed, and the agent refuses to start against it."}

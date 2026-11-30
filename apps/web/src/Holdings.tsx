@@ -310,7 +310,7 @@ function Row({ h, valued, wallet, onSell, selling }: {
                         ? <span className="text-flag" title={h.valueError ?? undefined}>no quote</span>
                         : formatUsdc(h.valueUsdcMinor)}
             </td>
-            <td className={`num py-3 pr-4 text-right font-mono ${c === null ? "" : c.usdc < 0n ? "text-flag" : c.usdc > 0n ? "text-lime" : ""}`}>
+            <td className={`num py-3 pr-4 text-right font-mono ${c === null ? "" : c.usdc < 0n ? "text-flag" : c.usdc > 0n ? "text-mark" : ""}`}>
                 {c === null ? "" : changeWords(c)}
             </td>
             <td className="py-3 text-right">
@@ -320,7 +320,7 @@ function Row({ h, valued, wallet, onSell, selling }: {
                         onClick={onSell}
                         disabled={onSell === undefined || selling || !h.sellable}
                         title={h.sellable ? `Propose selling all ${h.symbol ?? "of this token"}` : h.why ?? "cannot be sold"}
-                        className="rounded-[4px] border-0 bg-transparent px-2.5 py-1.5 text-sm text-ink shadow-[inset_0_0_0_1px_var(--color-line)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--color-lime)] disabled:cursor-not-allowed disabled:opacity-45"
+                        className="rounded-[4px] border-0 bg-transparent px-2.5 py-1.5 text-sm text-ink shadow-[inset_0_0_0_1px_var(--color-line)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--color-mark)] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                         {selling ? "Quoting…" : "Sell"}
                     </button>
