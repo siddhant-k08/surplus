@@ -1,0 +1,129 @@
+{
+  "files": [
+    {
+      "file": "aFTR7PB1QTsUX8KYvumzEY2tbYf-Vlh3uA.woff2",
+      "family": "DM Mono",
+      "rawFamily": "DM Mono Medium",
+      "subfamily": "Regular",
+      "postscript": "DMMono-Medium",
+      "weight": 500,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "aFTR7PB1QTsUX8KYvumzEYOtbYf-Vlg.woff2",
+      "family": "DM Mono",
+      "rawFamily": "DM Mono Medium",
+      "subfamily": "Regular",
+      "postscript": "DMMono-Medium",
+      "weight": 500,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "aFTU7PB1QTsUX8KYthSQBK6PYK3EXw.woff2",
+      "family": "DM Mono",
+      "rawFamily": "DM Mono",
+      "subfamily": "Regular",
+      "postscript": "DMMono-Regular",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "aFTU7PB1QTsUX8KYthqQBK6PYK0.woff2",
+      "family": "DM Mono",
+      "rawFamily": "DM Mono",
+      "subfamily": "Regular",
+      "postscript": "DMMono-Regular",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxKsv4RnUPU.woff2",
+      "family": "Archivo",
+      "rawFamily": "Archivo SemiBold",
+      "subfamily": "Regular",
+      "postscript": "ArchivoSemiBold-Regular",
+      "weight": 600,
+      "style": "normal",
+      "variationAxes": [
+        "wght"
+      ],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLyTOxKsv4RnUPU.woff2",
+      "family": "Archivo",
+      "rawFamily": "Archivo SemiBold",
+      "subfamily": "Regular",
+      "postscript": "ArchivoSemiBold-Regular",
+      "weight": 600,
+      "style": "normal",
+      "variationAxes": [
+        "wght"
+      ],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxKsv4Rn.woff2",
+      "family": "Archivo",
+      "rawFamily": "Archivo SemiBold",
+      "subfamily": "Regular",
+      "postscript": "ArchivoSemiBold-Regular",
+      "weight": 600,
+      "style": "normal",
+      "variationAxes": [
+        "wght"
+      ],
+      "identified": true,
+      "isIcon": false
+    }
+  ],
+  "families": [
+    {
+      "family": "Archivo",
+      "weights": [
+        600
+      ],
+      "variable": true,
+      "fileCount": 3,
+      "files": [
+        "k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxKsv4RnUPU.woff2",
+        "k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLyTOxKsv4RnUPU.woff2",
+        "k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxKsv4Rn.woff2"
+      ]
+    },
+    {
+      "family": "DM Mono",
+      "weights": [
+        400,
+        500
+      ],
+      "variable": false,
+      "fileCount": 4,
+      "files": [
+        "aFTR7PB1QTsUX8KYvumzEY2tbYf-Vlh3uA.woff2",
+        "aFTR7PB1QTsUX8KYvumzEYOtbYf-Vlg.woff2",
+        "aFTU7PB1QTsUX8KYthSQBK6PYK3EXw.woff2",
+        "aFTU7PB1QTsUX8KYthqQBK6PYK0.woff2"
+      ]
+    }
+  ],
+  "unidentified": [],
+  "meta": {
+    "generatedAt": "2026-11-28T12:46:36.516Z",
+    "tool": "fontkit"
+  }
+}

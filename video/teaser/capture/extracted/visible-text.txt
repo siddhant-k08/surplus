@@ -1,0 +1,176 @@
+[a] Skip to the main content
+[a] Surplus
+[span] Base
+[span] Open app
+[span] Auto
+[p] Autonomous research agent
+[span] It only sells
+[span] what it
+[span] can prove
+[p] Filings in, quoted facts out, anything unquotable dropped before you see it. The agent books its own costs, fills a reserve, and asks before investing a cent of what is left.
+[span] Open app
+[span] See what it has read
+[p] A brief costs $0.25 in USDC. Your own themes, researched on request, $2.00.
+[div] Evidence · TSLAc · ai-compute
+[span] verified
+[p] Tesla invests in compute infrastructure and data centers as part of its AI initiatives.
+[blockquote] “we currently expect our capital expenditures to be in excess of $20 billion in 2026, driven by our AI initiatives, including investments in compute infrastructure and data centers”
+[span] claim
+[span] quote
+[span] 10-K
+[span] EDGAR ↗
+[p] On offer: ai-compute · platform-giants · digital-assets · space-defense · data-center-power · cybersecurity · metabolic-health · 47 verified facts · 46 filings
+[span] Briefs sold
+[span] Revenue
+[span] 0.750000
+[small] USDC
+[span] Filings read
+[span] Themes
+[small] in the latest brief
+[p] How a brief is built
+[div] Four stages, in order. Nothing skips one.
+[h2] The agent is not asked to be right. It is asked to show its working.
+[p] Each stage can only happen after the one above it, and anything that cannot clear a stage is dropped rather than softened.
+[h3] Filings
+[p] 10-K and 10-Q documents straight from SEC EDGAR, never a summary.
+[h3] Quotes
+[p] A fact survives only if 20 to 300 characters appear verbatim in a filing it cites.
+[h3] Fits
+[p] A company reaches a theme only through a surviving fact from its own filing.
+[h3] Gaps
+[p] When nothing clears the bar, the theme comes back empty, with the reason.
+[div] Verification pass · live sample
+[span] running
+[span] TSLAc
+[span] Capital expenditure above $20 billion in 2026, driven by AI initiatives.
+[span] kept
+[span] GOOGLc
+[span] AI accelerators including custom TPUs offered through Google Cloud.
+[span] kept
+[span] AAPLc
+[span] Advertising language the model recalled from memory, not from the filing.
+[span] not found
+[span] GOOGLc
+[span] A quote of 343 characters, past the limit a short excerpt allows.
+[span] too long
+[p] Claims that cannot be quoted are dropped from every brief.
+[p] The page says so, because an agent that hides its failures is not showing its working.
+[p] What you get
+[div] A fixed sample. The brief you buy carries its own.
+[h2] A brief you can take apart.
+[p] Open any row. Every claim the agent used is there, with every quote under it and a link to the filing it came from. This is a fixed sample; the brief you buy carries its own.
+[span] TSLAc
+[span] Tesla invests in compute infrastructure and data centers.
+[span] fit 3 · 1 quote
+[blockquote] we currently expect our capital expenditures to be in excess of $20 billion in 2026, driven by our AI initiatives
+[span] Tesla, Inc. 10-K for period ending 2025-12-31, filed 2026-01-29
+[p] · SEC EDGAR
+[span] GOOGLc
+[span] Alphabet offers AI accelerators including custom TPUs through Google Cloud.
+[span] fit 5 · 1 quote
+[span] SNDKc
+[span] Storage demand tied to AI training workloads.
+[span] fit 4 · 1 quote
+[span] longevity-biotech
+[span] No company cleared the evidence bar. Returned as a gap.
+[span] gap
+[b] TSLA
+[span] 10-K 2026-01-29
+[b] GOOGL
+[span] 10-K 2026-02-05
+[b] SNDK
+[span] 10-Q 2026-10-30
+[b] META
+[span] 10-Q 2026-10-22
+[b] MSFT
+[span] 10-K 2026-07-29
+[b] AAPL
+[span] 10-K 2026-11-03
+[b] AMZN
+[span] 10-Q 2026-10-24
+[b] NVDA
+[span] 10-Q 2026-11-19
+[b] SPCX
+[span] 10-K 2026-03-11
+[b] CRCL
+[span] 10-Q 2026-08-07
+[b] TSLA
+[span] 10-K 2026-01-29
+[b] GOOGL
+[span] 10-K 2026-02-05
+[b] SNDK
+[span] 10-Q 2026-10-30
+[b] META
+[span] 10-Q 2026-10-22
+[b] MSFT
+[span] 10-K 2026-07-29
+[b] AAPL
+[span] 10-K 2026-11-03
+[b] AMZN
+[span] 10-Q 2026-10-24
+[b] NVDA
+[span] 10-Q 2026-11-19
+[b] SPCX
+[span] 10-K 2026-03-11
+[b] CRCL
+[span] 10-Q 2026-08-07
+[p] Treasury
+[div] What the agent does with what it earns.
+[h2] Nothing moves until you sign.
+[p] The agent proposes. You read the evidence, sign the exact payload, and only then does it execute. If the price drifts while you think, your signature stops being valid.
+[span] Sync revenue and costs
+[span] reads the books
+[span] Request a proposal
+[span] quotes live
+[span] Review the evidence
+[span] every claim
+[span] Sign the payload
+[span] EIP-712
+[span] Execute
+[span] simulated
+[div] Ledger · append only
+[span] live
+[b] PAYMENT
+[span] brief-2026-11-21 · 0xcd71…bd93
+[span] +0.250000
+[b] COST
+[span] llm · gemini-3.1-flash-lite
+[span] -0.021201
+[b] RESERVE
+[span] topup · target 0.500000
+[span] +0.228799
+[span] Books reconciled
+[span] Fills simulated
+[span] Mainnet off
+[p] Skin in the game
+[div] The agent buys what its own research points at.
+[span] It spends its own revenue on its own conclusions.
+[p] Every sale pays for the brief it sold, tops up a reserve, and only then leaves a surplus. The owner's mandate says what share of that surplus may be invested and in which themes. The agent
+[p] holds
+[b] 0.086353
+[b] USDC
+[p] of it across
+[p] one theme
+[p] of the brief it acted on last.
+[span] ai-compute
+[span] 0.086353
+[p] NVDAc 0.058809  ·  MSFTc 0.027544
+[p] fills settled onchain. The transaction for each is listed beside it, and the books are reconciled against the wallet's balances.
+[p] What is for sale
+[div] Both paid in USDC on Base.
+[h2] Two things, one standard of proof.
+[p] The brief that already exists can tell you exactly what is in it before you pay. The one you commission cannot, so it is held to the same rules instead: quoted or dropped, and a theme that turns up nothing comes back as a gap with the reason.
+[h3] The latest brief
+[span] $0.25
+[span] 7 themes, 47 verified facts
+[span] Delivered the moment the payment settles
+[span] A private link, recoverable by the wallet that paid
+[h3] Your own themes
+[span] $2.00
+[span] Up to 3 themes, researched on request
+[span] Same filings, same verification, same gaps
+[span] Takes about a minute while you wait
+[span] Open app
+[span] Nothing is charged until you sign in your own wallet.
+[span] 0xc0cB2732A63a5F91F17A2E657F1A8f1B56b33F3a
+[span] Research is informational and is not investment advice. Filing text is quoted from SEC EDGAR.

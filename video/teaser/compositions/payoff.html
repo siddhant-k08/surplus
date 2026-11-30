@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-variable-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dmmono-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dmmono-500-latin.woff2") format("woff2"); font-weight: 500; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    #payoff { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo", sans-serif; font-weight: 500; letter-spacing: -0.02em; }
+    #payoff .mono { font-family: "DM Mono", monospace; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    #payoff .abs { position: absolute; margin: 0; }
+
+    #payoff { background: #0f0f0f; color: #fff; }
+    #payoff-num { left: 150px; top: 130px; font-size: 330px; line-height: 1; color: #dafa9c; transform-origin: 0 0; white-space: nowrap; letter-spacing: -0.045em; }
+    #payoff-a, #payoff-b { left: 150px; top: 560px; }
+    #payoff .big { font-size: 84px; line-height: 1.05; }
+    #payoff .tx { font-size: 44px; color: #8d8d86; margin-top: 22px; }
+    #payoff .note { font-size: 44px; color: #fff; margin-top: 22px; }
+    #payoff .pnl { font-size: 44px; color: #fff; margin-top: 22px; }
+
+  </style>
+  <div id="payoff" data-composition-id="payoff" data-width="1920" data-height="1080" data-start="0" data-duration="5.0">
+
+    <div id="payoff-num" class="abs mono clip" data-start="0" data-duration="5" data-layout-allow-overflow>0.023367</div>
+    <div id="payoff-a" class="abs clip" data-start="0.5" data-duration="2.2">
+      <div class="big">Bought 0.00028439 MSTRc</div>
+      <div class="note mono">A test trade, capped at 0.50 USDC</div>
+      <div class="tx mono">basescan.org/tx/0x528d4e8b...9b5e</div>
+    </div>
+    <div id="payoff-b" class="abs clip" data-start="2.7" data-duration="2.3">
+      <div class="big">Sold it 16 minutes later</div>
+      <div class="pnl mono">realized −0.000055 USDC, booked</div>
+      <div class="tx mono">basescan.org/tx/0x9447463a...dca5</div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const fmt = (v, sign) => (sign && v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(6);
+    // headlines drop in through a slot; ledger rows and the name keep the wipe
+    const drop = (tl, sel, at) => tl.fromTo(sel, { y: -70, clipPath: "inset(100% 0 0 0)" }, { y: 0, clipPath: "inset(0% 0 0 0)", duration: 0.5, ease: "power3.out" }, at);
+    function countTo(tl, sel, from, to, at, dur, sign) {
+      const el = document.querySelector(sel); const o = { v: from };
+      tl.fromTo(o, { v: from }, { v: to, duration: dur, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v, sign); } }, at);
+    }
+
+
+    tl.fromTo("#payoff-num", { scale: 0.2667 }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+    drop(tl, "#payoff-a", 0.5);
+    drop(tl, "#payoff-b", 2.7);
+    countTo(tl, "#payoff-num", 0.023367, 0.023312, 2.75, 0.6, false);
+
+    window.__timelines["payoff"] = tl;
+  </script>
+</template>

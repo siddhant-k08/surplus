@@ -1,0 +1,419 @@
+{
+  "summary": {
+    "webAnimations": 16,
+    "cssDeclarations": 20,
+    "scrollTargets": 22,
+    "cdpAnimations": 109,
+    "canvases": 0
+  },
+  "namedAnimations": [
+    "surplus-marquee"
+  ],
+  "scrollTriggeredElements": 22,
+  "representativeAnimations": [
+    {
+      "type": "CSSTransition",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "header.sticky.top-0.z-50",
+      "targetRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 73.078125,
+        "top": 0,
+        "right": 1920,
+        "bottom": 73.078125,
+        "left": 0
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "oklab(0.955134 0.000043571 0.0000191331 / 0.9)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundColor": "oklab(0.955134 0.000043571 0.0000191331 / 0.7)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 300,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSTransition",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "header.sticky.top-0.z-50",
+      "targetRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 73.078125,
+        "top": 0,
+        "right": 1920,
+        "bottom": 73.078125,
+        "left": 0
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "borderBottomColor": "rgb(216, 216, 216)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "borderBottomColor": "rgba(0, 0, 0, 0)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 300,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSTransition",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "header.sticky.top-0.z-50",
+      "targetRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 73.078125,
+        "top": 0,
+        "right": 1920,
+        "bottom": 73.078125,
+        "left": 0
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "borderLeftColor": "rgb(216, 216, 216)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "borderLeftColor": "rgba(0, 0, 0, 0)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 300,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSTransition",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "header.sticky.top-0.z-50",
+      "targetRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 73.078125,
+        "top": 0,
+        "right": 1920,
+        "bottom": 73.078125,
+        "left": 0
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "borderRightColor": "rgb(216, 216, 216)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "borderRightColor": "rgba(0, 0, 0, 0)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 300,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSTransition",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "header.sticky.top-0.z-50",
+      "targetRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 73.078125,
+        "top": 0,
+        "right": 1920,
+        "bottom": 73.078125,
+        "left": 0
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "borderTopColor": "rgb(216, 216, 216)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "borderTopColor": "rgba(0, 0, 0, 0)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 300,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSTransition",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "div.shell.flex.items-center",
+      "targetRect": {
+        "x": 288,
+        "y": 0,
+        "width": 1344,
+        "height": 72.078125,
+        "top": 0,
+        "right": 1632,
+        "bottom": 72.078125,
+        "left": 288
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "paddingBottom": "10px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "paddingBottom": "16px",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 300,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSTransition",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "div.shell.flex.items-center",
+      "targetRect": {
+        "x": 288,
+        "y": 0,
+        "width": 1344,
+        "height": 72.078125,
+        "top": 0,
+        "right": 1632,
+        "bottom": 72.078125,
+        "left": 288
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "paddingTop": "10px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "paddingTop": "16px",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 300,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "running",
+      "animationName": "surplus-marquee",
+      "targetSelector": "div.flex.w-max.gap-10",
+      "targetRect": {
+        "x": -0.891357421875,
+        "y": 2100.96875,
+        "width": 3976,
+        "height": 20.796875,
+        "top": 2100.96875,
+        "right": 3975.108642578125,
+        "bottom": 2121.765625,
+        "left": -0.891357421875
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "replace",
+          "transform": "none",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translate(-50%)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 38000,
+        "delay": 0,
+        "iterations": null,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "Animation",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "span.absolute.inset-0.rounded-full",
+      "targetRect": {
+        "x": 1346.745361328125,
+        "y": 30.776582717895508,
+        "width": 10.50927734375,
+        "height": 10.509336471557617,
+        "top": 30.776582717895508,
+        "right": 1357.254638671875,
+        "bottom": 41.285919189453125,
+        "left": 1346.745361328125
+      },
+      "keyframes": [
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.9",
+          "computedOffset": 0
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.3",
+          "computedOffset": 0.5
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.9",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 2600,
+        "delay": 0,
+        "iterations": null,
+        "easing": "ease-in-out",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "Animation",
+      "playState": "running",
+      "animationName": null,
+      "targetSelector": "span.absolute.inset-0.rounded-full",
+      "targetRect": {
+        "x": 1496.823486328125,
+        "y": 167.62033081054688,
+        "width": 10.50927734375,
+        "height": 10.50933837890625,
+        "top": 167.62033081054688,
+        "right": 1507.332763671875,
+        "bottom": 178.12966918945312,
+        "left": 1496.823486328125
+      },
+      "keyframes": [
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.9",
+          "computedOffset": 0
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.3",
+          "computedOffset": 0.5
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.9",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 2600,
+        "delay": 0,
+        "iterations": null,
+        "easing": "ease-in-out",
+        "direction": "normal"
+      }
+    }
+  ]
+}

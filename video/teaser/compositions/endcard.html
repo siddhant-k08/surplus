@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-variable-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dmmono-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dmmono-500-latin.woff2") format("woff2"); font-weight: 500; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    #endcard { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo", sans-serif; font-weight: 500; letter-spacing: -0.02em; }
+    #endcard .mono { font-family: "DM Mono", monospace; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    #endcard .abs { position: absolute; margin: 0; }
+
+    #endcard { background: #0f0f0f; color: #fff; }
+    #end-lock { left: 0; right: 0; top: 300px; display: flex; align-items: center; justify-content: center; gap: 40px; }
+    #end-mark { width: 260px; height: 161px; }
+    #end-word { font-size: 190px; font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
+    #end-meta { left: 0; right: 0; top: 590px; text-align: center; }
+    #end-url { font-size: 48px; color: #fff; }
+    #end-base { font-size: 40px; color: #8d8d86; margin-top: 24px; }
+    #end-demo { font-size: 56px; margin-top: 40px; }
+    #end-note { left: 0; right: 0; top: 968px; text-align: center; font-size: 32px; color: #8d8d86; }
+
+  </style>
+  <div id="endcard" data-composition-id="endcard" data-width="1920" data-height="1080" data-start="0" data-duration="3.0">
+
+    <div id="end-lock" class="abs clip" data-start="0" data-duration="3">
+      <svg id="end-mark" viewBox="0 1.5 21 13" aria-hidden="true"><path id="end-path" d="M1 8.00L1.5 7.14L2 6.30L2.5 5.50L3 4.78L3.5 4.14L4 3.60L4.5 3.19L5 2.91L5.5 2.77L6 2.77L6.5 2.91L7 3.19L7.5 3.60L8 4.14L8.5 4.78L9 5.50L9.5 6.30L10 7.14L10.5 8.00L11 8.86L11.5 9.70L12 10.50L12.5 11.22L13 11.86L13.5 12.40L14 12.81L14.5 13.09L15 13.23L15.5 13.23L16 13.09L16.5 12.81L17 12.40L17.5 11.86L18 11.22L18.5 10.50L19 9.70L19.5 8.86L20 8.00" fill="none" stroke="#dafa9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div id="end-word">Surplus</div>
+    </div>
+    <div id="end-meta" class="abs clip" data-start="0.8" data-duration="2.2">
+      <div id="end-url" class="mono">surplus-eosin-seven.vercel.app</div>
+      <div id="end-base">Built on Base for Stocks Maxxing Season</div>
+      <div id="end-demo">Full demo this week</div>
+    </div>
+    <div id="end-note" class="abs clip" data-start="0.9" data-duration="2.1">Research is informational, not investment advice</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const fmt = (v, sign) => (sign && v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(6);
+    // headlines drop in through a slot; ledger rows and the name keep the wipe
+    const drop = (tl, sel, at) => tl.fromTo(sel, { y: -70, clipPath: "inset(100% 0 0 0)" }, { y: 0, clipPath: "inset(0% 0 0 0)", duration: 0.5, ease: "power3.out" }, at);
+    function countTo(tl, sel, from, to, at, dur, sign) {
+      const el = document.querySelector(sel); const o = { v: from };
+      tl.fromTo(o, { v: from }, { v: to, duration: dur, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v, sign); } }, at);
+    }
+
+
+    const endLen = 29.367; // the mark's path length in its viewBox units, measured once
+    tl.fromTo("#end-path", { strokeDasharray: endLen, strokeDashoffset: endLen }, { strokeDasharray: endLen, strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#end-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 0.15);
+    tl.fromTo("#end-meta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.8);
+    tl.fromTo("#end-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.9);
+
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

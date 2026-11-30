@@ -1,0 +1,222 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "Archivo",
+      "fontSize": "65.6px",
+      "fontWeight": "500",
+      "lineHeight": "65.6px",
+      "letterSpacing": "-2.952px",
+      "color": "#000000",
+      "sampleText": "It only sellswhat it can prove."
+    },
+    {
+      "role": "heading",
+      "fontFamily": "Archivo",
+      "fontSize": "36.8px",
+      "fontWeight": "500",
+      "lineHeight": "40.48px",
+      "letterSpacing": "-1.288px",
+      "color": "#000000",
+      "sampleText": "The agent is not asked to be right. It is asked to show its "
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "Archivo",
+      "fontSize": "17px",
+      "fontWeight": "600",
+      "lineHeight": "27.2px",
+      "letterSpacing": "normal",
+      "color": "#000000",
+      "sampleText": "The latest brief"
+    },
+    {
+      "role": "body",
+      "fontFamily": "Archivo",
+      "fontSize": "17px",
+      "fontWeight": "400",
+      "lineHeight": "27.2px",
+      "letterSpacing": "normal",
+      "color": "#67676E",
+      "sampleText": "Filings in, quoted facts out, anything unquotable dropped be"
+    },
+    {
+      "role": "link",
+      "fontFamily": "Archivo",
+      "fontSize": "17px",
+      "fontWeight": "700",
+      "lineHeight": "27.2px",
+      "letterSpacing": "-0.51px",
+      "color": "#000000",
+      "sampleText": "Surplus"
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "Archivo",
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "#000000",
+      "sampleText": "Filings"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      28,
+      32,
+      36
+    ],
+    "baseUnit": 4
+  },
+  "radius": [
+    "4px",
+    "6px"
+  ],
+  "shadows": [
+    {
+      "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(216, 216, 216) 0px 0px 0px 1px inset",
+      "count": 1
+    }
+  ],
+  "buttons": [
+    {
+      "label": "◐Auto",
+      "background": "#DFDFDF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#67676E",
+      "padding": "4px 10px",
+      "borderRadius": "3.35544e+07px",
+      "border": "1px solid rgb(216, 216, 216)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "height": "27.5938px"
+    },
+    {
+      "label": "TSLAcTesla invests in compute infrastruc",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#67676E",
+      "padding": "16px 0px",
+      "borderRadius": "0px",
+      "border": "0px solid rgb(103, 103, 110)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "59.5938px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "#E8E8E8",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#67676E",
+      "padding": "0px",
+      "borderRadius": "6px",
+      "border": "1px solid rgb(216, 216, 216)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "313.281px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "oklab(0.955134 0.000043571 0.0000191331 / 0.7)",
+    "backgroundImage": "",
+    "backdropFilter": "blur(24px)",
+    "color": "#67676E",
+    "padding": "0px",
+    "borderRadius": "0px",
+    "border": "",
+    "boxShadow": "none",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "height": "73.7969px"
+  },
+  "chips": [
+    {
+      "label": "◐Auto",
+      "background": "#DFDFDF",
+      "color": "#67676E",
+      "padding": "4px 10px",
+      "borderRadius": "3.35544e+07px",
+      "border": "1px solid rgb(216, 216, 216)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "height": "27.5938px"
+    },
+    {
+      "label": "claim",
+      "background": "#DFDFDF",
+      "color": "#000000",
+      "padding": "6px 8px",
+      "borderRadius": "3px",
+      "border": "0px solid rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "500",
+      "height": "29.5938px"
+    },
+    {
+      "label": "1",
+      "background": "#DFDFDF",
+      "color": "#67676E",
+      "padding": "0px",
+      "borderRadius": "4px",
+      "border": "0px solid rgb(103, 103, 110)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "500",
+      "height": "24px"
+    },
+    {
+      "label": "Books reconciled",
+      "background": "#DFDFDF",
+      "color": "#4F6B17",
+      "padding": "8px 10px",
+      "borderRadius": "3px",
+      "border": "0px solid rgb(79, 107, 23)",
+      "boxShadow": "none",
+      "fontSize": "10px",
+      "fontWeight": "500",
+      "height": "32px"
+    }
+  ],
+  "statCells": [],
+  "tabs": [],
+  "backgrounds": [
+    {
+      "value": "radial-gradient(448px 320px at 30% 25%, rgba(218, 250, 156, 0.07), rgba(0, 0, 0, 0) 70%)",
+      "area": 1079490
+    }
+  ],
+  "glass": [
+    {
+      "backdropFilter": "blur(24px)",
+      "background": "oklab(0.955134 0.000043571 0.0000191331 / 0.7)",
+      "border": "",
+      "borderRadius": "0px",
+      "boxShadow": "",
+      "area": 141690
+    }
+  ]
+}

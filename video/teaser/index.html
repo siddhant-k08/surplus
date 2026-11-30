@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0f0f0f; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="3.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="turn" data-composition-id="turn" data-composition-src="compositions/turn.html" data-start="3.0" data-duration="3.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="6.5" data-duration="4.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="proof" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="10.5" data-duration="8.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="payoff" data-composition-id="payoff" data-composition-src="compositions/payoff.html" data-start="19.0" data-duration="5.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="claim" data-composition-id="claim" data-composition-src="compositions/claim.html" data-start="24.0" data-duration="3.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="27.0" data-duration="3.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="bed" class="clip" src="assets/music/bed.wav" data-start="0" data-duration="29.98" data-media-start="0.015" data-volume="0.7" data-fade-out="0.8" data-track-index="1"></audio>
+      <audio id="tick-1" class="clip" src="assets/sfx/sfx_005.mp3" data-start="10.87" data-duration="0.264" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="tick-2" class="clip" src="assets/sfx/sfx_003.mp3" data-start="12.012" data-duration="0.24" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="tick-3" class="clip" src="assets/sfx/sfx_005.mp3" data-start="12.87" data-duration="0.264" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="tick-4" class="clip" src="assets/sfx/sfx_003.mp3" data-start="14.012" data-duration="0.24" data-volume="0.45" data-track-index="2"></audio>
+      <audio id="sign-click" class="clip" src="assets/sfx/sfx_002.mp3" data-start="17.499" data-duration="0.576" data-volume="0.6" data-track-index="2"></audio>
+      <audio id="payoff-pop" class="clip" src="assets/sfx/sfx_007.mp3" data-start="18.987" data-duration="0.696" data-volume="0.7" data-track-index="2"></audio>
+      <audio id="payoff-thump" class="clip" src="assets/sfx/sfx_006.mp3" data-start="18.981" data-duration="1.649" data-volume="0.6" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

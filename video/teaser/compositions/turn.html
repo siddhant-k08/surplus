@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-variable-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dmmono-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dmmono-500-latin.woff2") format("woff2"); font-weight: 500; font-style: normal; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    #turn { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo", sans-serif; font-weight: 500; letter-spacing: -0.02em; }
+    #turn .mono { font-family: "DM Mono", monospace; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    #turn .abs { position: absolute; margin: 0; }
+
+    #turn { background: #0f0f0f; color: #fff; }
+    #turn-num { left: 150px; top: 130px; font-size: 88px; line-height: 1; letter-spacing: -0.045em; }
+    #turn-unit { left: 600px; top: 148px; font-size: 40px; color: #8d8d86; }
+    #turn-a, #turn-b { left: 150px; top: 330px; font-size: 120px; line-height: 1.05; }
+    #turn .rc { left: 150px; width: 1620px; height: 120px; display: flex; align-items: center; gap: 48px; border-top: 1px solid #272727; font-size: 64px; }
+    #turn .rc .lab { flex: 1; }
+    #turn .rc .tx { font-size: 44px; color: #8d8d86; }
+    #turn-wipe { inset: 0; background: #f0f0f0; transform-origin: 100% 50%; }
+
+  </style>
+  <div id="turn" data-composition-id="turn" data-width="1920" data-height="1080" data-start="0" data-duration="3.5">
+
+    <div id="turn-num" class="abs mono clip" data-start="0" data-duration="3.5">0.023367</div>
+    <div id="turn-unit" class="abs mono clip" data-start="0" data-duration="3.5">USDC</div>
+    <div id="turn-a" class="abs clip" data-start="0.1" data-duration="1.55">Nobody handed it the money</div>
+    <div id="turn-b" class="abs clip" data-start="1.65" data-duration="1.85">It earned it selling research</div>
+    <div id="turn-r1" class="rc abs clip" data-start="1.8" data-duration="1.7" style="top:600px"><span class="lab">Research brief sold</span><span class="tx mono">0x5c10...4ca4</span><span class="mono">+0.250000</span></div>
+    <div id="turn-r2" class="rc abs clip" data-start="2.3" data-duration="1.2" style="top:720px"><span class="lab">Sold again</span><span class="tx mono">0xe93b...7bb3</span><span class="mono">+0.250000</span></div>
+    <div id="turn-wipe" class="abs clip" data-start="3.1" data-duration="0.4"></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const fmt = (v, sign) => (sign && v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(6);
+    // headlines drop in through a slot; ledger rows and the name keep the wipe
+    const drop = (tl, sel, at) => tl.fromTo(sel, { y: -70, clipPath: "inset(100% 0 0 0)" }, { y: 0, clipPath: "inset(0% 0 0 0)", duration: 0.5, ease: "power3.out" }, at);
+    function countTo(tl, sel, from, to, at, dur, sign) {
+      const el = document.querySelector(sel); const o = { v: from };
+      tl.fromTo(o, { v: from }, { v: to, duration: dur, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v, sign); } }, at);
+    }
+
+
+    tl.fromTo("#turn-unit", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+    drop(tl, "#turn-a", 0.1);
+    drop(tl, "#turn-b", 1.65);
+    // settlements arrive from the right, the way a payment comes in
+    tl.fromTo("#turn-r1", { x: 220, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 1.8);
+    tl.fromTo("#turn-r2", { x: 220, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 2.3);
+    tl.fromTo("#turn-wipe", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 3.1);
+
+    window.__timelines["turn"] = tl;
+  </script>
+</template>
