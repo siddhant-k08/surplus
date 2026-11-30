@@ -1,0 +1,1879 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "brief": {
+    "id": "brief-2026-11-27T03-40-30-972Z",
+    "createdAt": "2026-11-27T03:40:30.972Z",
+    "sources": [
+      {
+        "id": "NVDA-10-K-0001045810-26-000021",
+        "tier": 1,
+        "title": "NVIDIA CORP 10-K for period ending 2026-01-25",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "publishedAt": "2026-02-25",
+        "retrievedAt": "2026-11-27T03:40:34.444Z",
+        "excerpt": "The NVIDIA Data Center platform is focused on accelerating compute-intensive workloads, such as AI, data processing, graphics, robotics, and scientific computing"
+      },
+      {
+        "id": "MSFT-10-K-0001193125-26-323660",
+        "tier": 1,
+        "title": "MICROSOFT CORP 10-K for period ending 2026-06-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+        "publishedAt": "2026-07-29",
+        "retrievedAt": "2026-11-27T03:40:35.082Z",
+        "excerpt": "We have made and are continuing to make significant capital and operational investments to develop, train, deploy, and support AI models and related cloud-based services, including building and expanding datacenters"
+      },
+      {
+        "id": "AMZN-10-K-0001018724-26-000004",
+        "tier": 1,
+        "title": "AMAZON COM INC 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+        "publishedAt": "2026-02-06",
+        "retrievedAt": "2026-11-27T03:40:35.575Z",
+        "excerpt": "We serve developers and enterprises of all sizes, including start-ups, government agencies, and academic institutions, through AWS, which offers a broad set of on-demand technology services, including compute, storage, database, analytics, artificial intelligence and machine learning"
+      },
+      {
+        "id": "GOOGL-10-K-0001652044-26-000018",
+        "tier": 1,
+        "title": "Alphabet Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "publishedAt": "2026-02-05",
+        "retrievedAt": "2026-11-27T03:40:36.040Z",
+        "excerpt": "Our AI infrastructure delivers cost-performance for AI workloads. We offer a range of AI accelerators, including our custom TPUs and specialized GPUs, as well as AI-optimized storage offerings, and efficient AI software."
+      },
+      {
+        "id": "SMCI-10-K-0001375365-26-000022",
+        "tier": 1,
+        "title": "Super Micro Computer, Inc. 10-K for period ending 2026-06-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+        "publishedAt": "2026-08-31",
+        "retrievedAt": "2026-11-27T03:40:36.798Z",
+        "excerpt": "We deliver rack-scale solutions optimized for various workloads, including artificial intelligence (“AI”) and high-performance computing (“HPC”), where acceleration is critical."
+      },
+      {
+        "id": "AMD-10-K-0000002488-26-000018",
+        "tier": 1,
+        "title": "ADVANCED MICRO DEVICES INC 10-K for period ending 2025-12-27",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+        "publishedAt": "2026-02-04",
+        "retrievedAt": "2026-11-27T03:40:37.238Z",
+        "excerpt": "For data centers, we offer AI accelerators, microprocessors (CPUs), graphic processing units (GPUs), data processing units (DPUs), AI Network Interface Cards (AI NICs) and field programmable gate arrays (FPGAs)."
+      },
+      {
+        "id": "AVGO-10-K-0001730168-25-000121",
+        "tier": 1,
+        "title": "Broadcom Inc. 10-K for period ending 2025-11-02",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+        "publishedAt": "2025-12-18",
+        "retrievedAt": "2026-11-27T03:40:37.751Z",
+        "excerpt": "Our AI semiconductor solutions include custom accelerators or XPUs, Ethernet switching and routing silicon, Ethernet NICs, physical layer devices (“PHYs”) and optical components"
+      },
+      {
+        "id": "ANET-10-K-0001596532-26-000013",
+        "tier": 1,
+        "title": "Arista Networks, Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+        "publishedAt": "2026-02-17",
+        "retrievedAt": "2026-11-27T03:40:38.379Z",
+        "excerpt": "Arista was founded to enable our customers to access all their centers of data in the quickest, most reliable, and secure manner. Over the last two decades, we have emerged as an industry leader, delivering data-driven, client-to-cloud networking-as-a-service."
+      },
+      {
+        "id": "HPE-10-K-0001645590-25-000130",
+        "tier": 1,
+        "title": "Hewlett Packard Enterprise Co 10-K for period ending 2025-10-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/hpe-20251031.htm",
+        "publishedAt": "2025-12-18",
+        "retrievedAt": "2026-11-27T03:40:39.765Z",
+        "excerpt": "The AI market requires a modern and high-performing networking fabric as a core foundation to deliver a more efficient data-center cloud, which we offer through our AI-native portfolio of networking solutions."
+      },
+      {
+        "id": "META-10-K-0001628280-26-003942",
+        "tier": 1,
+        "title": "Meta Platforms, Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+        "publishedAt": "2026-01-29",
+        "retrievedAt": "2026-11-27T03:40:51.542Z",
+        "excerpt": "Currently, we generate substantially all of our revenue from selling advertising placements on our family of apps to marketers"
+      },
+      {
+        "id": "AAPL-10-K-0000320193-26-000026",
+        "tier": 1,
+        "title": "Apple Inc. 10-K for period ending 2026-09-26",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+        "publishedAt": "2026-11-03",
+        "retrievedAt": "2026-11-27T03:40:52.148Z",
+        "excerpt": "The Company operates various platforms, including the App Store ® , that allow customers to discover and download applications and digital content"
+      },
+      {
+        "id": "PINS-10-Q-0001506293-26-000153",
+        "tier": 1,
+        "title": "PINTEREST, INC. 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629326000153/pins-20260930.htm",
+        "publishedAt": "2026-10-29",
+        "retrievedAt": "2026-11-27T03:40:52.799Z",
+        "excerpt": "We generate revenue by delivering ads on our website, mobile application and connected TV platforms."
+      },
+      {
+        "id": "SNAP-10-Q-0001564408-26-000067",
+        "tier": 1,
+        "title": "Snap Inc 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1564408/000156440826000067/snap-20260930.htm",
+        "publishedAt": "2026-11-05",
+        "retrievedAt": "2026-11-27T03:40:53.428Z",
+        "excerpt": "We generate the substantial majority of our revenue through the sale of our advertising products on Snapchat, which include Snap Ads and AR Ads, referred to as advertising revenue."
+      },
+      {
+        "id": "TTD-10-Q-0001671933-26-000116",
+        "tier": 1,
+        "title": "Trade Desk, Inc. 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1671933/000167193326000116/ttd-20260930.htm",
+        "publishedAt": "2026-11-09",
+        "retrievedAt": "2026-11-27T03:40:54.102Z",
+        "excerpt": "Historically, our clients have predominantly used our platform to purchase CTV and other video, mobile and display advertising inventory."
+      },
+      {
+        "id": "EBAY-10-Q-0001065088-26-000212",
+        "tier": 1,
+        "title": "EBAY INC 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000212/ebay-20260930.htm",
+        "publishedAt": "2026-10-29",
+        "retrievedAt": "2026-11-27T03:40:54.641Z",
+        "excerpt": "We earn revenue primarily through fees collected on paid transactions, first-party advertising and shipping."
+      },
+      {
+        "id": "YELP-10-Q-0001345016-26-000075",
+        "tier": 1,
+        "title": "YELP INC 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1345016/000134501626000075/yelp-20260930.htm",
+        "publishedAt": "2026-11-06",
+        "retrievedAt": "2026-11-27T03:40:55.334Z",
+        "excerpt": "We generate substantially all of our revenue from the sale of performance-based advertising products, which our advertising platform matches to individual consumers through auctions priced on a cost-per-click (“CPC”) basis."
+      },
+      {
+        "id": "MSTR-10-K-0001050446-26-000020",
+        "tier": 1,
+        "title": "Strategy Inc 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm",
+        "publishedAt": "2026-02-19",
+        "retrievedAt": "2026-11-27T03:41:36.517Z",
+        "excerpt": "Substantially all of the bitcoin we own is held in custody accounts at institutional-grade digital asset custodians."
+      },
+      {
+        "id": "RIOT-10-Q-0001104659-26-122417",
+        "tier": 1,
+        "title": "Riot Platforms, Inc. 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+        "publishedAt": "2026-11-04",
+        "retrievedAt": "2026-11-27T03:41:37.474Z",
+        "excerpt": "We generate non-cash revenue through mining bitcoin at our Facilities, which we manage based on our Bitcoin Treasury Strategy"
+      },
+      {
+        "id": "CLSK-10-Q-0001193125-26-338382",
+        "tier": 1,
+        "title": "CLEANSPARK, INC. 10-Q for period ending 2026-06-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/827876/000119312526338382/clsk-20260630.htm",
+        "publishedAt": "2026-08-06",
+        "retrievedAt": "2026-11-27T03:41:39.305Z",
+        "excerpt": "During 2025, the Company instituted a Digital Asset Management (“DAM”) treasury strategy designed to enhance liquidity and generate incremental income from the Company’s bitcoin holdings."
+      },
+      {
+        "id": "CORZ-10-Q-0001839341-26-000030",
+        "tier": 1,
+        "title": "Core Scientific, Inc./tx 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+        "publishedAt": "2026-11-05",
+        "retrievedAt": "2026-11-27T03:41:40.229Z",
+        "excerpt": "The Digital Asset Self-Mining segment performs digital asset mining for the Company’s own account and generates revenue from operating owned infrastructure"
+      },
+      {
+        "id": "XYZ-10-Q-0001628280-26-069524",
+        "tier": 1,
+        "title": "Block, Inc. 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+        "publishedAt": "2026-11-03",
+        "retrievedAt": "2026-11-27T03:41:40.820Z",
+        "excerpt": "The Company allows its Cash App customers to store their bitcoin in the Company’s digital wallets free of charge."
+      },
+      {
+        "id": "CAN-20-F-0001104659-26-043786",
+        "tier": 1,
+        "title": "Canaan Inc. 20-F for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1780652/000110465926043786/can-20251231x20f.htm",
+        "publishedAt": "2026-04-15",
+        "retrievedAt": "2026-11-27T03:41:41.306Z",
+        "excerpt": "Our business, financial condition and results of operations may be materially and adversely affected by these adverse changes in the regulatory and policy environment in the markets where we sell our Bitcoin mining machines"
+      },
+      {
+        "id": "GLXY-10-Q-0001859392-26-000112",
+        "tier": 1,
+        "title": "Galaxy Digital Inc. 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm",
+        "publishedAt": "2026-11-09",
+        "retrievedAt": "2026-11-27T03:41:42.055Z",
+        "excerpt": "We also earn revenue by managing a diversified portfolio of digital assets, venture, private equity, and fund investments on our balance sheet, as well as through our remaining bitcoin mining operations"
+      },
+      {
+        "id": "HOOD-10-Q-0001783879-26-000167",
+        "tier": 1,
+        "title": "Robinhood Markets, Inc. 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+        "publishedAt": "2026-10-28",
+        "retrievedAt": "2026-11-27T03:41:43.328Z",
+        "excerpt": "We currently facilitate customer trades for certain cryptocurrencies that we have analyzed under applicable internal policies and procedures"
+      },
+      {
+        "id": "NOC-10-K-0001133421-26-000003",
+        "tier": 1,
+        "title": "NORTHROP GRUMMAN CORP /DE/ 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm",
+        "publishedAt": "2026-01-27",
+        "retrievedAt": "2026-11-27T03:42:04.937Z",
+        "excerpt": "The company is a leading provider of space systems, military aircraft, missile defense, advanced weapons and long-range fires capabilities, mission systems"
+      },
+      {
+        "id": "RTX-10-K-0000101829-26-000006",
+        "tier": 1,
+        "title": "RTX Corp 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+        "publishedAt": "2026-02-06",
+        "retrievedAt": "2026-11-27T03:42:05.575Z",
+        "excerpt": "Raytheon designs, develops, and provides advanced capabilities in integrated air and missile defense, smart weapons, missiles, advanced sensors and radars, interceptors, space-based systems"
+      },
+      {
+        "id": "AVAV-10-Q-0001104659-26-106423",
+        "tier": 1,
+        "title": "AeroVironment Inc 10-Q for period ending 2026-08-01",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926106423/avav-20260801x10q.htm",
+        "publishedAt": "2026-09-10",
+        "retrievedAt": "2026-11-27T03:42:06.516Z",
+        "excerpt": "engaged in the design, development, production, delivery and support of autonomous systems, precision strike systems, Counter-Uncrewed Aircraft Systems (“C-UAS”) technologies, space-based platforms"
+      },
+      {
+        "id": "RKLB-10-K-0001819994-26-000013",
+        "tier": 1,
+        "title": "Rocket Lab Corp 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm",
+        "publishedAt": "2026-02-26",
+        "retrievedAt": "2026-11-27T03:42:07.550Z",
+        "excerpt": "The Company generates revenue from launch services and space systems. Launch services may be provided as a mission dedicated to a single customer or as a rideshare arrangement"
+      },
+      {
+        "id": "ASTS-10-K-0001780312-26-000006",
+        "tier": 1,
+        "title": "AST SpaceMobile, Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1780312/000178031226000006/asts-20251231.htm",
+        "publishedAt": "2026-03-02",
+        "retrievedAt": "2026-11-27T03:42:08.434Z",
+        "excerpt": "entered into a contract with the United States Space Development Agency (“SDA”) through a prime contractor with total expected revenue of $43.0 million to provide certain testing services"
+      },
+      {
+        "id": "LUNR-10-K-0001628280-26-019865",
+        "tier": 1,
+        "title": "Intuitive Machines, Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026019865/lunr-20251231.htm",
+        "publishedAt": "2026-03-19",
+        "retrievedAt": "2026-11-27T03:42:09.031Z",
+        "excerpt": "designing, manufacturing, and delivering spacecraft, landers, satellites, surface systems, propulsion, and avionics for government and commercial customers"
+      },
+      {
+        "id": "RDW-10-K-0001819810-26-000029",
+        "tier": 1,
+        "title": "Redwire Corp 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000029/rdw-20251231.htm",
+        "publishedAt": "2026-02-27",
+        "retrievedAt": "2026-11-27T03:42:10.724Z",
+        "excerpt": "Redwire is developing critical space infrastructure that is impacting our terrestrial economy in areas, such as national security, global defense, telecommunications"
+      },
+      {
+        "id": "BKSY-10-K-0001753539-26-000032",
+        "tier": 1,
+        "title": "BlackSky Technology Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000032/bksy-20251231.htm",
+        "publishedAt": "2026-03-17",
+        "retrievedAt": "2026-11-27T03:42:11.372Z",
+        "excerpt": "BlackSky is trusted by many government and commercial organizations around the world, including U.S defense and intelligence agencies and international ministries of defense."
+      },
+      {
+        "id": "VRT-10-K-0001674101-26-000008",
+        "tier": 1,
+        "title": "Vertiv Holdings Co 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm",
+        "publishedAt": "2026-02-13",
+        "retrievedAt": "2026-11-27T03:40:38.978Z",
+        "excerpt": "Vertiv’s offerings include AC and DC power management, thermal management, low/medium voltage switchgear, busbar, air cooled and liquid cooled thermal management products"
+      },
+      {
+        "id": "VST-10-K-0001692819-26-000006",
+        "tier": 1,
+        "title": "Vistra Corp. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm",
+        "publishedAt": "2026-02-27",
+        "retrievedAt": "2026-11-27T03:42:17.963Z",
+        "excerpt": "Electricity demand drivers including the rise of large scale data centers, the electrification of oil field operations, and electric vehicle load building are contributing to a projected fast paced load growth in the regions we serve."
+      },
+      {
+        "id": "CEG-10-Q-0001868275-26-000119",
+        "tier": 1,
+        "title": "Constellation Energy Corp 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm",
+        "publishedAt": "2026-11-09",
+        "retrievedAt": "2026-11-27T03:42:18.873Z",
+        "excerpt": "In the first quarter of 2026, we signed a new 380 MW agreement with Dallas-based CyrusOne, a leading global data center developer and operator, to connect and serve a new data center adjacent to the Freestone Energy Center"
+      },
+      {
+        "id": "BE-10-K-0001628280-26-006516",
+        "tier": 1,
+        "title": "Bloom Energy Corp 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1664703/000162828026006516/be-20251231.htm",
+        "publishedAt": "2026-02-09",
+        "retrievedAt": "2026-11-27T03:42:19.494Z",
+        "excerpt": "We design, manufacture, sell and, in certain cases, install solid oxide fuel cell systems (the Bloom Energy Server® fuel cell system, hereinafter the “Energy Server systems”) that provide highly efficient, always‑on, on‑site power generation for businesses and communities"
+      },
+      {
+        "id": "SMR-10-K-0001822966-26-000018",
+        "tier": 1,
+        "title": "NUSCALE POWER Corp 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296626000018/smr-20251231.htm",
+        "publishedAt": "2026-02-26",
+        "retrievedAt": "2026-11-27T03:42:20.125Z",
+        "excerpt": "management believes this clean baseload power generation provides energy at scale for large technology companies to help meet power needs for data centers and artificial intelligence (“AI”) while achieving sustainability objectives."
+      },
+      {
+        "id": "OKLO-10-K-0001628280-26-018698",
+        "tier": 1,
+        "title": "Oklo Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026018698/oklo-20251231.htm",
+        "publishedAt": "2026-03-17",
+        "retrievedAt": "2026-11-27T03:42:20.734Z",
+        "excerpt": "We plan to leverage the next-generation fast fission powerhouses that we are developing in order to sell power to a variety of potential customers, including data centers, military and other government facilities"
+      },
+      {
+        "id": "NNE-10-Q-0001493152-26-037345",
+        "tier": 1,
+        "title": "Nano Nuclear Energy Inc. 10-Q for period ending 2026-06-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226037345/form10-q.htm",
+        "publishedAt": "2026-08-12",
+        "retrievedAt": "2026-11-27T03:42:21.633Z",
+        "excerpt": "KRONOS™ MMR reactor is our lead reactor program and is being designed as a high-temperature microreactor intended for deployment for AI data centers"
+      },
+      {
+        "id": "NRG-10-K-0001013871-26-000004",
+        "tier": 1,
+        "title": "NRG ENERGY, INC. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm",
+        "publishedAt": "2026-02-24",
+        "retrievedAt": "2026-11-27T03:42:22.351Z",
+        "excerpt": "The Company is advancing opportunities to meet growing demand, including from data centers, other large load customers, and electrification."
+      },
+      {
+        "id": "WULF-10-K-0001083301-26-000031",
+        "tier": 1,
+        "title": "TERAWULF INC. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm",
+        "publishedAt": "2026-02-27",
+        "retrievedAt": "2026-11-27T03:42:22.902Z",
+        "excerpt": "Our data center campuses are engineered to support high-density, mission-critical compute while emphasizing efficient power utilization, advanced cooling architectures, and resilient electrical design."
+      },
+      {
+        "id": "BW-10-K-0001630805-26-000018",
+        "tier": 1,
+        "title": "Babcock & Wilcox Enterprises, Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1630805/000163080526000018/bw-20251231.htm",
+        "publishedAt": "2026-03-16",
+        "retrievedAt": "2026-11-27T03:42:23.652Z",
+        "excerpt": "Our unique range of offerings, coupled with the strength of our brand, provides a competitive advantage in existing and emerging markets, including utilities and power generation, AI data centers, and other industrial markets"
+      },
+      {
+        "id": "CRWD-10-K-0001535527-26-000010",
+        "tier": 1,
+        "title": "CrowdStrike Holdings, Inc. 10-K for period ending 2026-01-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm",
+        "publishedAt": "2026-03-05",
+        "retrievedAt": "2026-11-27T03:42:30.938Z",
+        "excerpt": "The Company’s unified, cloud-delivered platform provides protection across endpoints, cloud workloads, identity, and data"
+      },
+      {
+        "id": "PANW-10-K-0001327567-26-000023",
+        "tier": 1,
+        "title": "Palo Alto Networks Inc 10-K for period ending 2026-07-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+        "publishedAt": "2026-09-10",
+        "retrievedAt": "2026-11-27T03:42:32.169Z",
+        "excerpt": "Our platforms and services help secure enterprise users, networks, clouds, endpoints, AI apps and agents, and identities by delivering comprehensive cybersecurity backed by AI and automation"
+      },
+      {
+        "id": "ZS-10-K-0001713683-26-000157",
+        "tier": 1,
+        "title": "Zscaler, Inc. 10-K for period ending 2026-07-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm",
+        "publishedAt": "2026-09-03",
+        "retrievedAt": "2026-11-27T03:42:32.840Z",
+        "excerpt": "We deliver a comprehensive, cloud-native zero trust platform that minimizes the attack surface of an enterprise and eliminates lateral threat movement, delivering security at the scale and speed of AI."
+      },
+      {
+        "id": "OKTA-10-Q-0001660134-26-000069",
+        "tier": 1,
+        "title": "Okta, Inc. 10-Q for period ending 2026-07-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000069/okta-20260731.htm",
+        "publishedAt": "2026-08-27",
+        "retrievedAt": "2026-11-27T03:42:34.023Z",
+        "excerpt": "We are the leading independent identity provider. Our Okta Platform and Auth0 Platform enable our customers to securely connect the right people to the right technologies and services"
+      },
+      {
+        "id": "IBM-10-Q-0000051143-26-000095",
+        "tier": 1,
+        "title": "INTERNATIONAL BUSINESS MACHINES CORP 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+        "publishedAt": "2026-10-22",
+        "retrievedAt": "2026-11-27T03:42:34.741Z",
+        "excerpt": "we continue to see growth driven by demand for application modernization, data and AI transformation, and cybersecurity services"
+      },
+      {
+        "id": "NVO-20-F-0000353278-26-000012",
+        "tier": 1,
+        "title": "NOVO NORDISK A S 20-F for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/353278/000035327826000012/nvo-20251231.htm",
+        "publishedAt": "2026-02-04",
+        "retrievedAt": "2026-11-27T03:42:42.901Z",
+        "excerpt": "The Company has a broad product portfolio across Obesity and Diabetes care and Rare disease, including a portfolio of glucagon-like-peptide-1 (GLP-1) receptor agonists for the treatment of obesity and diabetes, and modern and human insulins for the treatment of diabetes."
+      },
+      {
+        "id": "LLY-10-K-0000059478-26-000013",
+        "tier": 1,
+        "title": "ELI LILLY & Co 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+        "publishedAt": "2026-02-12",
+        "retrievedAt": "2026-11-27T03:42:43.415Z",
+        "excerpt": "Mounjaro and Zepbound accounted for 56 percent of our total revenues in 2025"
+      },
+      {
+        "id": "MDGL-10-K-0001628280-26-009514",
+        "tier": 1,
+        "title": "MADRIGAL PHARMACEUTICALS, INC. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1157601/000162828026009514/mdgl-20251231.htm",
+        "publishedAt": "2026-02-19",
+        "retrievedAt": "2026-11-27T03:42:45.468Z",
+        "excerpt": "In March 2024, Rezdiffra became the first therapy approved by the FDA for patients with MASH and was commercially available in the United States beginning in April 2024."
+      },
+      {
+        "id": "TNDM-10-K-0001438133-26-000010",
+        "tier": 1,
+        "title": "TANDEM DIABETES CARE INC 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1438133/000143813326000010/tndm-20251231.htm",
+        "publishedAt": "2026-02-19",
+        "retrievedAt": "2026-11-27T03:42:46.182Z",
+        "excerpt": "We develop our automated insulin delivery systems and related technology solutions using a consumer-focused approach."
+      },
+      {
+        "id": "LFMD-10-K-0001493152-26-009549",
+        "tier": 1,
+        "title": "LifeMD, Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/948320/000149315226009549/form10-k.htm",
+        "publishedAt": "2026-03-10",
+        "retrievedAt": "2026-11-27T03:42:48.535Z",
+        "excerpt": "Our Weight Management Program, launched in April 2023 with a focus on GLP-1 medications, provides primary care, metabolic coaching, lab work and prescription services"
+      },
+      {
+        "id": "WW-10-K-0001193125-26-107176",
+        "tier": 1,
+        "title": "WW INTERNATIONAL, INC. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526107176/ww-20251231.htm",
+        "publishedAt": "2026-03-16",
+        "retrievedAt": "2026-11-27T03:42:49.970Z",
+        "excerpt": "Med+’s comprehensive formulary provides flexible, individualized treatment plans that pair FDA-approved medications for chronic weight management, including both the oral and injectable versions of GLP-1s"
+      },
+      {
+        "id": "AMGN-10-K-0000318154-26-000010",
+        "tier": 1,
+        "title": "AMGEN INC 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm",
+        "publishedAt": "2026-02-13",
+        "retrievedAt": "2026-11-27T03:42:50.561Z",
+        "excerpt": "In March 2025, we announced the initiation of two global Phase 3 studies to evaluate MariTide, a differentiated antibody-peptide conjugate that activates the glucagon like peptide 1 (GLP-1) receptor"
+      }
+    ],
+    "themes": [
+      {
+        "themeId": "ai-compute",
+        "claims": [
+          {
+            "id": "ai-compute:c1",
+            "type": "fact",
+            "text": "NVIDIA provides data center-scale infrastructure platforms, including GPUs and networking, used by cloud service providers and enterprises for AI workloads.",
+            "sourceIds": [
+              "NVDA-10-K-0001045810-26-000021"
+            ],
+            "quotes": [
+              {
+                "sourceId": "NVDA-10-K-0001045810-26-000021",
+                "text": "The NVIDIA Data Center platform is focused on accelerating compute-intensive workloads, such as AI, data processing, graphics, robotics, and scientific computing"
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c2",
+            "type": "fact",
+            "text": "Microsoft is investing in data centers and cloud services to support AI training and deployment, including Azure infrastructure.",
+            "sourceIds": [
+              "MSFT-10-K-0001193125-26-323660"
+            ],
+            "quotes": [
+              {
+                "sourceId": "MSFT-10-K-0001193125-26-323660",
+                "text": "We have made and are continuing to make significant capital and operational investments to develop, train, deploy, and support AI models and related cloud-based services, including building and expanding datacenters"
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c3",
+            "type": "fact",
+            "text": "Amazon's AWS provides cloud computing infrastructure, including compute and machine learning services, to support developers and enterprises.",
+            "sourceIds": [
+              "AMZN-10-K-0001018724-26-000004"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AMZN-10-K-0001018724-26-000004",
+                "text": "We serve developers and enterprises of all sizes, including start-ups, government agencies, and academic institutions, through AWS, which offers a broad set of on-demand technology services, including compute, storage, database, analytics, artificial intelligence and machine learning"
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c4",
+            "type": "fact",
+            "text": "Alphabet's Google Cloud offers AI-optimized infrastructure, including custom TPUs and specialized GPUs, for training and serving AI models.",
+            "sourceIds": [
+              "GOOGL-10-K-0001652044-26-000018"
+            ],
+            "quotes": [
+              {
+                "sourceId": "GOOGL-10-K-0001652044-26-000018",
+                "text": "Our AI infrastructure delivers cost-performance for AI workloads. We offer a range of AI accelerators, including our custom TPUs and specialized GPUs, as well as AI-optimized storage offerings, and efficient AI software."
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c5",
+            "type": "fact",
+            "text": "Super Micro Computer provides rack-scale AI infrastructure solutions and servers optimized for high-performance computing and AI data centers.",
+            "sourceIds": [
+              "SMCI-10-K-0001375365-26-000022"
+            ],
+            "quotes": [
+              {
+                "sourceId": "SMCI-10-K-0001375365-26-000022",
+                "text": "We deliver rack-scale solutions optimized for various workloads, including artificial intelligence (“AI”) and high-performance computing (“HPC”), where acceleration is critical."
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c6",
+            "type": "fact",
+            "text": "AMD offers high-performance AI accelerators, GPUs, and CPUs for data center infrastructure and AI workloads.",
+            "sourceIds": [
+              "AMD-10-K-0000002488-26-000018"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AMD-10-K-0000002488-26-000018",
+                "text": "For data centers, we offer AI accelerators, microprocessors (CPUs), graphic processing units (GPUs), data processing units (DPUs), AI Network Interface Cards (AI NICs) and field programmable gate arrays (FPGAs)."
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c7",
+            "type": "fact",
+            "text": "Broadcom supplies semiconductors, custom AI accelerators (XPUs), and networking solutions for AI data center infrastructure.",
+            "sourceIds": [
+              "AVGO-10-K-0001730168-25-000121"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AVGO-10-K-0001730168-25-000121",
+                "text": "Our AI semiconductor solutions include custom accelerators or XPUs, Ethernet switching and routing silicon, Ethernet NICs, physical layer devices (“PHYs”) and optical components"
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c8",
+            "type": "fact",
+            "text": "Arista Networks develops cloud networking solutions designed for AI, data centers, and high-performance computing environments.",
+            "sourceIds": [
+              "ANET-10-K-0001596532-26-000013"
+            ],
+            "quotes": [
+              {
+                "sourceId": "ANET-10-K-0001596532-26-000013",
+                "text": "Arista was founded to enable our customers to access all their centers of data in the quickest, most reliable, and secure manner. Over the last two decades, we have emerged as an industry leader, delivering data-driven, client-to-cloud networking-as-a-service."
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c10",
+            "type": "fact",
+            "text": "Hewlett Packard Enterprise offers AI-native networking solutions and high-performance server infrastructure for AI and data-intensive workloads.",
+            "sourceIds": [
+              "HPE-10-K-0001645590-25-000130"
+            ],
+            "quotes": [
+              {
+                "sourceId": "HPE-10-K-0001645590-25-000130",
+                "text": "The AI market requires a modern and high-performing networking fabric as a core foundation to deliver a more efficient data-center cloud, which we offer through our AI-native portfolio of networking solutions."
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb20000000000000000000078ee7ce2fe4908108c",
+            "symbol": "NVDAc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c1"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000ab99cfa739e253872b",
+            "symbol": "MSFTc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c2"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000d9192b6b456483c2e8",
+            "symbol": "AMZNc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c3"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000002d0ba3164cc74f58b7",
+            "symbol": "GOOGLc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c4"
+            ]
+          },
+          {
+            "asset": "0xb20000000000000000000065f11d53a1e442bb84",
+            "symbol": "SMCIc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c5"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000000d8ce462e99ee7a47b",
+            "symbol": "AMDc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c6"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000fc737aea6196ab5a4c",
+            "symbol": "AVGOc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c7"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000e71d4e45d1421251cb",
+            "symbol": "ANETc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c8"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000d8aeccf70906ab125d",
+            "symbol": "HPEc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c10"
+            ]
+          }
+        ],
+        "gap": false
+      },
+      {
+        "themeId": "platform-giants",
+        "claims": [
+          {
+            "id": "platform-giants:c1",
+            "type": "fact",
+            "text": "Alphabet generates revenue from Google advertising as well as Google subscriptions, platforms, and devices, including YouTube services and Google One.",
+            "sourceIds": [
+              "GOOGL-10-K-0001652044-26-000018"
+            ],
+            "quotes": [
+              {
+                "sourceId": "GOOGL-10-K-0001652044-26-000018",
+                "text": "Google Services revenues consist of Google advertising as well as Google subscriptions, platforms, and devices revenues."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c2",
+            "type": "fact",
+            "text": "Meta generates substantially all of its revenue from selling advertising placements on its family of apps to marketers.",
+            "sourceIds": [
+              "META-10-K-0001628280-26-003942"
+            ],
+            "quotes": [
+              {
+                "sourceId": "META-10-K-0001628280-26-003942",
+                "text": "Currently, we generate substantially all of our revenue from selling advertising placements on our family of apps to marketers"
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c4",
+            "type": "fact",
+            "text": "Apple operates advertising platforms and an App Store allowing customers to discover and download applications and digital content.",
+            "sourceIds": [
+              "AAPL-10-K-0000320193-26-000026"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AAPL-10-K-0000320193-26-000026",
+                "text": "The Company operates various platforms, including the App Store ® , that allow customers to discover and download applications and digital content"
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c5",
+            "type": "fact",
+            "text": "Microsoft generates revenue through cloud solutions, licensing software, delivering online advertising, and selling devices.",
+            "sourceIds": [
+              "MSFT-10-K-0001193125-26-323660"
+            ],
+            "quotes": [
+              {
+                "sourceId": "MSFT-10-K-0001193125-26-323660",
+                "text": "We generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c6",
+            "type": "fact",
+            "text": "Pinterest generates revenue by delivering ads on its website, mobile application, and connected TV platforms.",
+            "sourceIds": [
+              "PINS-10-Q-0001506293-26-000153"
+            ],
+            "quotes": [
+              {
+                "sourceId": "PINS-10-Q-0001506293-26-000153",
+                "text": "We generate revenue by delivering ads on our website, mobile application and connected TV platforms."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c7",
+            "type": "fact",
+            "text": "Snap generates the majority of its revenue through the sale of advertising products on Snapchat and also offers subscriptions.",
+            "sourceIds": [
+              "SNAP-10-Q-0001564408-26-000067"
+            ],
+            "quotes": [
+              {
+                "sourceId": "SNAP-10-Q-0001564408-26-000067",
+                "text": "We generate the substantial majority of our revenue through the sale of our advertising products on Snapchat, which include Snap Ads and AR Ads, referred to as advertising revenue."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c8",
+            "type": "fact",
+            "text": "The Trade Desk provides a platform primarily used by clients to purchase video, mobile, and display advertising inventory.",
+            "sourceIds": [
+              "TTD-10-Q-0001671933-26-000116"
+            ],
+            "quotes": [
+              {
+                "sourceId": "TTD-10-Q-0001671933-26-000116",
+                "text": "Historically, our clients have predominantly used our platform to purchase CTV and other video, mobile and display advertising inventory."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c9",
+            "type": "fact",
+            "text": "eBay earns revenue through fees collected on paid transactions, first-party advertising, and shipping.",
+            "sourceIds": [
+              "EBAY-10-Q-0001065088-26-000212"
+            ],
+            "quotes": [
+              {
+                "sourceId": "EBAY-10-Q-0001065088-26-000212",
+                "text": "We earn revenue primarily through fees collected on paid transactions, first-party advertising and shipping."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c10",
+            "type": "fact",
+            "text": "Yelp generates revenue primarily from performance-based advertising products priced on a cost-per-click basis.",
+            "sourceIds": [
+              "YELP-10-Q-0001345016-26-000075"
+            ],
+            "quotes": [
+              {
+                "sourceId": "YELP-10-Q-0001345016-26-000075",
+                "text": "We generate substantially all of our revenue from the sale of performance-based advertising products, which our advertising platform matches to individual consumers through auctions priced on a cost-per-click (“CPC”) basis."
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb2000000000000000000002d0ba3164cc74f58b7",
+            "symbol": "GOOGLc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c1"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000008bc8786b856e61707c",
+            "symbol": "METAc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c2"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000c2e324d24d7eecd1fb",
+            "symbol": "AAPLc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c4"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000ab99cfa739e253872b",
+            "symbol": "MSFTc",
+            "fit": 3,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c5"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000001dfd8c413ecd6ec630",
+            "symbol": "PINSc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c6"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000003f265ab1f74dd89ac0",
+            "symbol": "SNAPc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c7"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000008baf7bb82e4c37743f",
+            "symbol": "TTDc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c8"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000007578836b0ff7780eb4",
+            "symbol": "EBAYc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c9"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000006454926ad8576dc50e",
+            "symbol": "YELPc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c10"
+            ]
+          }
+        ],
+        "gap": false
+      },
+      {
+        "themeId": "digital-assets",
+        "claims": [
+          {
+            "id": "digital-assets:c1",
+            "type": "fact",
+            "text": "Strategy Inc. holds bitcoin as a core treasury asset and executes a bitcoin-focused strategy.",
+            "sourceIds": [
+              "MSTR-10-K-0001050446-26-000020"
+            ],
+            "quotes": [
+              {
+                "sourceId": "MSTR-10-K-0001050446-26-000020",
+                "text": "Substantially all of the bitcoin we own is held in custody accounts at institutional-grade digital asset custodians."
+              }
+            ]
+          },
+          {
+            "id": "digital-assets:c2",
+            "type": "fact",
+            "text": "Riot Platforms, Inc. generates revenue through bitcoin mining operations and manages a bitcoin treasury strategy.",
+            "sourceIds": [
+              "RIOT-10-Q-0001104659-26-122417"
+            ],
+            "quotes": [
+              {
+                "sourceId": "RIOT-10-Q-0001104659-26-122417",
+                "text": "We generate non-cash revenue through mining bitcoin at our Facilities, which we manage based on our Bitcoin Treasury Strategy"
+              }
+            ]
+          },
+          {
+            "id": "digital-assets:c4",
+            "type": "fact",
+            "text": "CleanSpark, Inc. derives revenue from bitcoin mining and employs a digital asset treasury strategy including derivative transactions.",
+            "sourceIds": [
+              "CLSK-10-Q-0001193125-26-338382"
+            ],
+            "quotes": [
+              {
+                "sourceId": "CLSK-10-Q-0001193125-26-338382",
+                "text": "During 2025, the Company instituted a Digital Asset Management (“DAM”) treasury strategy designed to enhance liquidity and generate incremental income from the Company’s bitcoin holdings."
+              }
+            ]
+          },
+          {
+            "id": "digital-assets:c5",
+            "type": "fact",
+            "text": "Core Scientific, Inc. generates revenue from bitcoin mining for its own account and manages a digital asset treasury.",
+            "sourceIds": [
+              "CORZ-10-Q-0001839341-26-000030"
+            ],
+            "quotes": [
+              {
+                "sourceId": "CORZ-10-Q-0001839341-26-000030",
+                "text": "The Digital Asset Self-Mining segment performs digital asset mining for the Company’s own account and generates revenue from operating owned infrastructure"
+              }
+            ]
+          },
+          {
+            "id": "digital-assets:c6",
+            "type": "fact",
+            "text": "Block, Inc. enables customers to trade and store bitcoin via its Cash App platform.",
+            "sourceIds": [
+              "XYZ-10-Q-0001628280-26-069524"
+            ],
+            "quotes": [
+              {
+                "sourceId": "XYZ-10-Q-0001628280-26-069524",
+                "text": "The Company allows its Cash App customers to store their bitcoin in the Company’s digital wallets free of charge."
+              }
+            ]
+          },
+          {
+            "id": "digital-assets:c7",
+            "type": "fact",
+            "text": "Canaan Inc. produces bitcoin mining machines that customers use to mine bitcoin.",
+            "sourceIds": [
+              "CAN-20-F-0001104659-26-043786"
+            ],
+            "quotes": [
+              {
+                "sourceId": "CAN-20-F-0001104659-26-043786",
+                "text": "Our business, financial condition and results of operations may be materially and adversely affected by these adverse changes in the regulatory and policy environment in the markets where we sell our Bitcoin mining machines"
+              }
+            ]
+          },
+          {
+            "id": "digital-assets:c8",
+            "type": "fact",
+            "text": "Galaxy Digital Inc. earns revenue by managing a diversified digital asset portfolio and operating bitcoin mining facilities.",
+            "sourceIds": [
+              "GLXY-10-Q-0001859392-26-000112"
+            ],
+            "quotes": [
+              {
+                "sourceId": "GLXY-10-Q-0001859392-26-000112",
+                "text": "We also earn revenue by managing a diversified portfolio of digital assets, venture, private equity, and fund investments on our balance sheet, as well as through our remaining bitcoin mining operations"
+              }
+            ]
+          },
+          {
+            "id": "digital-assets:c10",
+            "type": "fact",
+            "text": "Robinhood Markets, Inc. facilitates customer trading in various cryptocurrencies on its platforms.",
+            "sourceIds": [
+              "HOOD-10-Q-0001783879-26-000167"
+            ],
+            "quotes": [
+              {
+                "sourceId": "HOOD-10-Q-0001783879-26-000167",
+                "text": "We currently facilitate customer trades for certain cryptocurrencies that we have analyzed under applicable internal policies and procedures"
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb2000000000000000000004884b426556b92883d",
+            "symbol": "MSTRc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "digital-assets:c1"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000bd0c7627b663c581a6",
+            "symbol": "RIOTc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "digital-assets:c2"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000fa63cfff5c794dbb95",
+            "symbol": "CLSKc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "digital-assets:c4"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000001aaa9010cd65f82c5e",
+            "symbol": "CORZc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "digital-assets:c5"
+            ]
+          },
+          {
+            "asset": "0xb20000000000000000000067c8c151f24e1c9924",
+            "symbol": "XYZc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "digital-assets:c6"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000f32d61ba597eddfbfd",
+            "symbol": "CANc",
+            "fit": 3,
+            "evidence": 2,
+            "claimIds": [
+              "digital-assets:c7"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000006de7888c3fffd803ac",
+            "symbol": "GLXYc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "digital-assets:c8"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000006f944897540579d3f2",
+            "symbol": "HOODc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "digital-assets:c10"
+            ]
+          }
+        ],
+        "gap": false
+      },
+      {
+        "themeId": "space-defense",
+        "claims": [
+          {
+            "id": "space-defense:c1",
+            "type": "fact",
+            "text": "Northrop Grumman is a leading provider of space systems, military aircraft, and missile defense.",
+            "sourceIds": [
+              "NOC-10-K-0001133421-26-000003"
+            ],
+            "quotes": [
+              {
+                "sourceId": "NOC-10-K-0001133421-26-000003",
+                "text": "The company is a leading provider of space systems, military aircraft, missile defense, advanced weapons and long-range fires capabilities, mission systems"
+              }
+            ]
+          },
+          {
+            "id": "space-defense:c2",
+            "type": "fact",
+            "text": "RTX Corporation provides integrated air and missile defense and space-based systems.",
+            "sourceIds": [
+              "RTX-10-K-0000101829-26-000006"
+            ],
+            "quotes": [
+              {
+                "sourceId": "RTX-10-K-0000101829-26-000006",
+                "text": "Raytheon designs, develops, and provides advanced capabilities in integrated air and missile defense, smart weapons, missiles, advanced sensors and radars, interceptors, space-based systems"
+              }
+            ]
+          },
+          {
+            "id": "space-defense:c3",
+            "type": "fact",
+            "text": "AeroVironment designs and produces autonomous systems, precision strike systems, and C-UAS technologies for the U.S. Department of Defense.",
+            "sourceIds": [
+              "AVAV-10-Q-0001104659-26-106423"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AVAV-10-Q-0001104659-26-106423",
+                "text": "engaged in the design, development, production, delivery and support of autonomous systems, precision strike systems, Counter-Uncrewed Aircraft Systems (“C-UAS”) technologies, space-based platforms"
+              }
+            ]
+          },
+          {
+            "id": "space-defense:c4",
+            "type": "fact",
+            "text": "Rocket Lab generates revenue from launch services and space systems including spacecraft manufacturing and components.",
+            "sourceIds": [
+              "RKLB-10-K-0001819994-26-000013"
+            ],
+            "quotes": [
+              {
+                "sourceId": "RKLB-10-K-0001819994-26-000013",
+                "text": "The Company generates revenue from launch services and space systems. Launch services may be provided as a mission dedicated to a single customer or as a rideshare arrangement"
+              }
+            ]
+          },
+          {
+            "id": "space-defense:c5",
+            "type": "fact",
+            "text": "AST SpaceMobile is developing a space-based cellular broadband network and has contracts with the U.S. government for space-based applications.",
+            "sourceIds": [
+              "ASTS-10-K-0001780312-26-000006"
+            ],
+            "quotes": [
+              {
+                "sourceId": "ASTS-10-K-0001780312-26-000006",
+                "text": "entered into a contract with the United States Space Development Agency (“SDA”) through a prime contractor with total expected revenue of $43.0 million to provide certain testing services"
+              }
+            ]
+          },
+          {
+            "id": "space-defense:c6",
+            "type": "fact",
+            "text": "Intuitive Machines designs and manufactures spacecraft, landers, and satellites for government and commercial customers.",
+            "sourceIds": [
+              "LUNR-10-K-0001628280-26-019865"
+            ],
+            "quotes": [
+              {
+                "sourceId": "LUNR-10-K-0001628280-26-019865",
+                "text": "designing, manufacturing, and delivering spacecraft, landers, satellites, surface systems, propulsion, and avionics for government and commercial customers"
+              }
+            ]
+          },
+          {
+            "id": "space-defense:c7",
+            "type": "fact",
+            "text": "Redwire provides spacecraft platforms and mission-critical solutions for national security and defense applications.",
+            "sourceIds": [
+              "RDW-10-K-0001819810-26-000029"
+            ],
+            "quotes": [
+              {
+                "sourceId": "RDW-10-K-0001819810-26-000029",
+                "text": "Redwire is developing critical space infrastructure that is impacting our terrestrial economy in areas, such as national security, global defense, telecommunications"
+              }
+            ]
+          },
+          {
+            "id": "space-defense:c8",
+            "type": "fact",
+            "text": "BlackSky provides space-based intelligence, analytics, and customized satellite mission solutions for defense and intelligence agencies.",
+            "sourceIds": [
+              "BKSY-10-K-0001753539-26-000032"
+            ],
+            "quotes": [
+              {
+                "sourceId": "BKSY-10-K-0001753539-26-000032",
+                "text": "BlackSky is trusted by many government and commercial organizations around the world, including U.S defense and intelligence agencies and international ministries of defense."
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb200000000000000000000c5b17c065e5378d2a5",
+            "symbol": "NOCc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "space-defense:c1"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000e6eb8a05d09d73dad5",
+            "symbol": "RTXc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "space-defense:c2"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000e8e50cbbb9a3861a3c",
+            "symbol": "RKLBc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "space-defense:c4"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000674e1325dbdf06b309",
+            "symbol": "LUNRc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "space-defense:c6"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000cd7dfaef0423f1f103",
+            "symbol": "RDWc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "space-defense:c7"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000bc4d895df1eeed1d06",
+            "symbol": "BKSYc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "space-defense:c8"
+            ]
+          }
+        ],
+        "gap": false
+      },
+      {
+        "themeId": "data-center-power",
+        "claims": [
+          {
+            "id": "data-center-power:c1",
+            "type": "fact",
+            "text": "Vertiv Holdings Co provides power management and thermal management technologies for data centers.",
+            "sourceIds": [
+              "VRT-10-K-0001674101-26-000008"
+            ],
+            "quotes": [
+              {
+                "sourceId": "VRT-10-K-0001674101-26-000008",
+                "text": "Vertiv’s offerings include AC and DC power management, thermal management, low/medium voltage switchgear, busbar, air cooled and liquid cooled thermal management products"
+              }
+            ]
+          },
+          {
+            "id": "data-center-power:c2",
+            "type": "fact",
+            "text": "Vistra Corp. operates power generation facilities and provides electricity to support the load growth of large-scale data centers.",
+            "sourceIds": [
+              "VST-10-K-0001692819-26-000006"
+            ],
+            "quotes": [
+              {
+                "sourceId": "VST-10-K-0001692819-26-000006",
+                "text": "Electricity demand drivers including the rise of large scale data centers, the electrification of oil field operations, and electric vehicle load building are contributing to a projected fast paced load growth in the regions we serve."
+              }
+            ]
+          },
+          {
+            "id": "data-center-power:c3",
+            "type": "fact",
+            "text": "Constellation Energy Corporation supplies power and infrastructure services to data center operators.",
+            "sourceIds": [
+              "CEG-10-Q-0001868275-26-000119"
+            ],
+            "quotes": [
+              {
+                "sourceId": "CEG-10-Q-0001868275-26-000119",
+                "text": "In the first quarter of 2026, we signed a new 380 MW agreement with Dallas-based CyrusOne, a leading global data center developer and operator, to connect and serve a new data center adjacent to the Freestone Energy Center"
+              }
+            ]
+          },
+          {
+            "id": "data-center-power:c4",
+            "type": "fact",
+            "text": "Bloom Energy Corporation manufactures solid oxide fuel cell systems that provide on-site power generation for data centers.",
+            "sourceIds": [
+              "BE-10-K-0001628280-26-006516"
+            ],
+            "quotes": [
+              {
+                "sourceId": "BE-10-K-0001628280-26-006516",
+                "text": "We design, manufacture, sell and, in certain cases, install solid oxide fuel cell systems (the Bloom Energy Server® fuel cell system, hereinafter the “Energy Server systems”) that provide highly efficient, always‑on, on‑site power generation for businesses and communities"
+              }
+            ]
+          },
+          {
+            "id": "data-center-power:c5",
+            "type": "fact",
+            "text": "NuScale Power Corporation develops small modular reactor technology to provide power for data centers.",
+            "sourceIds": [
+              "SMR-10-K-0001822966-26-000018"
+            ],
+            "quotes": [
+              {
+                "sourceId": "SMR-10-K-0001822966-26-000018",
+                "text": "management believes this clean baseload power generation provides energy at scale for large technology companies to help meet power needs for data centers and artificial intelligence (“AI”) while achieving sustainability objectives."
+              }
+            ]
+          },
+          {
+            "id": "data-center-power:c6",
+            "type": "fact",
+            "text": "Oklo Inc. is developing small-scale nuclear powerhouses to supply electricity to data centers.",
+            "sourceIds": [
+              "OKLO-10-K-0001628280-26-018698"
+            ],
+            "quotes": [
+              {
+                "sourceId": "OKLO-10-K-0001628280-26-018698",
+                "text": "We plan to leverage the next-generation fast fission powerhouses that we are developing in order to sell power to a variety of potential customers, including data centers, military and other government facilities"
+              }
+            ]
+          },
+          {
+            "id": "data-center-power:c7",
+            "type": "fact",
+            "text": "NANO Nuclear Energy Inc. develops microreactors designed for deployment at AI data centers.",
+            "sourceIds": [
+              "NNE-10-Q-0001493152-26-037345"
+            ],
+            "quotes": [
+              {
+                "sourceId": "NNE-10-Q-0001493152-26-037345",
+                "text": "KRONOS™ MMR reactor is our lead reactor program and is being designed as a high-temperature microreactor intended for deployment for AI data centers"
+              }
+            ]
+          },
+          {
+            "id": "data-center-power:c8",
+            "type": "fact",
+            "text": "NRG Energy, Inc. provides power generation and related infrastructure to meet demand from data centers.",
+            "sourceIds": [
+              "NRG-10-K-0001013871-26-000004"
+            ],
+            "quotes": [
+              {
+                "sourceId": "NRG-10-K-0001013871-26-000004",
+                "text": "The Company is advancing opportunities to meet growing demand, including from data centers, other large load customers, and electrification."
+              }
+            ]
+          },
+          {
+            "id": "data-center-power:c9",
+            "type": "fact",
+            "text": "TeraWulf Inc. develops and operates data center campuses featuring power and cooling infrastructure for high-density compute.",
+            "sourceIds": [
+              "WULF-10-K-0001083301-26-000031"
+            ],
+            "quotes": [
+              {
+                "sourceId": "WULF-10-K-0001083301-26-000031",
+                "text": "Our data center campuses are engineered to support high-density, mission-critical compute while emphasizing efficient power utilization, advanced cooling architectures, and resilient electrical design."
+              }
+            ]
+          },
+          {
+            "id": "data-center-power:c10",
+            "type": "fact",
+            "text": "Babcock & Wilcox Enterprises, Inc. supplies steam generation equipment and aftermarket services to AI data centers.",
+            "sourceIds": [
+              "BW-10-K-0001630805-26-000018"
+            ],
+            "quotes": [
+              {
+                "sourceId": "BW-10-K-0001630805-26-000018",
+                "text": "Our unique range of offerings, coupled with the strength of our brand, provides a competitive advantage in existing and emerging markets, including utilities and power generation, AI data centers, and other industrial markets"
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb200000000000000000000b2e8dba585b1ffb158",
+            "symbol": "VRTc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "data-center-power:c1"
+            ]
+          },
+          {
+            "asset": "0xb20000000000000000000079dc24fe2fbd09110f",
+            "symbol": "VSTc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "data-center-power:c2"
+            ]
+          },
+          {
+            "asset": "0xb20000000000000000000016f9dfe862feba122b",
+            "symbol": "BEc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "data-center-power:c4"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000978546fe604b8dcbc6",
+            "symbol": "SMRc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "data-center-power:c5"
+            ]
+          },
+          {
+            "asset": "0xb20000000000000000000069d694d397b9388dac",
+            "symbol": "NNEc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "data-center-power:c7"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000432a1d2bd864acec82",
+            "symbol": "WULFc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "data-center-power:c9"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000f9274fe22c626373f2",
+            "symbol": "BWc",
+            "fit": 3,
+            "evidence": 2,
+            "claimIds": [
+              "data-center-power:c10"
+            ]
+          }
+        ],
+        "gap": false
+      },
+      {
+        "themeId": "cybersecurity",
+        "claims": [
+          {
+            "id": "cybersecurity:c1",
+            "type": "fact",
+            "text": "CrowdStrike offers a unified, cloud-delivered platform that provides protection across endpoints, cloud workloads, identity, and data.",
+            "sourceIds": [
+              "CRWD-10-K-0001535527-26-000010"
+            ],
+            "quotes": [
+              {
+                "sourceId": "CRWD-10-K-0001535527-26-000010",
+                "text": "The Company’s unified, cloud-delivered platform provides protection across endpoints, cloud workloads, identity, and data"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity:c2",
+            "type": "fact",
+            "text": "Palo Alto Networks provides comprehensive cybersecurity backed by AI and automation for enterprise users, networks, clouds, and endpoints.",
+            "sourceIds": [
+              "PANW-10-K-0001327567-26-000023"
+            ],
+            "quotes": [
+              {
+                "sourceId": "PANW-10-K-0001327567-26-000023",
+                "text": "Our platforms and services help secure enterprise users, networks, clouds, endpoints, AI apps and agents, and identities by delivering comprehensive cybersecurity backed by AI and automation"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity:c3",
+            "type": "fact",
+            "text": "Zscaler delivers a cloud-native zero trust platform that secures connections for users, devices, workloads, and AI agents.",
+            "sourceIds": [
+              "ZS-10-K-0001713683-26-000157"
+            ],
+            "quotes": [
+              {
+                "sourceId": "ZS-10-K-0001713683-26-000157",
+                "text": "We deliver a comprehensive, cloud-native zero trust platform that minimizes the attack surface of an enterprise and eliminates lateral threat movement, delivering security at the scale and speed of AI."
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity:c4",
+            "type": "fact",
+            "text": "Okta is an identity provider that offers platform solutions to securely connect people and technologies, including AI agents, to cloud and web applications.",
+            "sourceIds": [
+              "OKTA-10-Q-0001660134-26-000069"
+            ],
+            "quotes": [
+              {
+                "sourceId": "OKTA-10-Q-0001660134-26-000069",
+                "text": "We are the leading independent identity provider. Our Okta Platform and Auth0 Platform enable our customers to securely connect the right people to the right technologies and services"
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity:c5",
+            "type": "fact",
+            "text": "Alphabet's Google Cloud generates revenue from cybersecurity solutions that help customers detect and respond to cybersecurity threats.",
+            "sourceIds": [
+              "GOOGL-10-K-0001652044-26-000018"
+            ],
+            "quotes": [
+              {
+                "sourceId": "GOOGL-10-K-0001652044-26-000018",
+                "text": "Cybersecurity: provides AI-powered threat intelligence and cybersecurity solutions to help customers detect, analyze, protect against, and respond to a broad range of cybersecurity threats."
+              }
+            ]
+          },
+          {
+            "id": "cybersecurity:c6",
+            "type": "fact",
+            "text": "IBM Consulting generates revenue from cybersecurity services as clients deploy AI.",
+            "sourceIds": [
+              "IBM-10-Q-0000051143-26-000095"
+            ],
+            "quotes": [
+              {
+                "sourceId": "IBM-10-Q-0000051143-26-000095",
+                "text": "we continue to see growth driven by demand for application modernization, data and AI transformation, and cybersecurity services"
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb2000000000000000000008b934a18e189efe90f",
+            "symbol": "PANWc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "cybersecurity:c2"
+            ]
+          },
+          {
+            "asset": "0xb20000000000000000000076a288b15b61ec78f6",
+            "symbol": "ZSc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "cybersecurity:c3"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000002d0ba3164cc74f58b7",
+            "symbol": "GOOGLc",
+            "fit": 3,
+            "evidence": 2,
+            "claimIds": [
+              "cybersecurity:c5"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000009db9ea88c3583b1ec8",
+            "symbol": "IBMc",
+            "fit": 3,
+            "evidence": 2,
+            "claimIds": [
+              "cybersecurity:c6"
+            ]
+          }
+        ],
+        "gap": false
+      },
+      {
+        "themeId": "metabolic-health",
+        "claims": [
+          {
+            "id": "metabolic-health:c1",
+            "type": "fact",
+            "text": "Novo Nordisk manufactures and markets a portfolio of GLP-1 receptor agonists and insulins for obesity and diabetes care.",
+            "sourceIds": [
+              "NVO-20-F-0000353278-26-000012"
+            ],
+            "quotes": [
+              {
+                "sourceId": "NVO-20-F-0000353278-26-000012",
+                "text": "The Company has a broad product portfolio across Obesity and Diabetes care and Rare disease, including a portfolio of glucagon-like-peptide-1 (GLP-1) receptor agonists for the treatment of obesity and diabetes, and modern and human insulins for the treatment of diabetes."
+              }
+            ]
+          },
+          {
+            "id": "metabolic-health:c2",
+            "type": "fact",
+            "text": "Eli Lilly's cardiometabolic health products, Mounjaro and Zepbound, accounted for 56 percent of its total revenue in 2025.",
+            "sourceIds": [
+              "LLY-10-K-0000059478-26-000013"
+            ],
+            "quotes": [
+              {
+                "sourceId": "LLY-10-K-0000059478-26-000013",
+                "text": "Mounjaro and Zepbound accounted for 56 percent of our total revenues in 2025"
+              }
+            ]
+          },
+          {
+            "id": "metabolic-health:c4",
+            "type": "fact",
+            "text": "Madrigal Pharmaceuticals' Rezdiffra is the first FDA-approved therapy for MASH with moderate to advanced liver fibrosis.",
+            "sourceIds": [
+              "MDGL-10-K-0001628280-26-009514"
+            ],
+            "quotes": [
+              {
+                "sourceId": "MDGL-10-K-0001628280-26-009514",
+                "text": "In March 2024, Rezdiffra became the first therapy approved by the FDA for patients with MASH and was commercially available in the United States beginning in April 2024."
+              }
+            ]
+          },
+          {
+            "id": "metabolic-health:c5",
+            "type": "fact",
+            "text": "Tandem Diabetes Care develops automated insulin delivery systems for people with insulin-dependent diabetes.",
+            "sourceIds": [
+              "TNDM-10-K-0001438133-26-000010"
+            ],
+            "quotes": [
+              {
+                "sourceId": "TNDM-10-K-0001438133-26-000010",
+                "text": "We develop our automated insulin delivery systems and related technology solutions using a consumer-focused approach."
+              }
+            ]
+          },
+          {
+            "id": "metabolic-health:c7",
+            "type": "fact",
+            "text": "LifeMD operates a Weight Management Program that includes GLP-1 medications and non-GLP-1 oral treatment plans for obesity.",
+            "sourceIds": [
+              "LFMD-10-K-0001493152-26-009549"
+            ],
+            "quotes": [
+              {
+                "sourceId": "LFMD-10-K-0001493152-26-009549",
+                "text": "Our Weight Management Program, launched in April 2023 with a focus on GLP-1 medications, provides primary care, metabolic coaching, lab work and prescription services"
+              }
+            ]
+          },
+          {
+            "id": "metabolic-health:c8",
+            "type": "fact",
+            "text": "WW International's Med+ clinical program provides access to GLP-1 medications and specialized clinicians for weight management.",
+            "sourceIds": [
+              "WW-10-K-0001193125-26-107176"
+            ],
+            "quotes": [
+              {
+                "sourceId": "WW-10-K-0001193125-26-107176",
+                "text": "Med+’s comprehensive formulary provides flexible, individualized treatment plans that pair FDA-approved medications for chronic weight management, including both the oral and injectable versions of GLP-1s"
+              }
+            ]
+          },
+          {
+            "id": "metabolic-health:c9",
+            "type": "fact",
+            "text": "Amgen is developing MariTide, an antibody-peptide conjugate targeting GLP-1 and GIP receptors for chronic weight management.",
+            "sourceIds": [
+              "AMGN-10-K-0000318154-26-000010"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AMGN-10-K-0000318154-26-000010",
+                "text": "In March 2025, we announced the initiation of two global Phase 3 studies to evaluate MariTide, a differentiated antibody-peptide conjugate that activates the glucagon like peptide 1 (GLP-1) receptor"
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb2000000000000000000008d5328e9208773dc58",
+            "symbol": "NVOc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "metabolic-health:c1"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000008d426f3543babee7bb",
+            "symbol": "MDGLc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "metabolic-health:c4"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000001f6b9c31e43560a924",
+            "symbol": "TNDMc",
+            "fit": 3,
+            "evidence": 2,
+            "claimIds": [
+              "metabolic-health:c5"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000db15c02e133a9dab99",
+            "symbol": "LFMDc",
+            "fit": 3,
+            "evidence": 2,
+            "claimIds": [
+              "metabolic-health:c7"
+            ]
+          },
+          {
+            "asset": "0xb20000000000000000000089221e238277d52515",
+            "symbol": "WWc",
+            "fit": 3,
+            "evidence": 2,
+            "claimIds": [
+              "metabolic-health:c8"
+            ]
+          },
+          {
+            "asset": "0xb20000000000000000000049d38a179c97e33381",
+            "symbol": "AMGNc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "metabolic-health:c9"
+            ]
+          }
+        ],
+        "gap": false
+      }
+    ],
+    "disclaimer": "Informational research only. Not investment advice. Simulated where labeled."
+  },
+  "issues": [],
+  "rejected": [
+    "ai-compute: ai-compute:c9: fact dropped, quote not found in the cited document. Tried: \"We lead with first-to-market designs engineered for next-gen rack-scale artificial intelligence (\"AI\") compute — enablin\"",
+    "ai-compute: fit VRTc: no surviving fact about this company",
+    "platform-giants: platform-giants:c3: fact dropped, quote not found in the cited document. Tried: \"Our primary source of revenue is the sale of a wide range of products and services to customers. ... We also offer other\"",
+    "platform-giants: fit AMZNc: no surviving fact about this company",
+    "digital-assets: digital-assets:c3: fact dropped, numbers not in its quotes: 8",
+    "digital-assets: digital-assets:c9: fact dropped, quote not found in the cited document. Tried: \"we generate additional revenue ... when we facilitate the purchase and sale of cryptocurrencies\"",
+    "digital-assets: fit HUTc: no surviving fact about this company",
+    "digital-assets: fit PYPLc: no surviving fact about this company",
+    "space-defense: fit AVAVc: no supporting quote mentions the theme (satellite, satellites, spacecraft, rocket, rockets, launch services, launch vehicle, launch vehicles, space systems, defense, missile, missiles)",
+    "space-defense: fit ASTSc: no supporting quote mentions the theme (satellite, satellites, spacecraft, rocket, rockets, launch services, launch vehicle, launch vehicles, space systems, defense, missile, missiles)",
+    "data-center-power: fit CEGc: no supporting quote mentions the theme (electricity, power generation, power plants, nuclear, reactor, reactors, megawatts, gigawatts, grid, cooling, power management)",
+    "data-center-power: fit OKLOc: no supporting quote mentions the theme (electricity, power generation, power plants, nuclear, reactor, reactors, megawatts, gigawatts, grid, cooling, power management)",
+    "data-center-power: fit NRGc: no supporting quote mentions the theme (electricity, power generation, power plants, nuclear, reactor, reactors, megawatts, gigawatts, grid, cooling, power management)",
+    "cybersecurity: fit CRWDc: no supporting quote mentions the theme (cybersecurity, cyber, threat, threats, endpoint, firewall, zero trust, identity security, network security, cloud security, security platform, security products)",
+    "cybersecurity: fit OKTAc: no supporting quote mentions the theme (cybersecurity, cyber, threat, threats, endpoint, firewall, zero trust, identity security, network security, cloud security, security platform, security products)",
+    "metabolic-health: metabolic-health:c3: fact dropped, quote not found in the cited document. Tried: \"VK2735 is a dual agonist of the GLP-1 and GIP receptors that we are developing for the potential treatment for various m\"",
+    "metabolic-health: metabolic-health:c6: fact dropped, numbers not in its quotes: 1",
+    "metabolic-health: fit LLYc: no supporting quote mentions the theme (obesity, diabetes, weight loss, weight management, GLP-1, incretin, metabolic, insulin, MASH)",
+    "metabolic-health: fit VKTXc: no surviving fact about this company",
+    "metabolic-health: fit HIMSc: no surviving fact about this company"
+  ],
+  "usage": {
+    "inputTokens": 198057,
+    "outputTokens": 10355,
+    "calls": 14
+  },
+  "costUsd": 0.06504675,
+  "costUsdcMinor": "65047",
+  "secWarnings": []
+}

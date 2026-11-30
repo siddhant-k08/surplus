@@ -1,0 +1,674 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "brief": {
+    "id": "brief-2026-11-27T03-34-15-616Z",
+    "createdAt": "2026-11-27T03:34:15.616Z",
+    "sources": [
+      {
+        "id": "NVDA-10-K-0001045810-26-000021",
+        "tier": 1,
+        "title": "NVIDIA CORP 10-K for period ending 2026-01-25",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "publishedAt": "2026-02-25",
+        "retrievedAt": "2026-11-27T03:34:17.579Z",
+        "excerpt": "The NVIDIA Data Center platform is focused on accelerating compute-intensive workloads, such as AI, data processing, graphics, robotics, and scientific computing"
+      },
+      {
+        "id": "MSFT-10-K-0001193125-26-323660",
+        "tier": 1,
+        "title": "MICROSOFT CORP 10-K for period ending 2026-06-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+        "publishedAt": "2026-07-29",
+        "retrievedAt": "2026-11-27T03:34:18.355Z",
+        "excerpt": "Azure revenue is mainly affected by infrastructure-as-a-service and platform-as-a-service consumption-based services."
+      },
+      {
+        "id": "AMZN-10-K-0001018724-26-000004",
+        "tier": 1,
+        "title": "AMAZON COM INC 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+        "publishedAt": "2026-02-06",
+        "retrievedAt": "2026-11-27T03:34:18.833Z",
+        "excerpt": "AWS, which offers a broad set of on-demand technology services, including compute, storage, database, analytics, artificial intelligence and machine learning, and other services."
+      },
+      {
+        "id": "GOOGL-10-Q-0001652044-26-000084",
+        "tier": 1,
+        "title": "Alphabet Inc. 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+        "publishedAt": "2026-10-29",
+        "retrievedAt": "2026-11-27T03:34:19.422Z",
+        "excerpt": "Google Cloud Platform primarily generates consumption-based fees and subscriptions for infrastructure, platform, and other services. These services provide access to solutions such as artificial intelligence (AI) offerings"
+      },
+      {
+        "id": "SMCI-10-K-0001375365-26-000022",
+        "tier": 1,
+        "title": "Super Micro Computer, Inc. 10-K for period ending 2026-06-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+        "publishedAt": "2026-08-31",
+        "retrievedAt": "2026-11-27T03:34:19.869Z",
+        "excerpt": "We deliver rack-scale solutions optimized for various workloads, including artificial intelligence (“AI”) and high-performance computing (“HPC”), where acceleration is critical."
+      },
+      {
+        "id": "AMD-10-K-0000002488-26-000018",
+        "tier": 1,
+        "title": "ADVANCED MICRO DEVICES INC 10-K for period ending 2025-12-27",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+        "publishedAt": "2026-02-04",
+        "retrievedAt": "2026-11-27T03:34:20.291Z",
+        "excerpt": "For data centers, we offer AI accelerators, microprocessors (CPUs), graphic processing units (GPUs), data processing units (DPUs), AI Network Interface Cards (AI NICs) and field programmable gate arrays (FPGAs)."
+      },
+      {
+        "id": "AVGO-10-K-0001730168-25-000121",
+        "tier": 1,
+        "title": "Broadcom Inc. 10-K for period ending 2025-11-02",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+        "publishedAt": "2025-12-18",
+        "retrievedAt": "2026-11-27T03:34:20.855Z",
+        "excerpt": "Our semiconductor and semiconductor-based solutions also enable our customers to build and deploy AI data center infrastructure for their training and inference workloads"
+      },
+      {
+        "id": "ANET-10-K-0001596532-26-000013",
+        "tier": 1,
+        "title": "Arista Networks, Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+        "publishedAt": "2026-02-17",
+        "retrievedAt": "2026-11-27T03:34:21.456Z",
+        "excerpt": "Arista’s \"AI Center\" now delivers a unified, data-driven network architecture that integrates distinct connectivity layers to optimize time-to-first-job, AI job completion times, and XPU utilization/efficiency."
+      },
+      {
+        "id": "VRT-10-K-0001674101-26-000008",
+        "tier": 1,
+        "title": "Vertiv Holdings Co 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm",
+        "publishedAt": "2026-02-13",
+        "retrievedAt": "2026-11-27T03:34:22.020Z",
+        "excerpt": "We design, manufacture, sell, install, maintain, and service critical digital infrastructure technologies and rapidly deployable customized solutions to meet the specific business requirements"
+      },
+      {
+        "id": "HPE-10-Q-0001645590-26-000080",
+        "tier": 1,
+        "title": "Hewlett Packard Enterprise Co 10-Q for period ending 2026-07-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000080/hpe-20260731.htm",
+        "publishedAt": "2026-09-03",
+        "retrievedAt": "2026-11-27T03:34:22.769Z",
+        "excerpt": "The Cloud & AI server portfolio includes general-purpose servers for multi-workload computing and workload-optimized servers to deliver the best performance and value for demanding applications"
+      },
+      {
+        "id": "GOOGL-10-K-0001652044-26-000018",
+        "tier": 1,
+        "title": "Alphabet Inc. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "publishedAt": "2026-02-05",
+        "retrievedAt": "2026-11-27T03:34:19.281Z",
+        "excerpt": "Google Services generates revenues primarily from advertising; fees received for consumer subscription-based products such as YouTube TV, YouTube Music and Premium, and NFL Sunday Ticket, as well as Google One; the sale of apps and in-app purchases; and devices."
+      },
+      {
+        "id": "AAPL-10-K-0000320193-26-000026",
+        "tier": 1,
+        "title": "Apple Inc. 10-K for period ending 2026-09-26",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+        "publishedAt": "2026-11-03",
+        "retrievedAt": "2026-11-27T03:34:47.606Z",
+        "excerpt": "The Company operates various platforms, including the App Store ® , that allow customers to discover and download applications and digital content, such as books, music, video, games and podcasts."
+      },
+      {
+        "id": "PINS-10-Q-0001506293-26-000153",
+        "tier": 1,
+        "title": "PINTEREST, INC. 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1506293/000150629326000153/pins-20260930.htm",
+        "publishedAt": "2026-10-29",
+        "retrievedAt": "2026-11-27T03:34:48.467Z",
+        "excerpt": "We generate revenue by delivering ads on our website, mobile application and connected TV platforms."
+      },
+      {
+        "id": "SNAP-10-Q-0001564408-26-000067",
+        "tier": 1,
+        "title": "Snap Inc 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1564408/000156440826000067/snap-20260930.htm",
+        "publishedAt": "2026-11-05",
+        "retrievedAt": "2026-11-27T03:34:49.127Z",
+        "excerpt": "We generate the substantial majority of our revenue through the sale of our advertising products on Snapchat, which include Snap Ads and AR Ads, referred to as advertising revenue."
+      },
+      {
+        "id": "TTD-10-Q-0001671933-26-000116",
+        "tier": 1,
+        "title": "Trade Desk, Inc. 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1671933/000167193326000116/ttd-20260930.htm",
+        "publishedAt": "2026-11-09",
+        "retrievedAt": "2026-11-27T03:34:49.682Z",
+        "excerpt": "Historically, our clients have predominantly used our platform to purchase CTV and other video, mobile and display advertising inventory."
+      },
+      {
+        "id": "EBAY-10-Q-0001065088-26-000212",
+        "tier": 1,
+        "title": "EBAY INC 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000212/ebay-20260930.htm",
+        "publishedAt": "2026-10-29",
+        "retrievedAt": "2026-11-27T03:34:51.161Z",
+        "excerpt": "Advertising revenues primarily consist of fees charged to sellers to promote their listings on our Marketplace platforms, as well as third-party advertising fees."
+      },
+      {
+        "id": "YELP-10-Q-0001345016-26-000075",
+        "tier": 1,
+        "title": "YELP INC 10-Q for period ending 2026-09-30",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1345016/000134501626000075/yelp-20260930.htm",
+        "publishedAt": "2026-11-06",
+        "retrievedAt": "2026-11-27T03:34:52.093Z",
+        "excerpt": "We generate advertising revenue from the sale of our advertising products — including business page upgrades and performance-based advertising in search results and elsewhere on our platform"
+      },
+      {
+        "id": "REGN-10-K-0000872589-26-000008",
+        "tier": 1,
+        "title": "REGENERON PHARMACEUTICALS, INC. 10-K for period ending 2025-12-31",
+        "publisher": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000008/regn-20251231.htm",
+        "publishedAt": "2026-02-04",
+        "retrievedAt": "2026-11-27T03:34:58.991Z",
+        "excerpt": "Marketing authorization for certain drugs and biologics (including medicinal products that are derived from biotechnology processes) that contain a new active substance indicated for the treatment of certain diseases (such as cancer, diabetes, neurodegenerative diseases, or autoimmune and other"
+      }
+    ],
+    "themes": [
+      {
+        "themeId": "ai-compute",
+        "claims": [
+          {
+            "id": "ai-compute:c1",
+            "type": "fact",
+            "text": "NVIDIA's Data Center platform provides infrastructure for AI workloads, including AI foundation models, training, and inference.",
+            "sourceIds": [
+              "NVDA-10-K-0001045810-26-000021"
+            ],
+            "quotes": [
+              {
+                "sourceId": "NVDA-10-K-0001045810-26-000021",
+                "text": "The NVIDIA Data Center platform is focused on accelerating compute-intensive workloads, such as AI, data processing, graphics, robotics, and scientific computing"
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c2",
+            "type": "fact",
+            "text": "Microsoft's Azure revenue is heavily influenced by consumption-based services supporting AI workloads and infrastructure.",
+            "sourceIds": [
+              "MSFT-10-K-0001193125-26-323660"
+            ],
+            "quotes": [
+              {
+                "sourceId": "MSFT-10-K-0001193125-26-323660",
+                "text": "Azure revenue is mainly affected by infrastructure-as-a-service and platform-as-a-service consumption-based services."
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c3",
+            "type": "fact",
+            "text": "Amazon's AWS provides cloud-based compute, storage, and AI machine learning services to developers and enterprises.",
+            "sourceIds": [
+              "AMZN-10-K-0001018724-26-000004"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AMZN-10-K-0001018724-26-000004",
+                "text": "AWS, which offers a broad set of on-demand technology services, including compute, storage, database, analytics, artificial intelligence and machine learning, and other services."
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c4",
+            "type": "fact",
+            "text": "Alphabet's Google Cloud generates revenue from AI-optimized infrastructure and AI service platforms like Vertex AI.",
+            "sourceIds": [
+              "GOOGL-10-Q-0001652044-26-000084"
+            ],
+            "quotes": [
+              {
+                "sourceId": "GOOGL-10-Q-0001652044-26-000084",
+                "text": "Google Cloud Platform primarily generates consumption-based fees and subscriptions for infrastructure, platform, and other services. These services provide access to solutions such as artificial intelligence (AI) offerings"
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c5",
+            "type": "fact",
+            "text": "Super Micro Computer delivers rack-scale AI and high-performance computing infrastructure solutions.",
+            "sourceIds": [
+              "SMCI-10-K-0001375365-26-000022"
+            ],
+            "quotes": [
+              {
+                "sourceId": "SMCI-10-K-0001375365-26-000022",
+                "text": "We deliver rack-scale solutions optimized for various workloads, including artificial intelligence (“AI”) and high-performance computing (“HPC”), where acceleration is critical."
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c6",
+            "type": "fact",
+            "text": "AMD offers high-performance AI accelerators, GPUs, and CPUs for data centers.",
+            "sourceIds": [
+              "AMD-10-K-0000002488-26-000018"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AMD-10-K-0000002488-26-000018",
+                "text": "For data centers, we offer AI accelerators, microprocessors (CPUs), graphic processing units (GPUs), data processing units (DPUs), AI Network Interface Cards (AI NICs) and field programmable gate arrays (FPGAs)."
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c7",
+            "type": "fact",
+            "text": "Broadcom supplies semiconductors and custom AI accelerators used to build and deploy AI data center infrastructure.",
+            "sourceIds": [
+              "AVGO-10-K-0001730168-25-000121"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AVGO-10-K-0001730168-25-000121",
+                "text": "Our semiconductor and semiconductor-based solutions also enable our customers to build and deploy AI data center infrastructure for their training and inference workloads"
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c8",
+            "type": "fact",
+            "text": "Arista Networks provides networking-as-a-service platforms designed for AI centers and cloud environments.",
+            "sourceIds": [
+              "ANET-10-K-0001596532-26-000013"
+            ],
+            "quotes": [
+              {
+                "sourceId": "ANET-10-K-0001596532-26-000013",
+                "text": "Arista’s \"AI Center\" now delivers a unified, data-driven network architecture that integrates distinct connectivity layers to optimize time-to-first-job, AI job completion times, and XPU utilization/efficiency."
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c9",
+            "type": "fact",
+            "text": "Vertiv provides critical power and cooling digital infrastructure for AI data centers.",
+            "sourceIds": [
+              "VRT-10-K-0001674101-26-000008"
+            ],
+            "quotes": [
+              {
+                "sourceId": "VRT-10-K-0001674101-26-000008",
+                "text": "We design, manufacture, sell, install, maintain, and service critical digital infrastructure technologies and rapidly deployable customized solutions to meet the specific business requirements"
+              }
+            ]
+          },
+          {
+            "id": "ai-compute:c10",
+            "type": "fact",
+            "text": "HPE's Cloud & AI portfolio includes server, storage, and networking solutions optimized for AI workloads.",
+            "sourceIds": [
+              "HPE-10-Q-0001645590-26-000080"
+            ],
+            "quotes": [
+              {
+                "sourceId": "HPE-10-Q-0001645590-26-000080",
+                "text": "The Cloud & AI server portfolio includes general-purpose servers for multi-workload computing and workload-optimized servers to deliver the best performance and value for demanding applications"
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb20000000000000000000078ee7ce2fe4908108c",
+            "symbol": "NVDAc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c1"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000d9192b6b456483c2e8",
+            "symbol": "AMZNc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c3"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000002d0ba3164cc74f58b7",
+            "symbol": "GOOGLc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c4"
+            ]
+          },
+          {
+            "asset": "0xb20000000000000000000065f11d53a1e442bb84",
+            "symbol": "SMCIc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c5"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000000d8ce462e99ee7a47b",
+            "symbol": "AMDc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c6"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000fc737aea6196ab5a4c",
+            "symbol": "AVGOc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c7"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000e71d4e45d1421251cb",
+            "symbol": "ANETc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c8"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000d8aeccf70906ab125d",
+            "symbol": "HPEc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "ai-compute:c10"
+            ]
+          }
+        ],
+        "gap": false
+      },
+      {
+        "themeId": "platform-giants",
+        "claims": [
+          {
+            "id": "platform-giants:c1",
+            "type": "fact",
+            "text": "Alphabet generates revenue from Google advertising, consumer subscriptions, and the sale of apps, in-app purchases, and devices.",
+            "sourceIds": [
+              "GOOGL-10-K-0001652044-26-000018"
+            ],
+            "quotes": [
+              {
+                "sourceId": "GOOGL-10-K-0001652044-26-000018",
+                "text": "Google Services generates revenues primarily from advertising; fees received for consumer subscription-based products such as YouTube TV, YouTube Music and Premium, and NFL Sunday Ticket, as well as Google One; the sale of apps and in-app purchases; and devices."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c3",
+            "type": "fact",
+            "text": "Amazon's revenue is primarily generated from product sales, including electronic devices, and service sales such as advertising, AWS, and subscription fees.",
+            "sourceIds": [
+              "AMZN-10-K-0001018724-26-000004"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AMZN-10-K-0001018724-26-000004",
+                "text": "Our primary source of revenue is the sale of a wide range of products and services to customers. The products offered through our stores include merchandise and content we have purchased for resale and products offered by third-party sellers, and we also manufacture and sell electronic devices"
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c4",
+            "type": "fact",
+            "text": "Apple generates revenue through advertising services, app stores, and other digital content platforms.",
+            "sourceIds": [
+              "AAPL-10-K-0000320193-26-000026"
+            ],
+            "quotes": [
+              {
+                "sourceId": "AAPL-10-K-0000320193-26-000026",
+                "text": "The Company operates various platforms, including the App Store ® , that allow customers to discover and download applications and digital content, such as books, music, video, games and podcasts."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c5",
+            "type": "fact",
+            "text": "Microsoft generates revenue through online advertising, cloud services, subscriptions, and the design and sale of devices.",
+            "sourceIds": [
+              "MSFT-10-K-0001193125-26-323660"
+            ],
+            "quotes": [
+              {
+                "sourceId": "MSFT-10-K-0001193125-26-323660",
+                "text": "We generate revenue by offering a wide range of cloud-based solutions, content, and other services to people and businesses; licensing and supporting an array of software products; delivering relevant online advertising to a global audience; and designing and selling devices."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c6",
+            "type": "fact",
+            "text": "Pinterest generates revenue by delivering ads on its website and mobile applications.",
+            "sourceIds": [
+              "PINS-10-Q-0001506293-26-000153"
+            ],
+            "quotes": [
+              {
+                "sourceId": "PINS-10-Q-0001506293-26-000153",
+                "text": "We generate revenue by delivering ads on our website, mobile application and connected TV platforms."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c7",
+            "type": "fact",
+            "text": "Snap generates the substantial majority of its revenue from advertising products and also earns revenue from subscriptions and physical products.",
+            "sourceIds": [
+              "SNAP-10-Q-0001564408-26-000067"
+            ],
+            "quotes": [
+              {
+                "sourceId": "SNAP-10-Q-0001564408-26-000067",
+                "text": "We generate the substantial majority of our revenue through the sale of our advertising products on Snapchat, which include Snap Ads and AR Ads, referred to as advertising revenue."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c8",
+            "type": "fact",
+            "text": "The Trade Desk provides a platform for advertisers to purchase digital advertising inventory.",
+            "sourceIds": [
+              "TTD-10-Q-0001671933-26-000116"
+            ],
+            "quotes": [
+              {
+                "sourceId": "TTD-10-Q-0001671933-26-000116",
+                "text": "Historically, our clients have predominantly used our platform to purchase CTV and other video, mobile and display advertising inventory."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c9",
+            "type": "fact",
+            "text": "eBay generates revenue primarily through fees from transactions and its advertising products.",
+            "sourceIds": [
+              "EBAY-10-Q-0001065088-26-000212"
+            ],
+            "quotes": [
+              {
+                "sourceId": "EBAY-10-Q-0001065088-26-000212",
+                "text": "Advertising revenues primarily consist of fees charged to sellers to promote their listings on our Marketplace platforms, as well as third-party advertising fees."
+              }
+            ]
+          },
+          {
+            "id": "platform-giants:c10",
+            "type": "fact",
+            "text": "Yelp generates advertising revenue from its pay-for-performance platform and other non-advertising contracts.",
+            "sourceIds": [
+              "YELP-10-Q-0001345016-26-000075"
+            ],
+            "quotes": [
+              {
+                "sourceId": "YELP-10-Q-0001345016-26-000075",
+                "text": "We generate advertising revenue from the sale of our advertising products — including business page upgrades and performance-based advertising in search results and elsewhere on our platform"
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb2000000000000000000002d0ba3164cc74f58b7",
+            "symbol": "GOOGLc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c1"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000d9192b6b456483c2e8",
+            "symbol": "AMZNc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c3"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000c2e324d24d7eecd1fb",
+            "symbol": "AAPLc",
+            "fit": 3,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c4"
+            ]
+          },
+          {
+            "asset": "0xb200000000000000000000ab99cfa739e253872b",
+            "symbol": "MSFTc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c5"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000001dfd8c413ecd6ec630",
+            "symbol": "PINSc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c6"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000003f265ab1f74dd89ac0",
+            "symbol": "SNAPc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c7"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000008baf7bb82e4c37743f",
+            "symbol": "TTDc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c8"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000007578836b0ff7780eb4",
+            "symbol": "EBAYc",
+            "fit": 4,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c9"
+            ]
+          },
+          {
+            "asset": "0xb2000000000000000000006454926ad8576dc50e",
+            "symbol": "YELPc",
+            "fit": 5,
+            "evidence": 2,
+            "claimIds": [
+              "platform-giants:c10"
+            ]
+          }
+        ],
+        "gap": false
+      },
+      {
+        "themeId": "longevity-biotech",
+        "claims": [
+          {
+            "id": "longevity-biotech:c1",
+            "type": "fact",
+            "text": "Regeneron Pharmaceuticals develops and commercializes medicines for serious diseases including neurodegenerative diseases.",
+            "sourceIds": [
+              "REGN-10-K-0000872589-26-000008"
+            ],
+            "quotes": [
+              {
+                "sourceId": "REGN-10-K-0000872589-26-000008",
+                "text": "Marketing authorization for certain drugs and biologics (including medicinal products that are derived from biotechnology processes) that contain a new active substance indicated for the treatment of certain diseases (such as cancer, diabetes, neurodegenerative diseases, or autoimmune and other"
+              }
+            ]
+          }
+        ],
+        "fits": [
+          {
+            "asset": "0xb2000000000000000000006377b3c06a3e3e9ae5",
+            "symbol": "REGNc",
+            "fit": 2,
+            "evidence": 2,
+            "claimIds": [
+              "longevity-biotech:c1"
+            ]
+          }
+        ],
+        "gap": false
+      }
+    ],
+    "disclaimer": "Informational research only. Not investment advice. Simulated where labeled."
+  },
+  "issues": [],
+  "rejected": [
+    "ai-compute: fit MSFTc: no supporting quote mentions the theme (AI, artificial intelligence, data center, data centers, datacenter, datacenters, accelerator, accelerators, GPU, GPUs, TPU, TPUs, cloud, compute)",
+    "ai-compute: fit VRTc: no supporting quote mentions the theme (AI, artificial intelligence, data center, data centers, datacenter, datacenters, accelerator, accelerators, GPU, GPUs, TPU, TPUs, cloud, compute)",
+    "platform-giants: platform-giants:c2: fact dropped, quote not found in the cited document. Tried: \"Currently, we generate substantially all of our revenue from selling advertising placements on our family of apps to mar\"",
+    "platform-giants: fit METAc: no surviving fact about this company"
+  ],
+  "usage": {
+    "inputTokens": 63064,
+    "outputTokens": 3722,
+    "calls": 6
+  },
+  "costUsd": 0.021349,
+  "costUsdcMinor": "21349",
+  "secWarnings": []
+}
